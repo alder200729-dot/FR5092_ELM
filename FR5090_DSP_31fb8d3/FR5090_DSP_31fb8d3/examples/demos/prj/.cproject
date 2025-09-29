@@ -1,0 +1,1914 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?fileVersion 4.0.0?><cproject storage_type_id="org.eclipse.cdt.core.XmlProjectDescriptionStorage">
+    	
+    <storageModule moduleId="org.eclipse.cdt.core.settings">
+        		
+        <buildSystem id="Xtensa.1545968600">
+            			
+            <storageModule id="Xtensa.1545968600" moduleId="org.eclipse.cdt.core.settings"/>
+            		
+        </buildSystem>
+        		
+        <cconfiguration id="Xtensa.1545968600">
+            			
+            <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+                				
+                <configuration buildProperties="" description="" errorParsers="org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.tensilica.xide.cdt.XtLDErrorParser;org.eclipse.cdt.core.VCErrorParser;org.eclipse.cdt.core.CWDLocator;com.tensilica.xide.cdt.XCCErrorParser;com.tensilica.xide.cdt.TCErrorParser;com.tensilica.xide.cdt.FlexLmErrorParser" id="Xtensa.1545968600" name="Xtensa" parent="org.eclipse.cdt.build.core.prefbase.cfg">
+                    					
+                    <folderInfo id="Xtensa.1545968600." name="/" resourcePath="">
+                        						
+                        <toolChain id="org.eclipse.cdt.build.core.prefbase.toolchain.493628811" name="No ToolChain" resourceTypeBasedDiscovery="false" superClass="org.eclipse.cdt.build.core.prefbase.toolchain">
+                            							
+                            <targetPlatform binaryParser="com.tensilica.xide.cdt.XtensaELF" id="org.eclipse.cdt.build.core.prefbase.toolchain.493628811.819160313" name=""/>
+                            							
+                            <builder command="${default_xttools_make_path}" enableAutoBuild="false" id="org.eclipse.cdt.build.core.settings.default.builder.683796802" keepEnvironmentInBuildfile="false" managedBuildOn="false" name="Gnu Make Builder" superClass="org.eclipse.cdt.build.core.settings.default.builder">
+                                								
+                                <outputEntries>
+                                    									
+                                    <entry excluding="**/.genned|**/*.pstamp|**/*.props|**/*.d|**/objFiles.list|**/*.interlock|**/*.icmiss|**/*.dcmiss|**/*.icmiss_cyc|**/*.dcmiss_cyc|**/*.cc_miss|**/*.cc_miss_cyc|**/*.cyc|**/*.insn|**/*.bdelay" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="outputPath" name="bin"/>
+                                    								
+                                </outputEntries>
+                                							
+                            </builder>
+                            							
+                            <tool id="org.eclipse.cdt.build.core.settings.holder.libs.795106231" name="holder for library settings" superClass="org.eclipse.cdt.build.core.settings.holder.libs"/>
+                            							
+                            <tool id="org.eclipse.cdt.build.core.settings.holder.1325320169" name="Assembly" superClass="org.eclipse.cdt.build.core.settings.holder">
+                                								
+                                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.1961174130" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath">
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include/xcc/c++"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include/xcc/c++/xtensa-elf"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/arch/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/tools/RI-2022.9-win32/XtensaTools/lib/xcc/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/tools/RI-2022.9-win32/XtensaTools/xtensa-elf/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="&quot;C:\usr\xtensa\XtDevTools\install\tools\RI-2022.9-win32\XtensaTools\llvm\lib\clang\10.0.1\include&quot;"/>
+                                    								
+                                </option>
+                                								
+                                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.1643076124" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                                    									
+                                    <listOptionValue builtIn="false" value="_ILP32=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_ACQUIRE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_ACQ_REL=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_CONSUME=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_RELAXED=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_RELEASE=3"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_SEQ_CST=5"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__BIGGEST_ALIGNMENT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR_BIT__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR_UNSIGNED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_BOOL_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR16_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR32_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_INT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_LLONG_LOCK_FREE=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_LONG_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_POINTER_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_SHORT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_WCHAR_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CONSTANT_CFSTRINGS__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__DBL_DECIMAL_DIG__=17"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__DEPRECATED=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ELF__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__EXCEPTIONS=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FINITE_MATH_ONLY__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FLT_DECIMAL_DIG__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FLT_EVAL_METHOD__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_BOOL_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR16_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR32_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_INT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_LLONG_LOCK_FREE=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_LONG_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_POINTER_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_SHORT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_TEST_AND_SET_TRUEVAL=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_WCHAR_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_GNU_INLINE__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_MINOR__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_PATCHLEVEL__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUG__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_ABI_VERSION=1002"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_RTTI=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_WEAK__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ILP32__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_C_SUFFIX__=LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_C_SUFFIX__=LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_WIDTH__=64"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LDBL_DECIMAL_DIG__=17"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LITTLE_ENDIAN__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LONG_LONG_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LONG_MAX__=2147483647L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__NO_INLINE__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OBJC_BOOL_IS_BOOL=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_ALL_SVM_DEVICES=3"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_DEVICE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_SUB_GROUP=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_WORK_GROUP=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_WORK_ITEM=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_BIG_ENDIAN__=4321"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_LITTLE_ENDIAN__=1234"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_PDP_ENDIAN__=3412"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__POINTER_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PRAGMA_REDEFINE_EXTNAME=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SCHAR_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SHRT_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIG_ATOMIC_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIG_ATOMIC_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_DOUBLE__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_FLOAT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_INT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG_DOUBLE__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG_LONG__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_POINTER__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_PTRDIFF_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_SHORT__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_SIZE_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_WCHAR_T__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_WINT_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDCPP_DEFAULT_NEW_ALIGNMENT__=8U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_HOSTED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_UTF_16__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_UTF_32__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_C_SUFFIX__=U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_C_SUFFIX__=ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_C_SUFFIX__=ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_WIDTH__=64"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__USER_LABEL_PREFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__VERSION__=&quot;XtensaTools-14.09.20220930767596"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_UNSIGNED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_WIDTH__=16"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XCC_MINOR__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XCC__=14000"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA_EL__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA_WINDOWED_ABI__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XT_CLANG_MINOR__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XT_CLANG__=14000"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_major__=10"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_minor__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_patchlevel__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_version__=&quot;10.0.1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cplusplus=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_exceptions=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_impl_destroying_delete=201806L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_rtti=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_threadsafe_static_init=200806L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__llvm__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__private_extern__=extern"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__xtensa__=1"/>
+                                    								
+                                </option>
+                                								
+                                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.2103666802" languageId="org.eclipse.cdt.core.assembly" languageName="Assembly" sourceContentType="org.eclipse.cdt.core.asmSource" superClass="org.eclipse.cdt.build.core.settings.holder.inType"/>
+                                							
+                            </tool>
+                            							
+                            <tool id="org.eclipse.cdt.build.core.settings.holder.1455105466" name="GNU C++" superClass="org.eclipse.cdt.build.core.settings.holder">
+                                								
+                                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.236783320" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath">
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include/xcc/c++"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include/xcc/c++/xtensa-elf"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/arch/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/tools/RI-2022.9-win32/XtensaTools/lib/xcc/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/tools/RI-2022.9-win32/XtensaTools/xtensa-elf/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="&quot;C:\usr\xtensa\XtDevTools\install\tools\RI-2022.9-win32\XtensaTools\llvm\lib\clang\10.0.1\include&quot;"/>
+                                    								
+                                </option>
+                                								
+                                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.216324302" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                                    									
+                                    <listOptionValue builtIn="false" value="_ILP32=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_ACQUIRE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_ACQ_REL=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_CONSUME=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_RELAXED=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_RELEASE=3"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_SEQ_CST=5"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__BIGGEST_ALIGNMENT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR_BIT__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR_UNSIGNED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_BOOL_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR16_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR32_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_INT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_LLONG_LOCK_FREE=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_LONG_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_POINTER_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_SHORT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_WCHAR_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CONSTANT_CFSTRINGS__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__DBL_DECIMAL_DIG__=17"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__DEPRECATED=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ELF__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__EXCEPTIONS=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FINITE_MATH_ONLY__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FLT_DECIMAL_DIG__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FLT_EVAL_METHOD__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_BOOL_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR16_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR32_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_INT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_LLONG_LOCK_FREE=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_LONG_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_POINTER_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_SHORT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_TEST_AND_SET_TRUEVAL=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_WCHAR_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_GNU_INLINE__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_MINOR__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_PATCHLEVEL__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUG__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_ABI_VERSION=1002"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_RTTI=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_WEAK__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ILP32__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_C_SUFFIX__=LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_C_SUFFIX__=LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_WIDTH__=64"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LDBL_DECIMAL_DIG__=17"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LITTLE_ENDIAN__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LONG_LONG_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LONG_MAX__=2147483647L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__NO_INLINE__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OBJC_BOOL_IS_BOOL=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_ALL_SVM_DEVICES=3"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_DEVICE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_SUB_GROUP=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_WORK_GROUP=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_WORK_ITEM=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_BIG_ENDIAN__=4321"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_LITTLE_ENDIAN__=1234"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_PDP_ENDIAN__=3412"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__POINTER_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PRAGMA_REDEFINE_EXTNAME=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SCHAR_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SHRT_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIG_ATOMIC_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIG_ATOMIC_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_DOUBLE__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_FLOAT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_INT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG_DOUBLE__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG_LONG__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_POINTER__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_PTRDIFF_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_SHORT__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_SIZE_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_WCHAR_T__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_WINT_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDCPP_DEFAULT_NEW_ALIGNMENT__=8U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_HOSTED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_UTF_16__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_UTF_32__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_C_SUFFIX__=U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_C_SUFFIX__=ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_C_SUFFIX__=ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_WIDTH__=64"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__USER_LABEL_PREFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__VERSION__=&quot;XtensaTools-14.09.20220930767596"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_UNSIGNED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_WIDTH__=16"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XCC_MINOR__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XCC__=14000"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA_EL__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA_WINDOWED_ABI__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XT_CLANG_MINOR__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XT_CLANG__=14000"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_major__=10"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_minor__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_patchlevel__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_version__=&quot;10.0.1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cplusplus=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_exceptions=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_impl_destroying_delete=201806L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_rtti=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_threadsafe_static_init=200806L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__llvm__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__private_extern__=extern"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__xtensa__=1"/>
+                                    								
+                                </option>
+                                								
+                                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.377268731" languageId="org.eclipse.cdt.core.g++" languageName="GNU C++" sourceContentType="org.eclipse.cdt.core.cxxSource,org.eclipse.cdt.core.cxxHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType"/>
+                                							
+                            </tool>
+                            							
+                            <tool id="org.eclipse.cdt.build.core.settings.holder.61901684" name="GNU C" superClass="org.eclipse.cdt.build.core.settings.holder">
+                                								
+                                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.incpaths.466743833" name="Include Paths" superClass="org.eclipse.cdt.build.core.settings.holder.incpaths" valueType="includePath">
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include/xcc/c++"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include/xcc/c++/xtensa-elf"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/arch/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/builds/RI-2022.9-win32/fr_hifi3z_bd5_prod/xtensa-elf/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/tools/RI-2022.9-win32/XtensaTools/lib/xcc/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="C:/usr/xtensa/XtDevTools/install/tools/RI-2022.9-win32/XtensaTools/xtensa-elf/include"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="&quot;C:\usr\xtensa\XtDevTools\install\tools\RI-2022.9-win32\XtensaTools\llvm\lib\clang\10.0.1\include&quot;"/>
+                                    								
+                                </option>
+                                								
+                                <option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="org.eclipse.cdt.build.core.settings.holder.symbols.122036825" name="Symbols" superClass="org.eclipse.cdt.build.core.settings.holder.symbols" valueType="definedSymbols">
+                                    									
+                                    <listOptionValue builtIn="false" value="_ILP32=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_ACQUIRE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_ACQ_REL=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_CONSUME=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_RELAXED=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_RELEASE=3"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ATOMIC_SEQ_CST=5"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__BIGGEST_ALIGNMENT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR_BIT__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CHAR_UNSIGNED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_BOOL_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR16_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR32_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_CHAR_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_INT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_LLONG_LOCK_FREE=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_LONG_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_POINTER_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_SHORT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CLANG_ATOMIC_WCHAR_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__CONSTANT_CFSTRINGS__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__DBL_DECIMAL_DIG__=17"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__DEPRECATED=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ELF__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__EXCEPTIONS=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FINITE_MATH_ONLY__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FLT_DECIMAL_DIG__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__FLT_EVAL_METHOD__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_BOOL_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR16_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR32_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_CHAR_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_INT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_LLONG_LOCK_FREE=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_LONG_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_POINTER_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_SHORT_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_TEST_AND_SET_TRUEVAL=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GCC_ATOMIC_WCHAR_T_LOCK_FREE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_GNU_INLINE__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_MINOR__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC_PATCHLEVEL__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUC__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GNUG__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_ABI_VERSION=1002"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_RTTI=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__GXX_WEAK__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ILP32__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_C_SUFFIX__=LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_C_SUFFIX__=LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTMAX_WIDTH__=64"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INTPTR_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_FAST8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_FMTd__=&quot;hd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_FMTi__=&quot;hi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST16_TYPE__=short"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST32_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_FMTd__=&quot;lld&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_FMTi__=&quot;lli&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_FMTd__=&quot;hhd&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_FMTi__=&quot;hhi&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_LEAST8_TYPE__=signed"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__INT_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LDBL_DECIMAL_DIG__=17"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LITTLE_ENDIAN__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LONG_LONG_MAX__=9223372036854775807LL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__LONG_MAX__=2147483647L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__NO_INLINE__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OBJC_BOOL_IS_BOOL=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_ALL_SVM_DEVICES=3"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_DEVICE=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_SUB_GROUP=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_WORK_GROUP=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__OPENCL_MEMORY_SCOPE_WORK_ITEM=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_BIG_ENDIAN__=4321"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_LITTLE_ENDIAN__=1234"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__ORDER_PDP_ENDIAN__=3412"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__POINTER_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PRAGMA_REDEFINE_EXTNAME=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_FMTd__=&quot;d&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_FMTi__=&quot;i&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__PTRDIFF_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SCHAR_MAX__=127"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SHRT_MAX__=32767"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIG_ATOMIC_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIG_ATOMIC_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_DOUBLE__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_FLOAT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_INT__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG_DOUBLE__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG_LONG__=8"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_LONG__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_POINTER__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_PTRDIFF_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_SHORT__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_SIZE_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_WCHAR_T__=2"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZEOF_WINT_T__=4"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__SIZE_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDCPP_DEFAULT_NEW_ALIGNMENT__=8U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_HOSTED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_UTF_16__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC_UTF_32__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__STDC__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_C_SUFFIX__=U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_C_SUFFIX__=ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_C_SUFFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_C_SUFFIX__=ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTMAX_WIDTH__=64"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINTPTR_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_FAST8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTX__=&quot;hX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTo__=&quot;ho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTu__=&quot;hu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_FMTx__=&quot;hx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST16_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTX__=&quot;X&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTo__=&quot;o&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTu__=&quot;u&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_FMTx__=&quot;x&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_MAX__=4294967295U"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST32_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTX__=&quot;llX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTo__=&quot;llo&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTu__=&quot;llu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_FMTx__=&quot;llx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_MAX__=18446744073709551615ULL"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST64_TYPE__=long"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTX__=&quot;hhX&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTo__=&quot;hho&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTu__=&quot;hhu&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_FMTx__=&quot;hhx&quot;"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_MAX__=255"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__UINT_LEAST8_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__USER_LABEL_PREFIX__"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__VERSION__=&quot;XtensaTools-14.09.20220930767596"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_MAX__=65535"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_TYPE__=unsigned"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_UNSIGNED__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WCHAR_WIDTH__=16"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_MAX__=2147483647"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_TYPE__=int"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__WINT_WIDTH__=32"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XCC_MINOR__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XCC__=14000"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA_EL__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA_WINDOWED_ABI__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XTENSA__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XT_CLANG_MINOR__=9"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__XT_CLANG__=14000"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_major__=10"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_minor__=0"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_patchlevel__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__clang_version__=&quot;10.0.1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cplusplus=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_exceptions=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_impl_destroying_delete=201806L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_rtti=199711L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__cpp_threadsafe_static_init=200806L"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__llvm__=1"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__private_extern__=extern"/>
+                                    									
+                                    <listOptionValue builtIn="false" value="__xtensa__=1"/>
+                                    								
+                                </option>
+                                								
+                                <inputType id="org.eclipse.cdt.build.core.settings.holder.inType.193024979" languageId="org.eclipse.cdt.core.gcc" languageName="GNU C" sourceContentType="org.eclipse.cdt.core.cSource,org.eclipse.cdt.core.cHeader" superClass="org.eclipse.cdt.build.core.settings.holder.inType"/>
+                                							
+                            </tool>
+                            						
+                        </toolChain>
+                        					
+                    </folderInfo>
+                    					
+                    <fileInfo id="Xtensa.1545968600.1273976220" name="codec_split.s" rcbsApplicability="disable" resourcePath="components/modules/audio/codec/codec_split.s" toolsToInvoke=""/>
+                    					
+                    <fileInfo id="Xtensa.1545968600.1256577616" name="codec_decoder_msbc.s" rcbsApplicability="disable" resourcePath="components/modules/audio/codec/codec_decoder_msbc.s" toolsToInvoke=""/>
+                    					
+                    <fileInfo id="Xtensa.1545968600.1772824317" name="codec_encoder_sbc.s" rcbsApplicability="disable" resourcePath="components/modules/audio/codec/codec_encoder_sbc.s" toolsToInvoke=""/>
+                    					
+                    <fileInfo id="Xtensa.1545968600.1375072747" name="codec_encoder_msbc.s" rcbsApplicability="disable" resourcePath="components/modules/audio/codec/codec_encoder_msbc.s" toolsToInvoke=""/>
+                    					
+                    <fileInfo id="Xtensa.1545968600.1760465605" name="codec_decoder_mp3.s" rcbsApplicability="disable" resourcePath="components/modules/audio/codec/codec_decoder_mp3.s" toolsToInvoke=""/>
+                    					
+                    <fileInfo id="Xtensa.1545968600.22293938" name="codec_decoder_sbc.s" rcbsApplicability="disable" resourcePath="components/modules/audio/codec/codec_decoder_sbc.s" toolsToInvoke=""/>
+                    					
+                    <fileInfo id="Xtensa.1545968600.1695972818" name="main_assembly.s" rcbsApplicability="disable" resourcePath="src/main_assembly.s" toolsToInvoke=""/>
+                    					
+                    <sourceEntries>
+                        						
+                        <entry excluding="components/modules/audio/codec/table_split_codec.c|components/modules/audio/codec/table.c|components/modules/audio/codec/codec_split.s|components/modules/audio/codec/codec_encoder_sbc.s|components/modules/audio/codec/codec_encoder_msbc.s|components/modules/audio/codec/codec_decoder_sbc.s|components/modules/audio/codec/codec_decoder_msbc.s|components/modules/audio/codec/codec_decoder_mp3.s|components/modules/audio/codec/sbc_encoder.c|src/FreeRTOS/regtest_xtensa.S|src/FreeRTOS/main_full.c|src/FreeRTOS/main_blinky.c|src/FreeRTOS/common/Minimal/semtest.c|src/FreeRTOS/common/Minimal/recmutex.c|src/FreeRTOS/common/Minimal/integer.c|src/FreeRTOS/common/Minimal/flop.c|src/FreeRTOS/common/Minimal/death.c|src/FreeRTOS/common/Minimal/countsem.c|src/FreeRTOS/common/Minimal/blocktim.c|src/FreeRTOS/common/Minimal/TimerDemo.c|src/FreeRTOS/common/Minimal/TaskNotify.c|src/FreeRTOS/common/Minimal/StreamBufferInterrupt.c|src/FreeRTOS/common/Minimal/StreamBufferDemo.c|src/FreeRTOS/common/Minimal/StaticAllocation.c|src/FreeRTOS/common/Minimal/QueueSetPolling.c|src/FreeRTOS/common/Minimal/QueueSet.c|src/FreeRTOS/common/Minimal/QueueOverwrite.c|src/FreeRTOS/common/Minimal/QPeek.c|src/FreeRTOS/common/Minimal/PollQ.c|src/FreeRTOS/common/Minimal/MessageBufferDemo.c|src/FreeRTOS/common/Minimal/IntSemTest.c|src/FreeRTOS/common/Minimal/IntQueue.c|src/FreeRTOS/common/Minimal/GenQTest.c|src/FreeRTOS/common/Minimal/EventGroupsDemo.c|src/FreeRTOS/common/Minimal/BlockQ.c|src/FreeRTOS/common/Minimal/AbortDelay.c|src/FreeRTOS/IntQueueTimer.c|components/modules/audio/codec/sbc_decoder.c|components/modules/audio/codec/xa_opus_codec_error_handler.c|components/modules/audio/codec/xa_ogg_lib_error_handler.c|components/modules/audio/codec/xa_common_error_handler.c|components/modules/audio/codec/sbc_encoder_v2.c|components/modules/audio/codec/sbc_decoder_v2.c|components/modules/audio/codec/sbc/sbc_primitives.c|components/modules/audio/codec/sbc/sbc.c|components/modules/audio/codec/opus_encoder_v2.c|components/modules/audio/codec/opus_decoder_v2.c|components/modules/audio/codec/opus/celt/vq.c|components/modules/audio/codec/opus/celt/rate.c|components/modules/audio/codec/opus/celt/quant_bands.c|components/modules/audio/codec/opus/celt/pitch.c|components/modules/audio/codec/opus/celt/opus_custom_demo.c|components/modules/audio/codec/opus/celt/modes.c|components/modules/audio/codec/opus/celt/mdct.c|components/modules/audio/codec/opus/celt/mathops.c|components/modules/audio/codec/opus/celt/laplace.c|components/modules/audio/codec/opus/celt/kiss_fft.c|components/modules/audio/codec/opus/celt/entenc.c|components/modules/audio/codec/opus/celt/entdec.c|components/modules/audio/codec/opus/celt/entcode.c|components/modules/audio/codec/opus/celt/cwrs.c|components/modules/audio/codec/opus/celt/celt_lpc.c|components/modules/audio/codec/opus/celt/celt_encoder.c|components/modules/audio/codec/opus/celt/celt_decoder.c|components/modules/audio/codec/opus/celt/celt.c|components/modules/audio/codec/opus/celt/bands.c|components/modules/audio/resample/us_8000_16000_cvsd.c|components/modules/audio/resample/us_8000_16000.c|components/modules/audio/resample/us_32000_64000.c|components/modules/audio/resample/us_16000_32000.c|components/modules/audio/resample/resample_8000_64000.c|components/modules/audio/resample/ds_64000_8000.c|components/modules/audio/resample/ds_64000_32000.c|components/modules/audio/resample/ds_48000_44100.c|components/modules/audio/resample/ds_44100_16000.c|components/modules/audio/resample/ds_32000_16000.c|components/modules/audio/resample/ds_16000_8000.c|components/modules/audio/codec/xa_lc3_error_handler.c|components/modules/audio/codec/pcm_encoder.c|components/modules/audio/codec/pcm_decoder.c|components/modules/audio/codec/opus_header.c|components/modules/audio/codec/opus_encoder.c|components/modules/audio/codec/opus_decoder.c|components/modules/audio/codec/msbc_encoder.c|components/modules/audio/codec/msbc_decoder.c|components/modules/audio/codec/mp3_decoder.c|components/modules/audio/codec/lc3_encoder.c|components/modules/audio/codec/lc3_decoder.c|components/modules/audio/codec/cvsd_encoder.c|components/modules/audio/codec/cvsd_decoder.c|components/modules/audio/codec/aac_encoder.c|components/modules/audio/codec/aac_decoder.c|components/modules/audio/algorithm/webrtc/spl_sqrt.c|components/modules/audio/algorithm/webrtc/sin_table_1024.c|components/modules/audio/algorithm/webrtc/ring_buffer.c|components/modules/audio/algorithm/webrtc/resampler.c|components/modules/audio/algorithm/webrtc/resample_by_2.c|components/modules/audio/algorithm/webrtc/randomization_functions.c|components/modules/audio/algorithm/webrtc/randn_table.c|components/modules/audio/algorithm/webrtc/nsx_core_neon.c|components/modules/audio/algorithm/webrtc/nsx_core.c|components/modules/audio/algorithm/webrtc/ns_core.c|components/modules/audio/algorithm/webrtc/norm_w32.c|components/modules/audio/algorithm/webrtc/norm_w16.c|components/modules/audio/algorithm/webrtc/norm_u32.c|components/modules/audio/algorithm/webrtc/noise_suppression_x.c|components/modules/audio/algorithm/webrtc/noise_suppression.c|components/modules/audio/algorithm/webrtc/min_max_operations.c|components/modules/audio/algorithm/webrtc/get_size_in_bits.c|components/modules/audio/algorithm/webrtc/get_scaling_square.c|components/modules/audio/algorithm/webrtc/fft4g.c|components/modules/audio/algorithm/webrtc/energy.c|components/modules/audio/algorithm/webrtc/echo_cancellation.c|components/modules/audio/algorithm/webrtc/dot_product_with_scale.c|components/modules/audio/algorithm/webrtc/division_operations.c|components/modules/audio/algorithm/webrtc/digital_agc.c|components/modules/audio/algorithm/webrtc/copy_set_operations.c|components/modules/audio/algorithm/webrtc/complex_ifft.c|components/modules/audio/algorithm/webrtc/complex_fft.c|components/modules/audio/algorithm/webrtc/complex_bit_reverse.c|components/modules/audio/algorithm/webrtc/analog_agc.c|components/modules/audio/algorithm/webrtc/aec_core_sse2.c|components/modules/audio/algorithm/webrtc/aec_core.c|components/modules/audio/algorithm/webrtc/add_sat_w16.c|components/modules/audio/algorithm/resample/upsample.c|components/modules/audio/algorithm/resample/fft_realf_2048.c|components/modules/audio/algorithm/resample/downsample.c|components/modules/audio/algorithm/plc/cvsd_plc.c|components/modules/audio/algorithm/drc/drc.c|components/modules/audio/algorithm/audio_webrtc.c|components/modules/freetype/src/winfonts/winfnt.c|components/modules/freetype/src/type42/type42.c|components/modules/freetype/src/type42/t42parse.c|components/modules/freetype/src/type42/t42objs.c|components/modules/freetype/src/type42/t42drivr.c|components/modules/freetype/src/type1/type1.c|components/modules/freetype/src/type1/t1parse.c|components/modules/freetype/src/type1/t1objs.c|components/modules/freetype/src/type1/t1load.c|components/modules/freetype/src/type1/t1gload.c|components/modules/freetype/src/type1/t1driver.c|components/modules/freetype/src/type1/t1afm.c|components/modules/freetype/src/truetype/ttsubpix.c|components/modules/freetype/src/truetype/ttpload.c|components/modules/freetype/src/truetype/ttobjs.c|components/modules/freetype/src/truetype/ttinterp.c|components/modules/freetype/src/truetype/ttgxvar.c|components/modules/freetype/src/truetype/ttgload.c|components/modules/freetype/src/truetype/ttdriver.c|components/modules/freetype/src/truetype/truetype.c|components/modules/freetype/src/tools/vms_shorten_symbol.c|components/modules/freetype/src/tools/test_trig.c|components/modules/freetype/src/tools/test_bbox.c|components/modules/freetype/src/tools/test_afm.c|components/modules/freetype/src/tools/ftrandom/ftrandom.c|components/modules/freetype/src/tools/apinames.c|components/modules/freetype/src/svg/svg.c|components/modules/freetype/src/svg/ftsvg.c|components/modules/freetype/src/smooth/smooth.c|components/modules/freetype/src/smooth/ftsmooth.c|components/modules/freetype/src/sfnt/woff2tags.c|components/modules/freetype/src/sfnt/ttsvg.c|components/modules/freetype/src/sfnt/ttsbit.c|components/modules/freetype/src/sfnt/ttpost.c|components/modules/freetype/src/sfnt/ttmtx.c|components/modules/freetype/src/sfnt/ttload.c|components/modules/freetype/src/sfnt/ttkern.c|components/modules/freetype/src/sfnt/ttcpal.c|components/modules/freetype/src/sfnt/ttcolr.c|components/modules/freetype/src/sfnt/ttcmap.c|components/modules/freetype/src/sfnt/ttbdf.c|components/modules/freetype/src/sfnt/sfwoff2.c|components/modules/freetype/src/sfnt/sfwoff.c|components/modules/freetype/src/sfnt/sfobjs.c|components/modules/freetype/src/sfnt/sfnt.c|components/modules/freetype/src/sfnt/sfdriver.c|components/modules/freetype/src/sfnt/pngshim.c|components/modules/freetype/src/sdf/sdf.c|components/modules/freetype/src/sdf/ftsdfrend.c|components/modules/freetype/src/sdf/ftsdfcommon.c|components/modules/freetype/src/sdf/ftsdf.c|components/modules/freetype/src/sdf/ftbsdf.c|components/modules/freetype/src/raster/raster.c|components/modules/freetype/src/raster/ftrend1.c|components/modules/freetype/src/raster/ftraster.c|components/modules/freetype/src/psnames/psnames.c|components/modules/freetype/src/psnames/psmodule.c|components/modules/freetype/src/pshinter/pshrec.c|components/modules/freetype/src/pshinter/pshmod.c|components/modules/freetype/src/pshinter/pshinter.c|components/modules/freetype/src/pshinter/pshglob.c|components/modules/freetype/src/pshinter/pshalgo.c|components/modules/freetype/src/psaux/t1decode.c|components/modules/freetype/src/psaux/t1cmap.c|components/modules/freetype/src/psaux/psstack.c|components/modules/freetype/src/psaux/psread.c|components/modules/freetype/src/psaux/psobjs.c|components/modules/freetype/src/psaux/psintrp.c|components/modules/freetype/src/psaux/pshints.c|components/modules/freetype/src/psaux/psft.c|components/modules/freetype/src/psaux/psfont.c|components/modules/freetype/src/psaux/pserror.c|components/modules/freetype/src/psaux/psconv.c|components/modules/freetype/src/psaux/psblues.c|components/modules/freetype/src/psaux/psauxmod.c|components/modules/freetype/src/psaux/psaux.c|components/modules/freetype/src/psaux/psarrst.c|components/modules/freetype/src/psaux/cffdecode.c|components/modules/freetype/src/psaux/afmparse.c|components/modules/freetype/src/pfr/pfrsbit.c|components/modules/freetype/src/pfr/pfrobjs.c|components/modules/freetype/src/pfr/pfrload.c|components/modules/freetype/src/pfr/pfrgload.c|components/modules/freetype/src/pfr/pfrdrivr.c|components/modules/freetype/src/pfr/pfrcmap.c|components/modules/freetype/src/pfr/pfr.c|components/modules/freetype/src/pcf/pcfutil.c|components/modules/freetype/src/pcf/pcfread.c|components/modules/freetype/src/pcf/pcfdrivr.c|components/modules/freetype/src/pcf/pcf.c|components/modules/freetype/src/otvalid/otvmod.c|components/modules/freetype/src/otvalid/otvmath.c|components/modules/freetype/src/otvalid/otvjstf.c|components/modules/freetype/src/otvalid/otvgsub.c|components/modules/freetype/src/otvalid/otvgpos.c|components/modules/freetype/src/otvalid/otvgdef.c|components/modules/freetype/src/otvalid/otvcommn.c|components/modules/freetype/src/otvalid/otvbase.c|components/modules/freetype/src/otvalid/otvalid.c|components/modules/freetype/src/lzw/ftzopen.c|components/modules/freetype/src/lzw/ftlzw.c|components/modules/freetype/src/gzip/zutil.c|components/modules/freetype/src/gzip/inftrees.c|components/modules/freetype/src/gzip/inflate.c|components/modules/freetype/src/gzip/inffast.c|components/modules/freetype/src/gzip/ftgzip.c|components/modules/freetype/src/gzip/crc32.c|components/modules/freetype/src/gzip/adler32.c|components/modules/freetype/src/gxvalid/gxvtrak.c|components/modules/freetype/src/gxvalid/gxvprop.c|components/modules/freetype/src/gxvalid/gxvopbd.c|components/modules/freetype/src/gxvalid/gxvmorx5.c|components/modules/freetype/src/gxvalid/gxvmorx4.c|components/modules/freetype/src/gxvalid/gxvmorx2.c|components/modules/freetype/src/gxvalid/gxvmorx1.c|components/modules/freetype/src/gxvalid/gxvmorx0.c|components/modules/freetype/src/gxvalid/gxvmorx.c|components/modules/freetype/src/gxvalid/gxvmort5.c|components/modules/freetype/src/gxvalid/gxvmort4.c|components/modules/freetype/src/gxvalid/gxvmort2.c|components/modules/freetype/src/gxvalid/gxvmort1.c|components/modules/freetype/src/gxvalid/gxvmort0.c|components/modules/freetype/src/gxvalid/gxvmort.c|components/modules/freetype/src/gxvalid/gxvmod.c|components/modules/freetype/src/gxvalid/gxvlcar.c|components/modules/freetype/src/gxvalid/gxvkern.c|components/modules/freetype/src/gxvalid/gxvjust.c|components/modules/freetype/src/gxvalid/gxvfgen.c|components/modules/freetype/src/gxvalid/gxvfeat.c|components/modules/freetype/src/gxvalid/gxvcommn.c|components/modules/freetype/src/gxvalid/gxvbsln.c|components/modules/freetype/src/gxvalid/gxvalid.c|components/modules/freetype/src/dlg/dlgwrap.c|components/modules/freetype/src/cid/type1cid.c|components/modules/freetype/src/cid/cidriver.c|components/modules/freetype/src/cid/cidparse.c|components/modules/freetype/src/cid/cidobjs.c|components/modules/freetype/src/cid/cidload.c|components/modules/freetype/src/cid/cidgload.c|components/modules/freetype/src/cff/cffparse.c|components/modules/freetype/src/cff/cffobjs.c|components/modules/freetype/src/cff/cffload.c|components/modules/freetype/src/cff/cffgload.c|components/modules/freetype/src/cff/cffdrivr.c|components/modules/freetype/src/cff/cffcmap.c|components/modules/freetype/src/cff/cff.c|components/modules/freetype/src/cache/ftcsbits.c|components/modules/freetype/src/cache/ftcmru.c|components/modules/freetype/src/cache/ftcmanag.c|components/modules/freetype/src/cache/ftcimage.c|components/modules/freetype/src/cache/ftcglyph.c|components/modules/freetype/src/cache/ftccmap.c|components/modules/freetype/src/cache/ftccache.c|components/modules/freetype/src/cache/ftcbasic.c|components/modules/freetype/src/cache/ftcache.c|components/modules/freetype/src/bzip2/ftbzip2.c|components/modules/freetype/src/bdf/bdflib.c|components/modules/freetype/src/bdf/bdfdrivr.c|components/modules/freetype/src/bdf/bdf.c|components/modules/freetype/src/base/md5.c|components/modules/freetype/src/base/ftwinfnt.c|components/modules/freetype/src/base/ftutil.c|components/modules/freetype/src/base/fttype1.c|components/modules/freetype/src/base/fttrigon.c|components/modules/freetype/src/base/ftsystem.c|components/modules/freetype/src/base/ftsynth.c|components/modules/freetype/src/base/ftstroke.c|components/modules/freetype/src/base/ftstream.c|components/modules/freetype/src/base/ftsnames.c|components/modules/freetype/src/base/ftrfork.c|components/modules/freetype/src/base/ftpsprop.c|components/modules/freetype/src/base/ftpfr.c|components/modules/freetype/src/base/ftpatent.c|components/modules/freetype/src/base/ftoutln.c|components/modules/freetype/src/base/ftotval.c|components/modules/freetype/src/base/ftobjs.c|components/modules/freetype/src/base/ftmm.c|components/modules/freetype/src/base/ftmac.c|components/modules/freetype/src/base/ftlcdfil.c|components/modules/freetype/src/base/ftinit.c|components/modules/freetype/src/base/fthash.c|components/modules/freetype/src/base/ftgxval.c|components/modules/freetype/src/base/ftglyph.c|components/modules/freetype/src/base/ftgloadr.c|components/modules/freetype/src/base/ftgasp.c|components/modules/freetype/src/base/ftfstype.c|components/modules/freetype/src/base/ftfntfmt.c|components/modules/freetype/src/base/fterrors.c|components/modules/freetype/src/base/ftdebug.c|components/modules/freetype/src/base/ftdbgmem.c|components/modules/freetype/src/base/ftcolor.c|components/modules/freetype/src/base/ftcid.c|components/modules/freetype/src/base/ftcalc.c|components/modules/freetype/src/base/ftbitmap.c|components/modules/freetype/src/base/ftbdf.c|components/modules/freetype/src/base/ftbbox.c|components/modules/freetype/src/base/ftbase.c|components/modules/freetype/src/base/ftadvanc.c|components/modules/freetype/src/autofit/ft-hb.c|components/modules/freetype/src/autofit/autofit.c|components/modules/freetype/src/autofit/afshaper.c|components/modules/freetype/src/autofit/afranges.c|components/modules/freetype/src/autofit/afmodule.c|components/modules/freetype/src/autofit/afloader.c|components/modules/freetype/src/autofit/aflatin.c|components/modules/freetype/src/autofit/afindic.c|components/modules/freetype/src/autofit/afhints.c|components/modules/freetype/src/autofit/afglobal.c|components/modules/freetype/src/autofit/afdummy.c|components/modules/freetype/src/autofit/afcjk.c|components/modules/freetype/src/autofit/afblue.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                        					
+                    </sourceEntries>
+                    				
+                </configuration>
+                			
+            </storageModule>
+            			
+            <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="Xtensa.1545968600" moduleId="org.eclipse.cdt.core.settings" name="Xtensa">
+                				
+                <externalSettings/>
+                				
+                <extensions>
+                    					
+                    <extension id="com.tensilica.xide.cdt.XtensaELF" point="org.eclipse.cdt.core.BinaryParser"/>
+                    					
+                    <extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="org.eclipse.cdt.core.VCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="org.eclipse.cdt.core.CWDLocator" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="com.tensilica.xide.cdt.TCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="com.tensilica.xide.cdt.XtLDErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="com.tensilica.xide.cdt.XCCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    					
+                    <extension id="com.tensilica.xide.cdt.FlexLmErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    				
+                </extensions>
+                			
+            </storageModule>
+            			
+            <storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+            		
+        </cconfiguration>
+        	
+    </storageModule>
+    	
+    <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        		
+        <project id="demos.null.1981874629" name="demos"/>
+        	
+    </storageModule>
+    	
+    <storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
+    	
+    <storageModule moduleId="scannerConfiguration">
+        		
+        <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
+        		
+        <scannerConfigBuildInfo instanceId="Xtensa.1545968600">
+            			
+            <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
+            		
+        </scannerConfigBuildInfo>
+        	
+    </storageModule>
+    	
+    <storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
+    	
+    <storageModule moduleId="refreshScope"/>
+    
+</cproject>

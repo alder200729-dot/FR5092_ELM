@@ -1,0 +1,31 @@
+# Object files
+*.o
+*.d
+
+# Executables
+#*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+*.bin
+
+#sourceinsight
+*.sisc
+*.xls
+/btdm_host.si4project/Backup/*
+/btdm_host.si4project/*
+/btdm_host.si4project/*
+
+#project
+.metadata/*
+.metabinary/*
+**/hifi3_bd5/Release*
+**/hifi3_bd5/Debug*
+**/arm_dap_apb/Release*
+**/arm_dap_apb/Debug*
+**/fr_hifi3z_bd5/Release*
+**/fr_hifi3z_bd5/Debug*
+**/fr_hifi3z_bd5_fpga/Release*
+**/fr_hifi3z_bd5_fpga/Debug*

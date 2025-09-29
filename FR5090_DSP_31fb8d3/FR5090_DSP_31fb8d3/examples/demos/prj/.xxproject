@@ -1,0 +1,1110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xxProperties>
+    	
+    <propertyGroup name="project.information">
+        		
+        <version value="3.0"/>
+        	
+    </propertyGroup>
+    	
+    <propertyGroup name="build.property">
+        		
+        <buildTarget defaultTarget="Release"/>
+        	
+    </propertyGroup>
+    	
+    <propertyGroup name="build.exclusion.data">
+        		
+        <buildExclusionDatas>
+            			
+            <exclusionSet name="Default" selected="1">
+                				
+                <excludedEntry data="/.*/bin/.*"/>
+                			
+            </exclusionSet>
+            			
+            <exclusionSet name="Set_Debug" selected="0" target="Debug">
+                				
+                <excludedEntry data="/.*/bin/.*"/>
+                				
+                <excludedEntry data="/.*/components/modules/common/co_list\.c"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/algorithm/audio_webrtc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/drc/drc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/plc/cvsd_plc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/downsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/fft_realf_2048\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/upsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/add_sat_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core_sse2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/analog_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_bit_reverse\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_ifft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/copy_set_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/digital_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/division_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/dot_product_with_scale\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/echo_cancellation\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/energy\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/fft4g\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_scaling_square\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_size_in_bits\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/min_max_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression_x\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_u32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ns_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core_neon\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randn_table\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randomization_functions\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resample_by_2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resampler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ring_buffer\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/sin_table_1024\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/spl_sqrt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/mp3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_header\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_lc3_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_16000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_32000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_44100_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_48000_44100\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/resample_8000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_16000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_32000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000_cvsd\.c"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_lpc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/cwrs\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entcode\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entdec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entenc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/kiss_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/laplace\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mathops\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mdct\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/modes\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/opus_custom_demo\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/pitch\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/quant_bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/rate\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/vq\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc_primitives\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_common_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_ogg_lib_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_opus_codec_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/IntQueueTimer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_blinky\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_full\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/regtest_xtensa\.S"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/AbortDelay\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/BlockQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/EventGroupsDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/GenQTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntQueue\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntSemTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/MessageBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/PollQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QPeek\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueOverwrite\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSet\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSetPolling\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StaticAllocation\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferInterrupt\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TaskNotify\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TimerDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/blocktim\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/countsem\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/death\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/flop\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/integer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/recmutex\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/semtest\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_mp3\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_split\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table_split_codec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table\.c"/>
+                			
+            </exclusionSet>
+            			
+            <exclusionSet name="Set_Release" selected="0" target="Release">
+                				
+                <excludedEntry data="/.*/bin/.*"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/algorithm/audio_webrtc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/drc/drc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/plc/cvsd_plc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/downsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/fft_realf_2048\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/upsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/add_sat_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core_sse2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/analog_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_bit_reverse\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_ifft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/copy_set_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/digital_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/division_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/dot_product_with_scale\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/echo_cancellation\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/energy\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/fft4g\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_scaling_square\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_size_in_bits\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/min_max_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression_x\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_u32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ns_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core_neon\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randn_table\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randomization_functions\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resample_by_2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resampler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ring_buffer\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/sin_table_1024\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/spl_sqrt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/mp3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_header\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_lc3_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_16000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_32000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_44100_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_48000_44100\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/resample_8000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_16000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_32000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000_cvsd\.c"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_lpc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/cwrs\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entcode\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entdec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entenc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/kiss_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/laplace\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mathops\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mdct\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/modes\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/opus_custom_demo\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/pitch\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/quant_bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/rate\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/vq\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc_primitives\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_common_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_ogg_lib_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_opus_codec_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/IntQueueTimer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_blinky\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_full\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/regtest_xtensa\.S"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/AbortDelay\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/BlockQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/EventGroupsDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/GenQTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntQueue\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntSemTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/MessageBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/PollQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QPeek\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueOverwrite\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSet\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSetPolling\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StaticAllocation\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferInterrupt\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TaskNotify\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TimerDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/blocktim\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/countsem\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/death\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/flop\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/integer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/recmutex\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/semtest\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_mp3\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_split\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table_split_codec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table\.c"/>
+                			
+            </exclusionSet>
+            			
+            <exclusionSet name="Set_ReleaseSize" selected="0" target="ReleaseSize">
+                				
+                <excludedEntry data="/.*/bin/.*"/>
+                				
+                <excludedEntry data="/.*/src/main\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/common/co_list\.c"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/algorithm/audio_webrtc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/drc/drc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/plc/cvsd_plc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/downsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/fft_realf_2048\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/upsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/add_sat_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core_sse2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/analog_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_bit_reverse\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_ifft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/copy_set_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/digital_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/division_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/dot_product_with_scale\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/echo_cancellation\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/energy\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/fft4g\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_scaling_square\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_size_in_bits\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/min_max_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression_x\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_u32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ns_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core_neon\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randn_table\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randomization_functions\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resample_by_2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resampler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ring_buffer\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/sin_table_1024\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/spl_sqrt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/mp3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_header\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_lc3_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_16000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_32000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_44100_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_48000_44100\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/resample_8000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_16000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_32000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000_cvsd\.c"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_lpc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/cwrs\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entcode\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entdec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entenc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/kiss_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/laplace\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mathops\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mdct\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/modes\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/opus_custom_demo\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/pitch\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/quant_bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/rate\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/vq\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc_primitives\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_common_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_ogg_lib_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_opus_codec_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/IntQueueTimer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_blinky\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_full\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/regtest_xtensa\.S"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/AbortDelay\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/BlockQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/EventGroupsDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/GenQTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntQueue\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntSemTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/MessageBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/PollQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QPeek\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueOverwrite\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSet\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSetPolling\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StaticAllocation\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferInterrupt\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TaskNotify\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TimerDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/blocktim\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/countsem\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/death\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/flop\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/integer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/recmutex\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/semtest\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_mp3\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_split\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table_split_codec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table\.c"/>
+                			
+            </exclusionSet>
+            			
+            <exclusionSet name="Set_WithoutROM" selected="0" target="WithoutROM">
+                				
+                <excludedEntry data="/.*/bin/.*"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/algorithm/audio_webrtc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/drc/drc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/plc/cvsd_plc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/downsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/fft_realf_2048\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/resample/upsample\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/add_sat_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/aec_core_sse2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/analog_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_bit_reverse\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/complex_ifft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/copy_set_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/digital_agc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/division_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/dot_product_with_scale\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/echo_cancellation\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/energy\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/fft4g\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_scaling_square\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/get_size_in_bits\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/min_max_operations\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/noise_suppression_x\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_u32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w16\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/norm_w32\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ns_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/nsx_core_neon\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randn_table\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/randomization_functions\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resample_by_2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/resampler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/ring_buffer\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/sin_table_1024\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/algorithm/webrtc/spl_sqrt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/aac_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/cvsd_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/lc3_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/mp3_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/msbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_header\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/pcm_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_lc3_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_16000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_32000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_44100_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_48000_44100\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/ds_64000_8000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/resample_8000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_16000_32000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_32000_64000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/resample/us_8000_16000_cvsd\.c"/>
+                			
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder_v2\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/celt_lpc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/cwrs\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entcode\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entdec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/entenc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/kiss_fft\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/laplace\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mathops\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/mdct\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/modes\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/opus_custom_demo\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/pitch\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/quant_bands\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/rate\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/opus/celt/vq\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc/sbc_primitives\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_common_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_ogg_lib_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/xa_opus_codec_error_handler\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_decoder\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/IntQueueTimer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_blinky\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/main_full\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/regtest_xtensa\.S"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/AbortDelay\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/BlockQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/EventGroupsDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/GenQTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntQueue\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/IntSemTest\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/MessageBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/PollQ\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QPeek\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueOverwrite\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSet\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/QueueSetPolling\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StaticAllocation\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/StreamBufferInterrupt\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TaskNotify\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/TimerDemo\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/blocktim\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/countsem\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/death\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/flop\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/integer\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/recmutex\.c"/>
+                				
+                <excludedEntry data="/.*/src/FreeRTOS/common/Minimal/semtest\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/sbc_encoder\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_mp3\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_decoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_msbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_encoder_sbc\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/codec_split\.s"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table_split_codec\.c"/>
+                				
+                <excludedEntry data="/.*/components/modules/audio/codec/table\.c"/>
+                			
+            </exclusionSet>
+            		
+        </buildExclusionDatas>
+        	
+    </propertyGroup>
+    	
+    <propertyGroup name="build.auto.includes">
+        		
+        <exportDirs autoConsumeDirs="true" includeDepDirs="true" mode="auto"/>
+        	
+    </propertyGroup>
+    	
+    <propertyGroup name="library.dependencies"/>
+    	
+    <propertyGroup name="build.custom.steps"/>
+    
+</xxProperties>
