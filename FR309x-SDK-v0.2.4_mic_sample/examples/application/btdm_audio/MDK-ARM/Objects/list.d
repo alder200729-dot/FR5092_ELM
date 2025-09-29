@@ -1,0 +1,12 @@
+./objects/list.o: ..\..\..\..\components\modules\FreeRTOS\list.c \
+  E:\software\Keil5\ARM\ARMCLANG\Bin\..\include\stdlib.h \
+  ..\..\..\..\components\modules\FreeRTOS\include\FreeRTOS.h \
+  E:\software\Keil5\ARM\ARMCLANG\Bin\..\include\stddef.h \
+  E:\software\Keil5\ARM\ARMCLANG\Bin\..\include\stdint.h \
+  ..\Inc\FreeRTOSConfig.h ..\Inc\app_config.h \
+  ..\..\..\..\components\modules\FreeRTOS\include\projdefs.h \
+  ..\..\..\..\components\modules\FreeRTOS\include\portable.h \
+  ..\..\..\..\components\modules\FreeRTOS\include\deprecated_definitions.h \
+  ..\..\..\..\components\modules\FreeRTOS\portable\ARMv8M\non_secure\portable\GCC\ARM_CM33_NTZ\portmacro.h \
+  ..\..\..\..\components\modules\FreeRTOS\include\mpu_wrappers.h \
+  ..\..\..\..\components\modules\FreeRTOS\include\list.h

@@ -1,0 +1,1934 @@
+Component: ARM Compiler 6.16 Tool: armlink [5dfeaa00]
+
+==============================================================================
+
+Section Cross References
+
+    system_fr30xx.o(.text.$Sub$$main) refers to system_fr30xx.o(ram_code.066) for main_entry_point
+    system_fr30xx.o(.text.$Sub$$main) refers to main.o(.text.main) for $Super$$main
+    system_fr30xx.o(.ARM.exidx.text.$Sub$$main) refers to system_fr30xx.o(.text.$Sub$$main) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.066) refers to driver_flash.o(ram_code.13471) for flash_preinit
+    system_fr30xx.o(ram_code.066) refers to trim_fr30xx.o(.text.trim_cp_config) for trim_cp_config
+    system_fr30xx.o(ram_code.066) refers to trim_fr30xx.o(.text.trim_ft_config) for trim_ft_config
+    system_fr30xx.o(.ARM.exidxram_code.066) refers to system_fr30xx.o(ram_code.066) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidx.text.SystemInit) refers to system_fr30xx.o(.text.SystemInit) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.2136) refers to system_fr30xx.o(.data.System_CORE_HSCLK) for System_CORE_HSCLK
+    system_fr30xx.o(.ARM.exidxram_code.2136) refers to system_fr30xx.o(ram_code.2136) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.3193) refers to trim_fr30xx.o(ram_code.0148) for trim_cp_get_version
+    system_fr30xx.o(ram_code.3193) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    system_fr30xx.o(ram_code.3193) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    system_fr30xx.o(ram_code.3193) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    system_fr30xx.o(ram_code.3193) refers to system_fr30xx.o(ram_code.176) for mul_mod
+    system_fr30xx.o(ram_code.3193) refers to system_fr30xx.o(.bss.System_SPLLCLK) for System_SPLLCLK
+    system_fr30xx.o(.ARM.exidxram_code.3193) refers to system_fr30xx.o(ram_code.3193) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidxram_code.111050) refers to system_fr30xx.o(ram_code.111050) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidxram_code.176) refers to system_fr30xx.o(ram_code.176) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.4311) refers to trim_fr30xx.o(ram_code.0148) for trim_cp_get_version
+    system_fr30xx.o(ram_code.4311) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    system_fr30xx.o(ram_code.4311) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    system_fr30xx.o(ram_code.4311) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    system_fr30xx.o(ram_code.4311) refers to system_fr30xx.o(ram_code.176) for mul_mod
+    system_fr30xx.o(ram_code.4311) refers to system_fr30xx.o(.bss.System_AUPLLCLK) for System_AUPLLCLK
+    system_fr30xx.o(.ARM.exidxram_code.4311) refers to system_fr30xx.o(ram_code.4311) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidx.text.System_AUPLL_Inc) refers to system_fr30xx.o(.text.System_AUPLL_Inc) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidx.text.System_AUPLL_Dec) refers to system_fr30xx.o(.text.System_AUPLL_Dec) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.5440) refers to system_fr30xx.o(.data.System_CORE_HSCLK) for System_CORE_HSCLK
+    system_fr30xx.o(ram_code.5440) refers to system_fr30xx.o(.data.SystemDSPClock) for SystemDSPClock
+    system_fr30xx.o(ram_code.5440) refers to system_fr30xx.o(.data.SystemCoreClock) for SystemCoreClock
+    system_fr30xx.o(ram_code.5440) refers to system_fr30xx.o(.bss.System_SPLLCLK) for System_SPLLCLK
+    system_fr30xx.o(.ARM.exidxram_code.5440) refers to system_fr30xx.o(ram_code.5440) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.6476) refers to system_fr30xx.o(.data.SystemCoreClock) for SystemCoreClock
+    system_fr30xx.o(.ARM.exidxram_code.6476) refers to system_fr30xx.o(ram_code.6476) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_get_DSPClock) refers to system_fr30xx.o(.data.SystemDSPClock) for SystemDSPClock
+    system_fr30xx.o(.ARM.exidx.text.system_get_DSPClock) refers to system_fr30xx.o(.text.system_get_DSPClock) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_get_CORE_HSCLK) refers to system_fr30xx.o(.data.System_CORE_HSCLK) for System_CORE_HSCLK
+    system_fr30xx.o(.ARM.exidx.text.system_get_CORE_HSCLK) refers to system_fr30xx.o(.text.system_get_CORE_HSCLK) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_get_SPLLCLK) refers to system_fr30xx.o(.bss.System_SPLLCLK) for System_SPLLCLK
+    system_fr30xx.o(.ARM.exidx.text.system_get_SPLLCLK) refers to system_fr30xx.o(.text.system_get_SPLLCLK) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_get_AUPLLCLK) refers to system_fr30xx.o(.bss.System_AUPLLCLK) for System_AUPLLCLK
+    system_fr30xx.o(.ARM.exidx.text.system_get_AUPLLCLK) refers to system_fr30xx.o(.text.system_get_AUPLLCLK) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.7496) refers to system_fr30xx.o(.data.System_LPRCCLK) for System_LPRCCLK
+    system_fr30xx.o(.ARM.exidxram_code.7496) refers to system_fr30xx.o(ram_code.7496) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_set_LPRCCLK) refers to system_fr30xx.o(.data.System_LPRCCLK) for System_LPRCCLK
+    system_fr30xx.o(.ARM.exidx.text.system_set_LPRCCLK) refers to system_fr30xx.o(.text.system_set_LPRCCLK) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_get_peripheral_clock) refers to system_fr30xx.o(.text.system_get_SPLLCLK) for system_get_SPLLCLK
+    system_fr30xx.o(.text.system_get_peripheral_clock) refers to system_fr30xx.o(.text.system_get_CORE_HSCLK) for system_get_CORE_HSCLK
+    system_fr30xx.o(.text.system_get_peripheral_clock) refers to system_fr30xx.o(.text.system_get_AUPLLCLK) for system_get_AUPLLCLK
+    system_fr30xx.o(.ARM.exidx.text.system_get_peripheral_clock) refers to system_fr30xx.o(.text.system_get_peripheral_clock) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidxram_code_front) refers to system_fr30xx.o(ram_code_front) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.9898) refers to driver_pmu.o(.text.pmu_ram_retention_set) for pmu_ram_retention_set
+    system_fr30xx.o(ram_code.9898) refers to driver_pmu.o(ram_code.1174) for pmu_adjust_onoff_timing
+    system_fr30xx.o(ram_code.9898) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    system_fr30xx.o(ram_code.9898) refers to trim_fr30xx.o(ram_code.1308) for trim_reconfig_pkvdd
+    system_fr30xx.o(ram_code.9898) refers to driver_flash.o(ram_code.301107) for flash_enter_deep_sleep
+    system_fr30xx.o(ram_code.9898) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    system_fr30xx.o(ram_code.9898) refers to system_fr30xx.o(ram_code.8860) for power_off_enter
+    system_fr30xx.o(.ARM.exidxram_code.9898) refers to system_fr30xx.o(ram_code.9898) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.8860) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    system_fr30xx.o(ram_code.8860) refers to system_fr30xx.o(ram_code_front) for power_on
+    system_fr30xx.o(ram_code.8860) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    system_fr30xx.o(ram_code.8860) refers to trim_fr30xx.o(ram_code.1308) for trim_reconfig_pkvdd
+    system_fr30xx.o(.ARM.exidxram_code.8860) refers to system_fr30xx.o(ram_code.8860) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_power_off_post_process) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    system_fr30xx.o(.text.system_power_off_post_process) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    system_fr30xx.o(.text.system_power_off_post_process) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    system_fr30xx.o(.text.system_power_off_post_process) refers to system_fr30xx.o(ram_code.9898) for system_power_off
+    system_fr30xx.o(.ARM.exidx.text.system_power_off_post_process) refers to system_fr30xx.o(.text.system_power_off_post_process) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidx.text.system_dmac_request_id_config) refers to system_fr30xx.o(.text.system_dmac_request_id_config) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.10978) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    system_fr30xx.o(ram_code.10978) refers to driver_flash.o(ram_code.15531) for flash_enable_quad
+    system_fr30xx.o(ram_code.10978) refers to driver_flash.o(ram_code.20675) for flash_init_controller
+    system_fr30xx.o(ram_code.10978) refers to driver_flash.o(ram_code.21733) for flash_set_baudrate
+    system_fr30xx.o(ram_code.10978) refers to system_fr30xx.o(.data.System_CORE_HSCLK) for System_CORE_HSCLK
+    system_fr30xx.o(ram_code.10978) refers to system_fr30xx.o(.bss.System_SPLLCLK) for System_SPLLCLK
+    system_fr30xx.o(ram_code.10978) refers to system_fr30xx.o(.bss.System_AUPLLCLK) for System_AUPLLCLK
+    system_fr30xx.o(ram_code.10978) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    system_fr30xx.o(.ARM.exidxram_code.10978) refers to system_fr30xx.o(ram_code.10978) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidxram_code.161246) refers to system_fr30xx.o(ram_code.161246) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidxram_code.151236) refers to system_fr30xx.o(ram_code.151236) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidxram_code.121065) refers to system_fr30xx.o(ram_code.121065) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidxram_code.131104) refers to system_fr30xx.o(ram_code.131104) for [Anonymous Symbol]
+    system_fr30xx.o(ram_code.141127) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    system_fr30xx.o(ram_code.141127) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    system_fr30xx.o(ram_code.141127) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    system_fr30xx.o(ram_code.141127) refers to system_fr30xx.o(.bss.system_lvd_protect_handle.check_count) for system_lvd_protect_handle.check_count
+    system_fr30xx.o(ram_code.141127) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    system_fr30xx.o(.ARM.exidxram_code.141127) refers to system_fr30xx.o(ram_code.141127) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_prevent_sleep_set) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    system_fr30xx.o(.text.system_prevent_sleep_set) refers to system_fr30xx.o(.data.system_prevent_sleep_label) for system_prevent_sleep_label
+    system_fr30xx.o(.text.system_prevent_sleep_set) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    system_fr30xx.o(.ARM.exidx.text.system_prevent_sleep_set) refers to system_fr30xx.o(.text.system_prevent_sleep_set) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_prevent_sleep_clear) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    system_fr30xx.o(.text.system_prevent_sleep_clear) refers to system_fr30xx.o(.data.system_prevent_sleep_label) for system_prevent_sleep_label
+    system_fr30xx.o(.text.system_prevent_sleep_clear) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    system_fr30xx.o(.ARM.exidx.text.system_prevent_sleep_clear) refers to system_fr30xx.o(.text.system_prevent_sleep_clear) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_prevent_sleep_get) refers to system_fr30xx.o(.data.system_prevent_sleep_label) for system_prevent_sleep_label
+    system_fr30xx.o(.ARM.exidx.text.system_prevent_sleep_get) refers to system_fr30xx.o(.text.system_prevent_sleep_get) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_reset) refers to driver_pmu_iwdt.o(.text.iwdt_init) for iwdt_init
+    system_fr30xx.o(.text.system_reset) refers to driver_pmu_iwdt.o(.text.iwdt_Enable) for iwdt_Enable
+    system_fr30xx.o(.ARM.exidx.text.system_reset) refers to system_fr30xx.o(.text.system_reset) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_dig_reset) refers to system_fr30xx.o(ram_code.5440) for System_MCU_clock_Config
+    system_fr30xx.o(.text.system_dig_reset) refers to system_fr30xx.o(ram_code.10978) for system_xip_flash_init
+    system_fr30xx.o(.text.system_dig_reset) refers to system_fr30xx.o(.text.__NVIC_SystemReset) for __NVIC_SystemReset
+    system_fr30xx.o(.ARM.exidx.text.system_dig_reset) refers to system_fr30xx.o(.text.system_dig_reset) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidx.text.__NVIC_SystemReset) refers to system_fr30xx.o(.text.__NVIC_SystemReset) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidx.text.GLOBAL_INT_START) refers to system_fr30xx.o(.text.GLOBAL_INT_START) for [Anonymous Symbol]
+    system_fr30xx.o(.ARM.exidx.text.GLOBAL_INT_STOP) refers to system_fr30xx.o(.text.GLOBAL_INT_STOP) for [Anonymous Symbol]
+    system_fr30xx.o(.text.system_get_unique_ID) refers to trim_fr30xx.o(.text.trim_get_device_uuid) for trim_get_device_uuid
+    system_fr30xx.o(.ARM.exidx.text.system_get_unique_ID) refers to system_fr30xx.o(.text.system_get_unique_ID) for [Anonymous Symbol]
+    startup_fr30xx.o(RESET) refers to startup_fr30xx.o(STACK) for __initial_sp
+    startup_fr30xx.o(RESET) refers to startup_fr30xx.o(.text) for Reset_Handler
+    startup_fr30xx.o(RESET) refers to i2s+pdm_demo.o(.text.pdm0_irq) for pdm0_irq
+    startup_fr30xx.o(RESET) refers to driver_pmu.o(.text.pmu_irq) for pmu_irq
+    startup_fr30xx.o(.text) refers to startup_fr30xx.o(STACK) for __stack_limit
+    startup_fr30xx.o(.text) refers to system_fr30xx.o(.text.SystemInit) for SystemInit
+    startup_fr30xx.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    trim_fr30xx.o(.text.trim_cp_config) refers to trim_fr30xx.o(.text.triming_byte_alignment_conversion) for triming_byte_alignment_conversion
+    trim_fr30xx.o(.text.trim_cp_config) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    trim_fr30xx.o(.text.trim_cp_config) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    trim_fr30xx.o(.text.trim_cp_config) refers to trim_fr30xx.o(.bss.pkvdd_wakeup_cfg) for pkvdd_wakeup_cfg
+    trim_fr30xx.o(.text.trim_cp_config) refers to trim_fr30xx.o(.bss.pkvdd_sleep_cfg) for pkvdd_sleep_cfg
+    trim_fr30xx.o(.text.trim_cp_config) refers to trim_fr30xx.o(.bss.CP_trim_version) for CP_trim_version
+    trim_fr30xx.o(.ARM.exidx.text.trim_cp_config) refers to trim_fr30xx.o(.text.trim_cp_config) for [Anonymous Symbol]
+    trim_fr30xx.o(.text.triming_byte_alignment_conversion) refers to driver_efuse.o(.text.eFuse_siso_read) for eFuse_siso_read
+    trim_fr30xx.o(.ARM.exidx.text.triming_byte_alignment_conversion) refers to trim_fr30xx.o(.text.triming_byte_alignment_conversion) for [Anonymous Symbol]
+    trim_fr30xx.o(ram_code.0148) refers to trim_fr30xx.o(.bss.CP_trim_version) for CP_trim_version
+    trim_fr30xx.o(.ARM.exidxram_code.0148) refers to trim_fr30xx.o(ram_code.0148) for [Anonymous Symbol]
+    trim_fr30xx.o(.text.trim_ft_config) refers to trim_fr30xx.o(.bss.FT_Trim_Param) for FT_Trim_Param
+    trim_fr30xx.o(.text.trim_ft_config) refers to driver_flash.o(ram_code.321137) for flash_OTP_read
+    trim_fr30xx.o(.text.trim_ft_config) refers to crc32.o(.text.crc32) for crc32
+    trim_fr30xx.o(.text.trim_ft_config) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    trim_fr30xx.o(.text.trim_ft_config) refers to trim_fr30xx.o(.bss.ADC_Cal_Param) for ADC_Cal_Param
+    trim_fr30xx.o(.ARM.exidx.text.trim_ft_config) refers to trim_fr30xx.o(.text.trim_ft_config) for [Anonymous Symbol]
+    trim_fr30xx.o(.text.trim_get_adc_cal_param) refers to trim_fr30xx.o(.bss.ADC_Cal_Param) for ADC_Cal_Param
+    trim_fr30xx.o(.ARM.exidx.text.trim_get_adc_cal_param) refers to trim_fr30xx.o(.text.trim_get_adc_cal_param) for [Anonymous Symbol]
+    trim_fr30xx.o(.text.trim_get_txpower_param) refers to trim_fr30xx.o(.bss.FT_Trim_Param) for FT_Trim_Param
+    trim_fr30xx.o(.ARM.exidx.text.trim_get_txpower_param) refers to trim_fr30xx.o(.text.trim_get_txpower_param) for [Anonymous Symbol]
+    trim_fr30xx.o(.text.trim_get_ft_version) refers to trim_fr30xx.o(.bss.FT_Trim_Param) for FT_Trim_Param
+    trim_fr30xx.o(.ARM.exidx.text.trim_get_ft_version) refers to trim_fr30xx.o(.text.trim_get_ft_version) for [Anonymous Symbol]
+    trim_fr30xx.o(.text.trim_get_device_uuid) refers to driver_efuse.o(.text.eFuse_siso_read) for eFuse_siso_read
+    trim_fr30xx.o(.text.trim_get_device_uuid) refers to driver_flash.o(ram_code.361444) for flash_gen_uuid
+    trim_fr30xx.o(.ARM.exidx.text.trim_get_device_uuid) refers to trim_fr30xx.o(.text.trim_get_device_uuid) for [Anonymous Symbol]
+    trim_fr30xx.o(ram_code.1308) refers to trim_fr30xx.o(.bss.trim_reconfig_pkvdd.org_app_ldo_cfg) for trim_reconfig_pkvdd.org_app_ldo_cfg
+    trim_fr30xx.o(ram_code.1308) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    trim_fr30xx.o(ram_code.1308) refers to trim_fr30xx.o(.bss.trim_reconfig_pkvdd.org_dsp_dldo_cfg) for trim_reconfig_pkvdd.org_dsp_dldo_cfg
+    trim_fr30xx.o(ram_code.1308) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    trim_fr30xx.o(ram_code.1308) refers to trim_fr30xx.o(.bss.pkvdd_wakeup_cfg) for pkvdd_wakeup_cfg
+    trim_fr30xx.o(ram_code.1308) refers to trim_fr30xx.o(.bss.pkvdd_sleep_cfg) for pkvdd_sleep_cfg
+    trim_fr30xx.o(ram_code.1308) refers to trim_fr30xx.o(.bss.trim_reconfig_pkvdd.org_pkvddram_cfg) for trim_reconfig_pkvdd.org_pkvddram_cfg
+    trim_fr30xx.o(.ARM.exidxram_code.1308) refers to trim_fr30xx.o(ram_code.1308) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidxram_code.029) refers to driver_gpio.o(ram_code.029) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.gpio_set_portpull) refers to driver_gpio.o(.text.gpio_set_portpull) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.gpio_write_group) refers to driver_gpio.o(.text.gpio_write_group) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.gpio_write_pin) refers to driver_gpio.o(.text.gpio_write_pin) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.gpio_read_group) refers to driver_gpio.o(.text.gpio_read_group) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.gpio_read_pin) refers to driver_gpio.o(.text.gpio_read_pin) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.gpio_drive_current_config) refers to driver_gpio.o(.text.gpio_drive_current_config) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.exti_interrupt_enable) refers to driver_gpio.o(.text.exti_interrupt_enable) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.exti_interrupt_disable) refers to driver_gpio.o(.text.exti_interrupt_disable) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.exti_get_LineStatus) refers to driver_gpio.o(.text.exti_get_LineStatus) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.exti_clear_LineStatus) refers to driver_gpio.o(.text.exti_clear_LineStatus) for [Anonymous Symbol]
+    driver_gpio.o(.ARM.exidx.text.exti_set_Filter) refers to driver_gpio.o(.text.exti_set_Filter) for [Anonymous Symbol]
+    driver_frspim.o(.ARM.exidx.text.frspim_init) refers to driver_frspim.o(.text.frspim_init) for [Anonymous Symbol]
+    driver_frspim.o(ram_code.064) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_frspim.o(ram_code.064) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_frspim.o(.ARM.exidxram_code.064) refers to driver_frspim.o(ram_code.064) for [Anonymous Symbol]
+    driver_frspim.o(ram_code.191) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_frspim.o(ram_code.191) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_frspim.o(.ARM.exidxram_code.191) refers to driver_frspim.o(ram_code.191) for [Anonymous Symbol]
+    driver_frspim.o(ram_code.2114) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_frspim.o(ram_code.2114) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_frspim.o(.ARM.exidxram_code.2114) refers to driver_frspim.o(ram_code.2114) for [Anonymous Symbol]
+    driver_frspim.o(ram_code.3137) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_frspim.o(ram_code.3137) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_frspim.o(.ARM.exidxram_code.3137) refers to driver_frspim.o(ram_code.3137) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_init) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_init) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_init) refers to trim_fr30xx.o(ram_code.0148) for trim_cp_get_version
+    driver_pmu.o(.ARM.exidx.text.pmu_init) refers to driver_pmu.o(.text.pmu_init) for [Anonymous Symbol]
+    driver_pmu.o(ram_code.1174) refers to driver_pmu.o(ram_code.052) for us_2_lpcycles
+    driver_pmu.o(ram_code.1174) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidxram_code.1174) refers to driver_pmu.o(ram_code.1174) for [Anonymous Symbol]
+    driver_pmu.o(ram_code.052) refers to system_fr30xx.o(ram_code.7496) for system_get_LPRCCLK
+    driver_pmu.o(ram_code.052) refers to co_util.o(ram_code.3170) for mul_64
+    driver_pmu.o(ram_code.052) refers to co_util.o(ram_code.4192) for simple_div_64
+    driver_pmu.o(.ARM.exidxram_code.052) refers to driver_pmu.o(ram_code.052) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_adc_power_ctrl) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_adc_power_ctrl) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_adc_power_ctrl) refers to driver_pmu.o(.text.pmu_adc_power_ctrl) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_adc_vbe_power_ctrl) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_adc_vbe_power_ctrl) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_adc_vbe_power_ctrl) refers to driver_pmu.o(.text.pmu_adc_vbe_power_ctrl) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_auldo_power_ctrl) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_auldo_power_ctrl) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_auldo_power_ctrl) refers to driver_pmu.o(.text.pmu_auldo_power_ctrl) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_psram_power_ctrl) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_psram_power_ctrl) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_psram_power_ctrl) refers to driver_pmu.o(.text.pmu_psram_power_ctrl) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_charge_enable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_charge_enable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_charge_enable) refers to driver_pmu.o(.text.pmu_charge_enable) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_charge_disable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_charge_disable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_charge_disable) refers to driver_pmu.o(.text.pmu_charge_disable) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_charge_monitor_en) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_charge_monitor_en) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_charge_monitor_en) refers to driver_pmu.o(.text.pmu_enable_isr) for pmu_enable_isr
+    driver_pmu.o(.ARM.exidx.text.pmu_charge_monitor_en) refers to driver_pmu.o(.text.pmu_charge_monitor_en) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_enable_isr) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_enable_isr) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_enable_isr) refers to driver_pmu.o(.text.pmu_enable_isr) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_battery_full_monitor_en) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_battery_full_monitor_en) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_battery_full_monitor_en) refers to driver_pmu.o(.text.pmu_enable_isr) for pmu_enable_isr
+    driver_pmu.o(.ARM.exidx.text.pmu_battery_full_monitor_en) refers to driver_pmu.o(.text.pmu_battery_full_monitor_en) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_lvd_enable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_lvd_enable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_lvd_enable) refers to driver_pmu.o(.text.pmu_enable_isr) for pmu_enable_isr
+    driver_pmu.o(.ARM.exidx.text.pmu_lvd_enable) refers to driver_pmu.o(.text.pmu_lvd_enable) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_adkey0_enable) refers to driver_pmu.o(.text.pmu_set_pin_dir) for pmu_set_pin_dir
+    driver_pmu.o(.text.pmu_adkey0_enable) refers to driver_pmu.o(.text.pmu_set_pin_pull) for pmu_set_pin_pull
+    driver_pmu.o(.text.pmu_adkey0_enable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_adkey0_enable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_adkey0_enable) refers to driver_pmu.o(.text.pmu_enable_isr) for pmu_enable_isr
+    driver_pmu.o(.ARM.exidx.text.pmu_adkey0_enable) refers to driver_pmu.o(.text.pmu_adkey0_enable) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_set_pin_dir) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_set_pin_dir) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_set_pin_dir) refers to driver_pmu.o(.text.pmu_set_pin_dir) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_set_pin_pull) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_set_pin_pull) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_set_pin_pull) refers to driver_pmu.o(.text.pmu_set_pin_pull) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_adkey1_enable) refers to driver_pmu.o(.text.pmu_set_pin_dir) for pmu_set_pin_dir
+    driver_pmu.o(.text.pmu_adkey1_enable) refers to driver_pmu.o(.text.pmu_set_pin_pull) for pmu_set_pin_pull
+    driver_pmu.o(.text.pmu_adkey1_enable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_adkey1_enable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_adkey1_enable) refers to driver_pmu.o(.text.pmu_enable_isr) for pmu_enable_isr
+    driver_pmu.o(.ARM.exidx.text.pmu_adkey1_enable) refers to driver_pmu.o(.text.pmu_adkey1_enable) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_set_3V3_ioldo_voltage) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_set_3V3_ioldo_voltage) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_set_3V3_ioldo_voltage) refers to driver_pmu.o(.text.pmu_set_3V3_ioldo_voltage) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_get_3V3_ioldo_voltage) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.ARM.exidx.text.pmu_get_3V3_ioldo_voltage) refers to driver_pmu.o(.text.pmu_get_3V3_ioldo_voltage) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_set_1V8_ioldo_voltage) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_set_1V8_ioldo_voltage) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_set_1V8_ioldo_voltage) refers to driver_pmu.o(.text.pmu_set_1V8_ioldo_voltage) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_ram_retention_set) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_ram_retention_set) refers to driver_pmu.o(.text.pmu_ram_retention_set) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_ext_xtal32K_control) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_ext_xtal32K_control) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_ext_xtal32K_control) refers to driver_pmu.o(.text.pmu_ext_xtal32K_control) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_low_speed_xtal_config) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_low_speed_xtal_config) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_low_speed_xtal_config) refers to driver_pmu.o(.text.pmu_low_speed_xtal_config) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_set_pin_value) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_set_pin_value) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_set_pin_value) refers to driver_pmu.o(.text.pmu_set_pin_value) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_get_pin_value) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.ARM.exidx.text.pmu_get_pin_value) refers to driver_pmu.o(.text.pmu_get_pin_value) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_set_pin_xor_en) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_set_pin_xor_en) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_set_pin_xor_en) refers to driver_pmu.o(.text.pmu_set_pin_xor_en) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_port_wakeup_func_set) refers to driver_pmu.o(.text.pmu_set_pin_pull) for pmu_set_pin_pull
+    driver_pmu.o(.text.pmu_port_wakeup_func_set) refers to driver_pmu.o(.text.pmu_set_pin_dir) for pmu_set_pin_dir
+    driver_pmu.o(.text.pmu_port_wakeup_func_set) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_port_wakeup_func_set) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_port_wakeup_func_set) refers to driver_pmu.o(.text.pmu_set_pin_xor_en) for pmu_set_pin_xor_en
+    driver_pmu.o(.ARM.exidx.text.pmu_port_wakeup_func_set) refers to driver_pmu.o(.text.pmu_port_wakeup_func_set) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_gpio_int_init) refers to driver_pmu.o(.text.pmu_set_pin_pull) for pmu_set_pin_pull
+    driver_pmu.o(.text.pmu_gpio_int_init) refers to driver_pmu.o(.text.pmu_set_pin_dir) for pmu_set_pin_dir
+    driver_pmu.o(.text.pmu_gpio_int_init) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_gpio_int_init) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.text.pmu_gpio_int_init) refers to driver_pmu.o(.text.pmu_set_pin_xor_en) for pmu_set_pin_xor_en
+    driver_pmu.o(.ARM.exidx.text.pmu_gpio_int_init) refers to driver_pmu.o(.text.pmu_gpio_int_init) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_port_wakeup_func_clear) refers to driver_pmu.o(.text.pmu_set_pin_xor_en) for pmu_set_pin_xor_en
+    driver_pmu.o(.ARM.exidx.text.pmu_port_wakeup_func_clear) refers to driver_pmu.o(.text.pmu_port_wakeup_func_clear) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_disable_isr) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_disable_isr) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_disable_isr) refers to driver_pmu.o(.text.pmu_disable_isr) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_get_isr_state) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.ARM.exidx.text.pmu_get_isr_state) refers to driver_pmu.o(.text.pmu_get_isr_state) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_clear_isr_state) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu.o(.text.pmu_clear_isr_state) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu.o(.ARM.exidx.text.pmu_clear_isr_state) refers to driver_pmu.o(.text.pmu_clear_isr_state) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_Battery_Full_IRQHandler) refers to driver_pmu.o(.text.PMU_Battery_Full_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_Charge_Monitor_IRQHandler) refers to driver_pmu.o(.text.PMU_Charge_Monitor_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.RTC_ALARMA_IRQHandler) refers to driver_pmu.o(.text.RTC_ALARMA_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.RTC_ALARMB_IRQHandler) refers to driver_pmu.o(.text.RTC_ALARMB_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_GPIO_PMU_IRQHandler) refers to driver_pmu.o(.text.PMU_GPIO_PMU_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_GPIO_GROUPH_IRQHandler) refers to driver_pmu.o(.text.PMU_GPIO_GROUPH_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_GPIO_GROUPL_IRQHandler) refers to driver_pmu.o(.text.PMU_GPIO_GROUPL_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_LVD_IRQHandler) refers to driver_pmu.o(.text.PMU_LVD_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_ADKEY0_IRQHandler) refers to driver_pmu.o(.text.PMU_ADKEY0_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_ADKEY1_IRQHandler) refers to driver_pmu.o(.text.PMU_ADKEY1_IRQHandler) for [Anonymous Symbol]
+    driver_pmu.o(.ARM.exidx.text.PMU_IWDT_IRQhandler) refers to driver_pmu.o(.text.PMU_IWDT_IRQhandler) for [Anonymous Symbol]
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.pmu_get_isr_state) for pmu_get_isr_state
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_Battery_Full_IRQHandler) for PMU_Battery_Full_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_Charge_Monitor_IRQHandler) for PMU_Charge_Monitor_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_LVD_IRQHandler) for PMU_LVD_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.RTC_ALARMA_IRQHandler) for RTC_ALARMA_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.RTC_ALARMB_IRQHandler) for RTC_ALARMB_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_GPIO_PMU_IRQHandler) for PMU_GPIO_PMU_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_GPIO_GROUPH_IRQHandler) for PMU_GPIO_GROUPH_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_GPIO_GROUPL_IRQHandler) for PMU_GPIO_GROUPL_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_ADKEY0_IRQHandler) for PMU_ADKEY0_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_ADKEY1_IRQHandler) for PMU_ADKEY1_IRQHandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.PMU_IWDT_IRQhandler) for PMU_IWDT_IRQhandler
+    driver_pmu.o(.text.pmu_irq) refers to driver_pmu.o(.text.pmu_clear_isr_state) for pmu_clear_isr_state
+    driver_pmu.o(.ARM.exidx.text.pmu_irq) refers to driver_pmu.o(.text.pmu_irq) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_init) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu_iwdt.o(.text.iwdt_init) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.text.iwdt_init) refers to driver_pmu_iwdt.o(.text.iwdt_Set_Count) for iwdt_Set_Count
+    driver_pmu_iwdt.o(.text.iwdt_init) refers to driver_pmu_iwdt.o(.text.iwdt_Set_Timeout) for iwdt_Set_Timeout
+    driver_pmu_iwdt.o(.text.iwdt_init) refers to driver_pmu.o(.text.pmu_enable_isr) for pmu_enable_isr
+    driver_pmu_iwdt.o(.text.iwdt_init) refers to driver_pmu.o(.text.pmu_disable_isr) for pmu_disable_isr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_init) refers to driver_pmu_iwdt.o(.text.iwdt_init) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_Set_Count) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Set_Count) refers to driver_pmu_iwdt.o(.text.iwdt_Set_Count) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_Set_Timeout) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Set_Timeout) refers to driver_pmu_iwdt.o(.text.iwdt_Set_Timeout) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_Enable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu_iwdt.o(.text.iwdt_Enable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Enable) refers to driver_pmu_iwdt.o(.text.iwdt_Enable) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_Disable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu_iwdt.o(.text.iwdt_Disable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Disable) refers to driver_pmu_iwdt.o(.text.iwdt_Disable) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_Refresh) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu_iwdt.o(.text.iwdt_Refresh) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Refresh) refers to driver_pmu_iwdt.o(.text.iwdt_Refresh) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_Interrupt_Enable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu_iwdt.o(.text.iwdt_Interrupt_Enable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Interrupt_Enable) refers to driver_pmu_iwdt.o(.text.iwdt_Interrupt_Enable) for [Anonymous Symbol]
+    driver_pmu_iwdt.o(.text.iwdt_Interrupt_Disable) refers to driver_frspim.o(ram_code.064) for frspim_rd
+    driver_pmu_iwdt.o(.text.iwdt_Interrupt_Disable) refers to driver_frspim.o(ram_code.2114) for frspim_wr
+    driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Interrupt_Disable) refers to driver_pmu_iwdt.o(.text.iwdt_Interrupt_Disable) for [Anonymous Symbol]
+    driver_uart.o(.text.uart_IRQHandler) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_uart.o(.text.uart_IRQHandler) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_uart.o(.ARM.exidx.text.uart_IRQHandler) refers to driver_uart.o(.text.uart_IRQHandler) for [Anonymous Symbol]
+    driver_uart.o(.text.uart_init) refers to driver_uart.o(.text.uart_transmit_IT_stop) for uart_transmit_IT_stop
+    driver_uart.o(.text.uart_init) refers to driver_uart.o(.text.uart_receive_IT_stop) for uart_receive_IT_stop
+    driver_uart.o(.text.uart_init) refers to driver_uart.o(.text.uart_config_baudRate) for uart_config_baudRate
+    driver_uart.o(.ARM.exidx.text.uart_init) refers to driver_uart.o(.text.uart_init) for [Anonymous Symbol]
+    driver_uart.o(.text.uart_transmit_IT_stop) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_uart.o(.text.uart_transmit_IT_stop) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_uart.o(.ARM.exidx.text.uart_transmit_IT_stop) refers to driver_uart.o(.text.uart_transmit_IT_stop) for [Anonymous Symbol]
+    driver_uart.o(.text.uart_receive_IT_stop) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_uart.o(.text.uart_receive_IT_stop) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_uart.o(.ARM.exidx.text.uart_receive_IT_stop) refers to driver_uart.o(.text.uart_receive_IT_stop) for [Anonymous Symbol]
+    driver_uart.o(.text.uart_config_baudRate) refers to system_fr30xx.o(.text.system_get_peripheral_clock) for system_get_peripheral_clock
+    driver_uart.o(.text.uart_config_baudRate) refers to uldiv.o(.text) for __aeabi_uldivmod
+    driver_uart.o(.ARM.exidx.text.uart_config_baudRate) refers to driver_uart.o(.text.uart_config_baudRate) for [Anonymous Symbol]
+    driver_uart.o(.ARM.exidx.text.uart_transmit) refers to driver_uart.o(.text.uart_transmit) for [Anonymous Symbol]
+    driver_uart.o(.ARM.exidx.text.uart_receive) refers to driver_uart.o(.text.uart_receive) for [Anonymous Symbol]
+    driver_uart.o(.text.uart_transmit_IT) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_uart.o(.text.uart_transmit_IT) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_uart.o(.ARM.exidx.text.uart_transmit_IT) refers to driver_uart.o(.text.uart_transmit_IT) for [Anonymous Symbol]
+    driver_uart.o(.text.uart_receive_IT) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_uart.o(.text.uart_receive_IT) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_uart.o(.ARM.exidx.text.uart_receive_IT) refers to driver_uart.o(.text.uart_receive_IT) for [Anonymous Symbol]
+    driver_flash.o(ram_code.13471) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(ram_code.13471) refers to driver_flash.o(ram_code.16574) for flash_set_IO_DRV
+    driver_flash.o(ram_code.13471) refers to driver_flash.o(ram_code.26871) for flash_protect_bit_set
+    driver_flash.o(.ARM.exidxram_code.13471) refers to driver_flash.o(ram_code.13471) for [Anonymous Symbol]
+    driver_flash.o(.text.flash_read_id) refers to driver_flash.o(.data.read_id_cmd) for read_id_cmd
+    driver_flash.o(.text.flash_read_id) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(.ARM.exidx.text.flash_read_id) refers to driver_flash.o(.text.flash_read_id) for [Anonymous Symbol]
+    driver_flash.o(ram_code.16574) refers to driver_flash.o(.data.write_volatile_enable_cmd) for write_volatile_enable_cmd
+    driver_flash.o(ram_code.16574) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.16574) refers to driver_flash.o(.data.write_status_3_cmd) for write_status_3_cmd
+    driver_flash.o(.ARM.exidxram_code.16574) refers to driver_flash.o(ram_code.16574) for [Anonymous Symbol]
+    driver_flash.o(ram_code.26871) refers to driver_flash.o(.text.flash_read_status) for flash_read_status
+    driver_flash.o(ram_code.26871) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.26871) refers to driver_flash.o(ram_code.24830) for flash_write_status_volatile
+    driver_flash.o(ram_code.26871) refers to driver_flash.o(ram_code.25851) for flash_write_status_2_volatile
+    driver_flash.o(ram_code.26871) refers to driver_flash.o(ram_code.22793) for flash_write_status
+    driver_flash.o(ram_code.26871) refers to driver_flash.o(ram_code.23815) for flash_write_status_2
+    driver_flash.o(ram_code.26871) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(.ARM.exidxram_code.26871) refers to driver_flash.o(ram_code.26871) for [Anonymous Symbol]
+    driver_flash.o(ram_code.14511) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    driver_flash.o(ram_code.14511) refers to driver_flash.o(.data.read_status_cmd) for read_status_cmd
+    driver_flash.o(ram_code.14511) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(.ARM.exidxram_code.14511) refers to driver_flash.o(ram_code.14511) for [Anonymous Symbol]
+    driver_flash.o(ram_code.15531) refers to driver_flash.o(.data.read_status_cmd) for read_status_cmd
+    driver_flash.o(ram_code.15531) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.15531) refers to driver_flash.o(.data.read_status_h_cmd) for read_status_h_cmd
+    driver_flash.o(ram_code.15531) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(ram_code.15531) refers to driver_flash.o(.data.write_enable_cmd) for write_enable_cmd
+    driver_flash.o(ram_code.15531) refers to driver_flash.o(.data.write_status_h_cmd) for write_status_h_cmd
+    driver_flash.o(ram_code.15531) refers to driver_flash.o(.data.write_status_cmd) for write_status_cmd
+    driver_flash.o(ram_code.15531) refers to driver_flash.o(ram_code.14511) for flash_wait_wip_clear
+    driver_flash.o(.ARM.exidxram_code.15531) refers to driver_flash.o(ram_code.15531) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.17591) refers to driver_flash.o(ram_code.17591) for [Anonymous Symbol]
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.9429) for flash_set_read_single
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.8418) for flash_set_read_fast_single
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.6393) for flash_set_read_dual
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.5382) for flash_set_read_fast_dual
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.3357) for flash_set_read_quad
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.2346) for flash_set_read_fast_quad
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.7404) for flash_set_read_dtr_fast_single
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.4368) for flash_set_read_dtr_fast_dual
+    driver_flash.o(ram_code.18604) refers to driver_flash.o(ram_code.1332) for flash_set_read_dtr_fast_quad
+    driver_flash.o(.ARM.exidxram_code.18604) refers to driver_flash.o(ram_code.18604) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.9429) refers to driver_flash.o(ram_code.9429) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.8418) refers to driver_flash.o(ram_code.8418) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.6393) refers to driver_flash.o(ram_code.6393) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.5382) refers to driver_flash.o(ram_code.5382) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.3357) refers to driver_flash.o(ram_code.3357) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.2346) refers to driver_flash.o(ram_code.2346) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.7404) refers to driver_flash.o(ram_code.7404) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.4368) refers to driver_flash.o(ram_code.4368) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.1332) refers to driver_flash.o(ram_code.1332) for [Anonymous Symbol]
+    driver_flash.o(ram_code.19648) refers to driver_flash.o(ram_code.12456) for flash_set_write_single
+    driver_flash.o(ram_code.19648) refers to driver_flash.o(ram_code.11448) for flash_set_write_dual
+    driver_flash.o(ram_code.19648) refers to driver_flash.o(ram_code.10440) for flash_set_write_quad
+    driver_flash.o(.ARM.exidxram_code.19648) refers to driver_flash.o(ram_code.19648) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.12456) refers to driver_flash.o(ram_code.12456) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.11448) refers to driver_flash.o(ram_code.11448) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.10440) refers to driver_flash.o(ram_code.10440) for [Anonymous Symbol]
+    driver_flash.o(ram_code.20675) refers to driver_flash.o(ram_code.18604) for flash_set_read_type
+    driver_flash.o(ram_code.20675) refers to driver_flash.o(ram_code.19648) for flash_set_write_type
+    driver_flash.o(.ARM.exidxram_code.20675) refers to driver_flash.o(ram_code.20675) for [Anonymous Symbol]
+    driver_flash.o(ram_code.21733) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.21733) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(.ARM.exidxram_code.21733) refers to driver_flash.o(ram_code.21733) for [Anonymous Symbol]
+    driver_flash.o(.text.flash_init) refers to driver_flash.o(ram_code.311120) for flash_exit_deep_sleep
+    driver_flash.o(.text.flash_init) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(.ARM.exidx.text.flash_init) refers to driver_flash.o(.text.flash_init) for [Anonymous Symbol]
+    driver_flash.o(ram_code.311120) refers to driver_flash.o(.data.wakeup_cmd) for wakeup_cmd
+    driver_flash.o(ram_code.311120) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.311120) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    driver_flash.o(.ARM.exidxram_code.311120) refers to driver_flash.o(ram_code.311120) for [Anonymous Symbol]
+    driver_flash.o(.text.flash_read_status) refers to driver_flash.o(.data.read_status_cmd) for read_status_cmd
+    driver_flash.o(.text.flash_read_status) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(.text.flash_read_status) refers to driver_flash.o(.data.read_status_h_cmd) for read_status_h_cmd
+    driver_flash.o(.ARM.exidx.text.flash_read_status) refers to driver_flash.o(.text.flash_read_status) for [Anonymous Symbol]
+    driver_flash.o(ram_code.22793) refers to driver_flash.o(.data.write_enable_cmd) for write_enable_cmd
+    driver_flash.o(ram_code.22793) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.22793) refers to driver_flash.o(.data.write_status_cmd) for write_status_cmd
+    driver_flash.o(ram_code.22793) refers to driver_flash.o(ram_code.14511) for flash_wait_wip_clear
+    driver_flash.o(.ARM.exidxram_code.22793) refers to driver_flash.o(ram_code.22793) for [Anonymous Symbol]
+    driver_flash.o(ram_code.23815) refers to driver_flash.o(.data.write_enable_cmd) for write_enable_cmd
+    driver_flash.o(ram_code.23815) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.23815) refers to driver_flash.o(.data.write_status_2_cmd) for write_status_2_cmd
+    driver_flash.o(ram_code.23815) refers to driver_flash.o(ram_code.14511) for flash_wait_wip_clear
+    driver_flash.o(.ARM.exidxram_code.23815) refers to driver_flash.o(ram_code.23815) for [Anonymous Symbol]
+    driver_flash.o(ram_code.24830) refers to driver_flash.o(.data.write_volatile_enable_cmd) for write_volatile_enable_cmd
+    driver_flash.o(ram_code.24830) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.24830) refers to driver_flash.o(.data.write_status_cmd) for write_status_cmd
+    driver_flash.o(.ARM.exidxram_code.24830) refers to driver_flash.o(ram_code.24830) for [Anonymous Symbol]
+    driver_flash.o(ram_code.25851) refers to driver_flash.o(.data.write_volatile_enable_cmd) for write_volatile_enable_cmd
+    driver_flash.o(ram_code.25851) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.25851) refers to driver_flash.o(.data.write_status_2_cmd) for write_status_2_cmd
+    driver_flash.o(.ARM.exidxram_code.25851) refers to driver_flash.o(ram_code.25851) for [Anonymous Symbol]
+    driver_flash.o(ram_code.27965) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.27965) refers to system_fr30xx.o(ram_code.131104) for system_cache_disable
+    driver_flash.o(ram_code.27965) refers to driver_flash.o(ram_code.26871) for flash_protect_bit_set
+    driver_flash.o(ram_code.27965) refers to driver_flash.o(ram_code.0315) for do_write
+    driver_flash.o(ram_code.27965) refers to driver_flash.o(ram_code.14511) for flash_wait_wip_clear
+    driver_flash.o(ram_code.27965) refers to system_fr30xx.o(ram_code.121065) for system_cache_enable
+    driver_flash.o(ram_code.27965) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(.ARM.exidxram_code.27965) refers to driver_flash.o(ram_code.27965) for [Anonymous Symbol]
+    driver_flash.o(.ARM.exidxram_code.0315) refers to driver_flash.o(ram_code.0315) for [Anonymous Symbol]
+    driver_flash.o(.text.flash_read) refers to memcpya.o(.text) for __aeabi_memcpy
+    driver_flash.o(.ARM.exidx.text.flash_read) refers to driver_flash.o(.text.flash_read) for [Anonymous Symbol]
+    driver_flash.o(ram_code.281048) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.281048) refers to system_fr30xx.o(ram_code.131104) for system_cache_disable
+    driver_flash.o(ram_code.281048) refers to driver_flash.o(ram_code.26871) for flash_protect_bit_set
+    driver_flash.o(ram_code.281048) refers to driver_flash.o(.data.write_enable_cmd) for write_enable_cmd
+    driver_flash.o(ram_code.281048) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.281048) refers to driver_flash.o(.data.sector_erase_cmd) for sector_erase_cmd
+    driver_flash.o(ram_code.281048) refers to driver_flash.o(ram_code.14511) for flash_wait_wip_clear
+    driver_flash.o(ram_code.281048) refers to system_fr30xx.o(ram_code.121065) for system_cache_enable
+    driver_flash.o(ram_code.281048) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(.ARM.exidxram_code.281048) refers to driver_flash.o(ram_code.281048) for [Anonymous Symbol]
+    driver_flash.o(ram_code.291091) refers to driver_flash.o(.data.write_enable_cmd) for write_enable_cmd
+    driver_flash.o(ram_code.291091) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.291091) refers to driver_flash.o(.data.chip_erase_cmd) for chip_erase_cmd
+    driver_flash.o(ram_code.291091) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    driver_flash.o(ram_code.291091) refers to driver_flash.o(ram_code.14511) for flash_wait_wip_clear
+    driver_flash.o(.ARM.exidxram_code.291091) refers to driver_flash.o(ram_code.291091) for [Anonymous Symbol]
+    driver_flash.o(ram_code.301107) refers to driver_flash.o(.data.deep_sleep_cmd) for deep_sleep_cmd
+    driver_flash.o(ram_code.301107) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.301107) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    driver_flash.o(.ARM.exidxram_code.301107) refers to driver_flash.o(ram_code.301107) for [Anonymous Symbol]
+    driver_flash.o(ram_code.321137) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(ram_code.321137) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.321137) refers to driver_flash.o(.data.sec_sector_read_cmd) for sec_sector_read_cmd
+    driver_flash.o(ram_code.321137) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.321137) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(.ARM.exidxram_code.321137) refers to driver_flash.o(ram_code.321137) for [Anonymous Symbol]
+    driver_flash.o(ram_code.331210) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(ram_code.331210) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.331210) refers to driver_flash.o(.data.write_enable_cmd) for write_enable_cmd
+    driver_flash.o(ram_code.331210) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.331210) refers to driver_flash.o(.data.sec_sector_write_cmd) for sec_sector_write_cmd
+    driver_flash.o(ram_code.331210) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    driver_flash.o(ram_code.331210) refers to driver_flash.o(.data.read_status_cmd) for read_status_cmd
+    driver_flash.o(ram_code.331210) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(.ARM.exidxram_code.331210) refers to driver_flash.o(ram_code.331210) for [Anonymous Symbol]
+    driver_flash.o(ram_code.341301) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(ram_code.341301) refers to driver_flash.o(ram_code.321137) for flash_OTP_read
+    driver_flash.o(ram_code.341301) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.341301) refers to driver_flash.o(.data.write_enable_cmd) for write_enable_cmd
+    driver_flash.o(ram_code.341301) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.341301) refers to driver_flash.o(.data.sec_sector_erase_cmd) for sec_sector_erase_cmd
+    driver_flash.o(ram_code.341301) refers to system_fr30xx.o(ram_code.111050) for system_delay_us
+    driver_flash.o(ram_code.341301) refers to driver_flash.o(.data.read_status_cmd) for read_status_cmd
+    driver_flash.o(ram_code.341301) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(ram_code.341301) refers to driver_flash.o(ram_code.331210) for flash_OTP_write
+    driver_flash.o(.ARM.exidxram_code.341301) refers to driver_flash.o(ram_code.341301) for [Anonymous Symbol]
+    driver_flash.o(ram_code.351395) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.351395) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(ram_code.351395) refers to driver_flash.o(.data.read_uuid_cmd) for read_uuid_cmd
+    driver_flash.o(ram_code.351395) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.351395) refers to system_fr30xx.o(ram_code.131104) for system_cache_disable
+    driver_flash.o(ram_code.351395) refers to driver_flash.o(ram_code.0315) for do_write
+    driver_flash.o(ram_code.351395) refers to system_fr30xx.o(ram_code.121065) for system_cache_enable
+    driver_flash.o(ram_code.351395) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(.ARM.exidxram_code.351395) refers to driver_flash.o(ram_code.351395) for [Anonymous Symbol]
+    driver_flash.o(ram_code.361444) refers to system_fr30xx.o(ram_code.161246) for CPU_SR_Save
+    driver_flash.o(ram_code.361444) refers to driver_flash.o(.text.flash_read_id) for flash_read_id
+    driver_flash.o(ram_code.361444) refers to system_fr30xx.o(ram_code.151236) for CPU_SR_Restore
+    driver_flash.o(ram_code.361444) refers to driver_flash.o(.data.read_uuid_cmd) for read_uuid_cmd
+    driver_flash.o(ram_code.361444) refers to driver_qspi.o(ram_code.022) for qspi_stig_cmd
+    driver_flash.o(ram_code.361444) refers to system_fr30xx.o(ram_code.131104) for system_cache_disable
+    driver_flash.o(ram_code.361444) refers to driver_flash.o(ram_code.0315) for do_write
+    driver_flash.o(ram_code.361444) refers to system_fr30xx.o(ram_code.121065) for system_cache_enable
+    driver_flash.o(.ARM.exidxram_code.361444) refers to driver_flash.o(ram_code.361444) for [Anonymous Symbol]
+    driver_qspi.o(.ARM.exidxram_code.022) refers to driver_qspi.o(ram_code.022) for [Anonymous Symbol]
+    driver_pdm.o(.ARM.exidx.text.pdm_IRQHandler) refers to driver_pdm.o(.text.pdm_IRQHandler) for [Anonymous Symbol]
+    driver_pdm.o(.text.pdm_init) refers to driver_pdm.o(.text.pdm_vol_set) for pdm_vol_set
+    driver_pdm.o(.ARM.exidx.text.pdm_init) refers to driver_pdm.o(.text.pdm_init) for [Anonymous Symbol]
+    driver_pdm.o(.text.pdm_vol_set) refers to dflti.o(.text) for __aeabi_i2d
+    driver_pdm.o(.text.pdm_vol_set) refers to ddiv.o(.text) for __aeabi_ddiv
+    driver_pdm.o(.text.pdm_vol_set) refers to pow.o(i.__hardfp_pow) for __hardfp_pow
+    driver_pdm.o(.text.pdm_vol_set) refers to dmul.o(.text) for __aeabi_dmul
+    driver_pdm.o(.text.pdm_vol_set) refers to dfixui.o(.text) for __aeabi_d2uiz
+    driver_pdm.o(.ARM.exidx.text.pdm_vol_set) refers to driver_pdm.o(.text.pdm_vol_set) for [Anonymous Symbol]
+    driver_pdm.o(.ARM.exidx.text.pdm_start_IT) refers to driver_pdm.o(.text.pdm_start_IT) for [Anonymous Symbol]
+    driver_pdm.o(.text.pdm_read_data) refers to driver_pdm.o(.data.hex2char0) for hex2char0
+    driver_pdm.o(.text.pdm_read_data) refers to main.o(.text.fputc) for fputc
+    driver_pdm.o(.ARM.exidx.text.pdm_read_data) refers to driver_pdm.o(.text.pdm_read_data) for [Anonymous Symbol]
+    driver_pdm.o(.ARM.exidx.text.pdm_start) refers to driver_pdm.o(.text.pdm_start) for [Anonymous Symbol]
+    driver_pdm.o(.ARM.exidx.text.pdm_stop) refers to driver_pdm.o(.text.pdm_stop) for [Anonymous Symbol]
+    driver_pdm.o(.data.hex2char0) refers to driver_pdm.o(.rodata.str1.1) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_IRQHandler) refers to driver_i2s.o(.text.i2s_IRQHandler) for [Anonymous Symbol]
+    driver_i2s.o(.text.i2s_init) refers to driver_i2s.o(.rodata..L__const.i2s_init.data_length) for .L__const.i2s_init.data_length
+    driver_i2s.o(.ARM.exidx.text.i2s_init) refers to driver_i2s.o(.text.i2s_init) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_deinit) refers to driver_i2s.o(.text.i2s_deinit) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_transmit_IT) refers to driver_i2s.o(.text.i2s_transmit_IT) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_receive_IT) refers to driver_i2s.o(.text.i2s_receive_IT) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_read_data) refers to driver_i2s.o(.text.i2s_read_data) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_send_data) refers to driver_i2s.o(.text.i2s_send_data) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_transmit_DMA) refers to driver_i2s.o(.text.i2s_transmit_DMA) for [Anonymous Symbol]
+    driver_i2s.o(.ARM.exidx.text.i2s_receive_DMA) refers to driver_i2s.o(.text.i2s_receive_DMA) for [Anonymous Symbol]
+    co_util.o(.text.ascii_strn2val) refers to co_util.o(.text.ascii_char2val) for ascii_char2val
+    co_util.o(.ARM.exidx.text.ascii_strn2val) refers to co_util.o(.text.ascii_strn2val) for [Anonymous Symbol]
+    co_util.o(.ARM.exidx.text.ascii_char2val) refers to co_util.o(.text.ascii_char2val) for [Anonymous Symbol]
+    co_util.o(ram_code.199) refers to system_fr30xx.o(ram_code.6476) for system_get_CoreClock
+    co_util.o(ram_code.199) refers to co_util.o(ram_code.074) for cpu_delay
+    co_util.o(.ARM.exidxram_code.199) refers to co_util.o(ram_code.199) for [Anonymous Symbol]
+    co_util.o(.ARM.exidxram_code.074) refers to co_util.o(ram_code.074) for [Anonymous Symbol]
+    co_util.o(ram_code.2127) refers to system_fr30xx.o(ram_code.6476) for system_get_CoreClock
+    co_util.o(ram_code.2127) refers to co_util.o(ram_code.074) for cpu_delay
+    co_util.o(.ARM.exidxram_code.2127) refers to co_util.o(ram_code.2127) for [Anonymous Symbol]
+    co_util.o(.ARM.exidxram_code.3170) refers to co_util.o(ram_code.3170) for [Anonymous Symbol]
+    co_util.o(.ARM.exidxram_code.4192) refers to co_util.o(ram_code.4192) for [Anonymous Symbol]
+    driver_efuse.o(.ARM.exidx.text.eFuse_siso_read) refers to driver_efuse.o(.text.eFuse_siso_read) for [Anonymous Symbol]
+    driver_efuse.o(.ARM.exidx.text.eFuse_siso_write) refers to driver_efuse.o(.text.eFuse_siso_write) for [Anonymous Symbol]
+    driver_efuse.o(.ARM.exidx.text.eFuse_pipo_read) refers to driver_efuse.o(.text.eFuse_pipo_read) for [Anonymous Symbol]
+    driver_efuse.o(.ARM.exidx.text.eFuse_pipo_write) refers to driver_efuse.o(.text.eFuse_pipo_write) for [Anonymous Symbol]
+    crc32.o(.text.crc32) refers to crc32.o(.rodata.crc_table) for crc_table
+    crc32.o(.ARM.exidx.text.crc32) refers to crc32.o(.text.crc32) for [Anonymous Symbol]
+    crc32.o(.text.crc32_get_table) refers to crc32.o(.rodata.crc_table) for crc_table
+    crc32.o(.ARM.exidx.text.crc32_get_table) refers to crc32.o(.text.crc32_get_table) for [Anonymous Symbol]
+    main.o(.ARM.exidx.text.fputc) refers to main.o(.text.fputc) for [Anonymous Symbol]
+    main.o(.text.system_clock_config) refers to system_fr30xx.o(ram_code.2136) for System_CORE_HSCLK_config
+    main.o(.text.system_clock_config) refers to system_fr30xx.o(ram_code.3193) for System_SPLL_config
+    main.o(.text.system_clock_config) refers to system_fr30xx.o(ram_code.4311) for System_AUPLL_config
+    main.o(.text.system_clock_config) refers to system_fr30xx.o(ram_code.5440) for System_MCU_clock_Config
+    main.o(.ARM.exidx.text.system_clock_config) refers to main.o(.text.system_clock_config) for [Anonymous Symbol]
+    main.o(.text.main) refers to driver_pmu.o(.text.pmu_init) for pmu_init
+    main.o(.text.main) refers to main.o(.text.system_clock_config) for system_clock_config
+    main.o(.text.main) refers to driver_gpio.o(ram_code.029) for gpio_init
+    main.o(.text.main) refers to main.o(.bss.Uart3_handle) for Uart3_handle
+    main.o(.text.main) refers to driver_uart.o(.text.uart_init) for uart_init
+    main.o(.text.main) refers to system_fr30xx.o(ram_code.6476) for system_get_CoreClock
+    main.o(.text.main) refers to main.o(.rodata.str1.1) for .L.str
+    main.o(.text.main) refers to printfa.o(i.__0printf) for printf
+    main.o(.text.main) refers to system_fr30xx.o(.text.system_get_DSPClock) for system_get_DSPClock
+    main.o(.text.main) refers to system_fr30xx.o(.text.system_get_CORE_HSCLK) for system_get_CORE_HSCLK
+    main.o(.text.main) refers to system_fr30xx.o(.text.system_get_SPLLCLK) for system_get_SPLLCLK
+    main.o(.text.main) refers to system_fr30xx.o(.text.system_get_AUPLLCLK) for system_get_AUPLLCLK
+    main.o(.text.main) refers to i2s+pdm_demo.o(.text.i2s_pdm_demo) for i2s_pdm_demo
+    main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to system_fr30xx.o(.text.system_get_peripheral_clock) for system_get_peripheral_clock
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to i2s+pdm_demo.o(.rodata.str1.1) for .L.str
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to printfa.o(i.__0printf) for printf
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to i2s+pdm_demo.o(.bss.GPIO_Handle) for GPIO_Handle
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to driver_gpio.o(ram_code.029) for gpio_init
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to i2s+pdm_demo.o(.bss.hpdm) for hpdm
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to i2s+pdm_demo.o(.text.pdm_callback) for pdm_callback
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to driver_pdm.o(.text.pdm_init) for pdm_init
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to i2s+pdm_demo.o(.bss.hi2s) for hi2s
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to driver_i2s.o(.text.i2s_init) for i2s_init
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to i2s+pdm_demo.o(.bss.Pdm_Rxbuf) for Pdm_Rxbuf
+    i2s+pdm_demo.o(.text.i2s_pdm_demo) refers to driver_pdm.o(.text.pdm_start_IT) for pdm_start_IT
+    i2s+pdm_demo.o(.ARM.exidx.text.i2s_pdm_demo) refers to i2s+pdm_demo.o(.text.i2s_pdm_demo) for [Anonymous Symbol]
+    i2s+pdm_demo.o(.text.pdm_callback) refers to driver_pdm.o(.text.pdm_read_data) for pdm_read_data
+    i2s+pdm_demo.o(.ARM.exidx.text.pdm_callback) refers to i2s+pdm_demo.o(.text.pdm_callback) for [Anonymous Symbol]
+    i2s+pdm_demo.o(.text.pdm0_irq) refers to i2s+pdm_demo.o(.bss.hpdm) for hpdm
+    i2s+pdm_demo.o(.text.pdm0_irq) refers to driver_pdm.o(.text.pdm_IRQHandler) for pdm_IRQHandler
+    i2s+pdm_demo.o(.ARM.exidx.text.pdm0_irq) refers to i2s+pdm_demo.o(.text.pdm0_irq) for [Anonymous Symbol]
+    pow.o(i.__hardfp_pow) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow.o(i.__hardfp_pow) refers to dunder.o(i.__mathlib_dbl_infnan2) for __mathlib_dbl_infnan2
+    pow.o(i.__hardfp_pow) refers to errno.o(i.__set_errno) for __set_errno
+    pow.o(i.__hardfp_pow) refers to dunder.o(i.__mathlib_dbl_divzero) for __mathlib_dbl_divzero
+    pow.o(i.__hardfp_pow) refers to dunder.o(i.__mathlib_dbl_overflow) for __mathlib_dbl_overflow
+    pow.o(i.__hardfp_pow) refers to ddiv.o(.text) for __aeabi_ddiv
+    pow.o(i.__hardfp_pow) refers to sqrt.o(i.sqrt) for sqrt
+    pow.o(i.__hardfp_pow) refers to fabs.o(i.fabs) for fabs
+    pow.o(i.__hardfp_pow) refers to dflti.o(.text) for __aeabi_i2d
+    pow.o(i.__hardfp_pow) refers to dunder.o(i.__mathlib_dbl_invalid) for __mathlib_dbl_invalid
+    pow.o(i.__hardfp_pow) refers to dmul.o(.text) for __aeabi_dmul
+    pow.o(i.__hardfp_pow) refers to dunder.o(i.__mathlib_dbl_underflow) for __mathlib_dbl_underflow
+    pow.o(i.__hardfp_pow) refers to dadd.o(.text) for __aeabi_dsub
+    pow.o(i.__hardfp_pow) refers to qnan.o(.constdata) for __mathlib_zero
+    pow.o(i.__hardfp_pow) refers to poly.o(i.__kernel_poly) for __kernel_poly
+    pow.o(i.__hardfp_pow) refers to pow.o(.constdata) for .constdata
+    pow.o(i.__hardfp_pow) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    pow.o(i.__hardfp_pow) refers to dscalb.o(.text) for __ARM_scalbn
+    pow.o(i.__hardfp_pow) refers to fpclassify.o(i.__ARM_fpclassify) for __ARM_fpclassify
+    pow.o(i.__softfp_pow) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow.o(i.__softfp_pow) refers to pow.o(i.__hardfp_pow) for __hardfp_pow
+    pow.o(i.pow) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow.o(i.pow) refers to pow.o(i.__hardfp_pow) for __hardfp_pow
+    pow.o(.constdata) refers (Special) to iusefp.o(.text) for __I$use$fp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    uldiv.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    uldiv.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    printfa.o(i.__0fprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0fprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0fprintf) refers to main.o(.text.fputc) for fputc
+    printfa.o(i.__0printf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0printf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0printf) refers to main.o(.text.fputc) for fputc
+    printfa.o(i.__0printf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0snprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0snprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0snprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0sprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0sprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0sprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i.__0vfprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vfprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vfprintf) refers to main.o(.text.fputc) for fputc
+    printfa.o(i.__0vprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vprintf) refers to main.o(.text.fputc) for fputc
+    printfa.o(i.__0vprintf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0vsnprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0vsprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i._fp_digits) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._fp_digits) refers to dmul.o(.text) for __aeabi_dmul
+    printfa.o(i._fp_digits) refers to ddiv.o(.text) for __aeabi_ddiv
+    printfa.o(i._fp_digits) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    printfa.o(i._fp_digits) refers to dadd.o(.text) for __aeabi_dadd
+    printfa.o(i._fp_digits) refers to dfixul.o(.text) for __aeabi_d2ulz
+    printfa.o(i._fp_digits) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_pre_padding) for _printf_pre_padding
+    printfa.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i._printf_core) refers to printfa.o(i._fp_digits) for _fp_digits
+    printfa.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printfa.o(i._printf_post_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_pre_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._snputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._sputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dmul.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dmul.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    ddiv.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    ddiv.o(.text) refers to depilogue.o(.text) for _double_round
+    dflti.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dflti.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dfixui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dfixui.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dunder.o(i.__mathlib_dbl_divzero) refers to ddiv.o(.text) for __aeabi_ddiv
+    dunder.o(i.__mathlib_dbl_infnan) refers to dadd.o(.text) for __aeabi_dadd
+    dunder.o(i.__mathlib_dbl_infnan2) refers to dadd.o(.text) for __aeabi_dadd
+    dunder.o(i.__mathlib_dbl_invalid) refers to ddiv.o(.text) for __aeabi_ddiv
+    dunder.o(i.__mathlib_dbl_overflow) refers to dmul.o(.text) for __aeabi_dmul
+    dunder.o(i.__mathlib_dbl_posinfnan) refers to dmul.o(.text) for __aeabi_dmul
+    dunder.o(i.__mathlib_dbl_underflow) refers to dmul.o(.text) for __aeabi_dmul
+    fabs.o(i.__hardfp_fabs) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fabs.o(i.__softfp_fabs) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fabs.o(i.fabs) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fpclassify.o(i.__ARM_fpclassify) refers (Special) to iusefp.o(.text) for __I$use$fp
+    poly.o(i.__kernel_poly) refers (Special) to iusefp.o(.text) for __I$use$fp
+    poly.o(i.__kernel_poly) refers to dmul.o(.text) for __aeabi_dmul
+    poly.o(i.__kernel_poly) refers to dadd.o(.text) for __aeabi_dadd
+    qnan.o(.constdata) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt.o(i.__hardfp_sqrt) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt.o(i.__hardfp_sqrt) refers to dsqrt.o(.text) for _dsqrt
+    sqrt.o(i.__hardfp_sqrt) refers to errno.o(i.__set_errno) for __set_errno
+    sqrt.o(i.__softfp_sqrt) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt.o(i.__softfp_sqrt) refers to dsqrt.o(.text) for _dsqrt
+    sqrt.o(i.__softfp_sqrt) refers to errno.o(i.__set_errno) for __set_errno
+    sqrt.o(i.sqrt) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt.o(i.sqrt) refers to dsqrt.o(.text) for _dsqrt
+    sqrt.o(i.sqrt) refers to errno.o(i.__set_errno) for __set_errno
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_fr30xx.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_fr30xx.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to system_fr30xx.o(.text.$Sub$$main) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to system_fr30xx.o(.text.$Sub$$main) for main
+    errno.o(i.__aeabi_errno_addr) refers to errno.o(.data) for .data
+    errno.o(i.__read_errno) refers to errno.o(.data) for .data
+    errno.o(i.__set_errno) refers to errno.o(.data) for .data
+    depilogue.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    depilogue.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    depilogue.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dadd.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dadd.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llsshr.o(.text) for __aeabi_lasr
+    dadd.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dneg.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dscalb.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dfixul.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dfixul.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dfixul.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    cdrcmple.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+    dsqrt.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dsqrt.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dsqrt.o(.text) refers to depilogue.o(.text) for _double_round
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing system_fr30xx.o(.text), (0 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.$Sub$$main), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.066), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.SystemInit), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.2136), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.3193), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.111050), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.176), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.4311), (8 bytes).
+    Removing system_fr30xx.o(.text.System_AUPLL_Inc), (22 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.System_AUPLL_Inc), (8 bytes).
+    Removing system_fr30xx.o(.text.System_AUPLL_Dec), (22 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.System_AUPLL_Dec), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.5440), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.6476), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_get_DSPClock), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_get_CORE_HSCLK), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_get_SPLLCLK), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_get_AUPLLCLK), (8 bytes).
+    Removing system_fr30xx.o(ram_code.7496), (12 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.7496), (8 bytes).
+    Removing system_fr30xx.o(.text.system_set_LPRCCLK), (20 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_set_LPRCCLK), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_get_peripheral_clock), (8 bytes).
+    Removing system_fr30xx.o(ram_code_front), (300 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code_front), (32 bytes).
+    Removing system_fr30xx.o(ram_code.9898), (98 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.9898), (8 bytes).
+    Removing system_fr30xx.o(ram_code.8860), (102 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.8860), (8 bytes).
+    Removing system_fr30xx.o(.text.system_power_off_post_process), (144 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_power_off_post_process), (8 bytes).
+    Removing system_fr30xx.o(.text.system_dmac_request_id_config), (98 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_dmac_request_id_config), (8 bytes).
+    Removing system_fr30xx.o(ram_code.10978), (544 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.10978), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.161246), (8 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.151236), (8 bytes).
+    Removing system_fr30xx.o(ram_code.121065), (232 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.121065), (8 bytes).
+    Removing system_fr30xx.o(ram_code.131104), (66 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.131104), (8 bytes).
+    Removing system_fr30xx.o(ram_code.141127), (96 bytes).
+    Removing system_fr30xx.o(.ARM.exidxram_code.141127), (8 bytes).
+    Removing system_fr30xx.o(.text.system_prevent_sleep_set), (44 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_prevent_sleep_set), (8 bytes).
+    Removing system_fr30xx.o(.text.system_prevent_sleep_clear), (44 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_prevent_sleep_clear), (8 bytes).
+    Removing system_fr30xx.o(.text.system_prevent_sleep_get), (12 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_prevent_sleep_get), (8 bytes).
+    Removing system_fr30xx.o(.text.system_reset), (46 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_reset), (8 bytes).
+    Removing system_fr30xx.o(.text.system_dig_reset), (90 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_dig_reset), (8 bytes).
+    Removing system_fr30xx.o(.text.__NVIC_SystemReset), (38 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.__NVIC_SystemReset), (8 bytes).
+    Removing system_fr30xx.o(.text.GLOBAL_INT_START), (4 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.GLOBAL_INT_START), (8 bytes).
+    Removing system_fr30xx.o(.text.GLOBAL_INT_STOP), (4 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.GLOBAL_INT_STOP), (8 bytes).
+    Removing system_fr30xx.o(.text.system_get_unique_ID), (20 bytes).
+    Removing system_fr30xx.o(.ARM.exidx.text.system_get_unique_ID), (8 bytes).
+    Removing system_fr30xx.o(.data.System_LPRCCLK), (4 bytes).
+    Removing system_fr30xx.o(.bss.system_lvd_protect_handle.check_count), (1 bytes).
+    Removing system_fr30xx.o(.data.system_prevent_sleep_label), (4 bytes).
+    Removing startup_fr30xx.o(HEAP), (102400 bytes).
+    Removing trim_fr30xx.o(.text), (0 bytes).
+    Removing trim_fr30xx.o(.ARM.exidx.text.trim_cp_config), (8 bytes).
+    Removing trim_fr30xx.o(.ARM.exidx.text.triming_byte_alignment_conversion), (8 bytes).
+    Removing trim_fr30xx.o(.ARM.exidxram_code.0148), (8 bytes).
+    Removing trim_fr30xx.o(.ARM.exidx.text.trim_ft_config), (8 bytes).
+    Removing trim_fr30xx.o(.text.trim_get_adc_cal_param), (10 bytes).
+    Removing trim_fr30xx.o(.ARM.exidx.text.trim_get_adc_cal_param), (8 bytes).
+    Removing trim_fr30xx.o(.text.trim_get_txpower_param), (56 bytes).
+    Removing trim_fr30xx.o(.ARM.exidx.text.trim_get_txpower_param), (8 bytes).
+    Removing trim_fr30xx.o(.text.trim_get_ft_version), (12 bytes).
+    Removing trim_fr30xx.o(.ARM.exidx.text.trim_get_ft_version), (8 bytes).
+    Removing trim_fr30xx.o(.text.trim_get_device_uuid), (290 bytes).
+    Removing trim_fr30xx.o(.ARM.exidx.text.trim_get_device_uuid), (8 bytes).
+    Removing trim_fr30xx.o(ram_code.1308), (470 bytes).
+    Removing trim_fr30xx.o(.ARM.exidxram_code.1308), (8 bytes).
+    Removing trim_fr30xx.o(.bss.trim_reconfig_pkvdd.org_app_ldo_cfg), (1 bytes).
+    Removing trim_fr30xx.o(.bss.trim_reconfig_pkvdd.org_dsp_dldo_cfg), (1 bytes).
+    Removing trim_fr30xx.o(.bss.trim_reconfig_pkvdd.org_pkvddram_cfg), (1 bytes).
+    Removing driver_gpio.o(.text), (0 bytes).
+    Removing driver_gpio.o(.ARM.exidxram_code.029), (8 bytes).
+    Removing driver_gpio.o(.text.gpio_set_portpull), (286 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.gpio_set_portpull), (8 bytes).
+    Removing driver_gpio.o(.text.gpio_write_group), (20 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.gpio_write_group), (8 bytes).
+    Removing driver_gpio.o(.text.gpio_write_pin), (44 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.gpio_write_pin), (8 bytes).
+    Removing driver_gpio.o(.text.gpio_read_group), (14 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.gpio_read_group), (8 bytes).
+    Removing driver_gpio.o(.text.gpio_read_pin), (36 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.gpio_read_pin), (8 bytes).
+    Removing driver_gpio.o(.text.gpio_drive_current_config), (258 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.gpio_drive_current_config), (8 bytes).
+    Removing driver_gpio.o(.text.exti_interrupt_enable), (24 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.exti_interrupt_enable), (8 bytes).
+    Removing driver_gpio.o(.text.exti_interrupt_disable), (24 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.exti_interrupt_disable), (8 bytes).
+    Removing driver_gpio.o(.text.exti_get_LineStatus), (40 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.exti_get_LineStatus), (8 bytes).
+    Removing driver_gpio.o(.text.exti_clear_LineStatus), (20 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.exti_clear_LineStatus), (8 bytes).
+    Removing driver_gpio.o(.text.exti_set_Filter), (94 bytes).
+    Removing driver_gpio.o(.ARM.exidx.text.exti_set_Filter), (8 bytes).
+    Removing driver_frspim.o(.text), (0 bytes).
+    Removing driver_frspim.o(.text.frspim_init), (36 bytes).
+    Removing driver_frspim.o(.ARM.exidx.text.frspim_init), (8 bytes).
+    Removing driver_frspim.o(.ARM.exidxram_code.064), (8 bytes).
+    Removing driver_frspim.o(ram_code.191), (90 bytes).
+    Removing driver_frspim.o(.ARM.exidxram_code.191), (8 bytes).
+    Removing driver_frspim.o(.ARM.exidxram_code.2114), (8 bytes).
+    Removing driver_frspim.o(ram_code.3137), (90 bytes).
+    Removing driver_frspim.o(.ARM.exidxram_code.3137), (8 bytes).
+    Removing driver_frspim.o(.rodata.frspim_reg), (4 bytes).
+    Removing driver_pmu.o(.text), (0 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_init), (8 bytes).
+    Removing driver_pmu.o(ram_code.1174), (162 bytes).
+    Removing driver_pmu.o(.ARM.exidxram_code.1174), (8 bytes).
+    Removing driver_pmu.o(ram_code.052), (46 bytes).
+    Removing driver_pmu.o(.ARM.exidxram_code.052), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_adc_power_ctrl), (92 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_adc_power_ctrl), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_adc_vbe_power_ctrl), (92 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_adc_vbe_power_ctrl), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_auldo_power_ctrl), (92 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_auldo_power_ctrl), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_psram_power_ctrl), (92 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_psram_power_ctrl), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_charge_enable), (150 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_charge_enable), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_charge_disable), (40 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_charge_disable), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_charge_monitor_en), (174 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_charge_monitor_en), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_enable_isr), (50 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_enable_isr), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_battery_full_monitor_en), (174 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_battery_full_monitor_en), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_lvd_enable), (132 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_lvd_enable), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_adkey0_enable), (138 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_adkey0_enable), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_set_pin_dir), (224 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_set_pin_dir), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_set_pin_pull), (228 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_set_pin_pull), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_adkey1_enable), (138 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_adkey1_enable), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_set_3V3_ioldo_voltage), (52 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_set_3V3_ioldo_voltage), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_get_3V3_ioldo_voltage), (18 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_get_3V3_ioldo_voltage), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_set_1V8_ioldo_voltage), (52 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_set_1V8_ioldo_voltage), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_ram_retention_set), (28 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_ram_retention_set), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_ext_xtal32K_control), (88 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_ext_xtal32K_control), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_low_speed_xtal_config), (94 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_low_speed_xtal_config), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_set_pin_value), (114 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_set_pin_value), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_get_pin_value), (60 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_get_pin_value), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_set_pin_xor_en), (116 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_set_pin_xor_en), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_port_wakeup_func_set), (104 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_port_wakeup_func_set), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_gpio_int_init), (170 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_gpio_int_init), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_port_wakeup_func_clear), (22 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_port_wakeup_func_clear), (8 bytes).
+    Removing driver_pmu.o(.text.pmu_disable_isr), (50 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_disable_isr), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_get_isr_state), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_clear_isr_state), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_Battery_Full_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_Charge_Monitor_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.RTC_ALARMA_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.RTC_ALARMB_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_GPIO_PMU_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_GPIO_GROUPH_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_GPIO_GROUPL_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_LVD_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_ADKEY0_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_ADKEY1_IRQHandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.PMU_IWDT_IRQhandler), (8 bytes).
+    Removing driver_pmu.o(.ARM.exidx.text.pmu_irq), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text), (0 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_init), (100 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_init), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_Set_Count), (22 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Set_Count), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_Set_Timeout), (26 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Set_Timeout), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_Enable), (42 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Enable), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_Disable), (40 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Disable), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_Refresh), (42 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Refresh), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_Interrupt_Enable), (42 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Interrupt_Enable), (8 bytes).
+    Removing driver_pmu_iwdt.o(.text.iwdt_Interrupt_Disable), (40 bytes).
+    Removing driver_pmu_iwdt.o(.ARM.exidx.text.iwdt_Interrupt_Disable), (8 bytes).
+    Removing driver_uart.o(.text), (0 bytes).
+    Removing driver_uart.o(.text.uart_IRQHandler), (452 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_IRQHandler), (8 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_init), (8 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_transmit_IT_stop), (8 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_receive_IT_stop), (8 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_config_baudRate), (8 bytes).
+    Removing driver_uart.o(.text.uart_transmit), (118 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_transmit), (8 bytes).
+    Removing driver_uart.o(.text.uart_receive), (56 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_receive), (8 bytes).
+    Removing driver_uart.o(.text.uart_transmit_IT), (142 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_transmit_IT), (8 bytes).
+    Removing driver_uart.o(.text.uart_receive_IT), (84 bytes).
+    Removing driver_uart.o(.ARM.exidx.text.uart_receive_IT), (8 bytes).
+    Removing driver_flash.o(.text), (0 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.13471), (8 bytes).
+    Removing driver_flash.o(.ARM.exidx.text.flash_read_id), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.16574), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.26871), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.14511), (8 bytes).
+    Removing driver_flash.o(ram_code.15531), (394 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.15531), (8 bytes).
+    Removing driver_flash.o(ram_code.17591), (34 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.17591), (8 bytes).
+    Removing driver_flash.o(ram_code.18604), (122 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.18604), (8 bytes).
+    Removing driver_flash.o(ram_code.9429), (76 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.9429), (8 bytes).
+    Removing driver_flash.o(ram_code.8418), (78 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.8418), (8 bytes).
+    Removing driver_flash.o(ram_code.6393), (80 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.6393), (8 bytes).
+    Removing driver_flash.o(ram_code.5382), (78 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.5382), (8 bytes).
+    Removing driver_flash.o(ram_code.3357), (80 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.3357), (8 bytes).
+    Removing driver_flash.o(ram_code.2346), (80 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.2346), (8 bytes).
+    Removing driver_flash.o(ram_code.7404), (88 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.7404), (8 bytes).
+    Removing driver_flash.o(ram_code.4368), (88 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.4368), (8 bytes).
+    Removing driver_flash.o(ram_code.1332), (90 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.1332), (8 bytes).
+    Removing driver_flash.o(ram_code.19648), (74 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.19648), (8 bytes).
+    Removing driver_flash.o(ram_code.12456), (50 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.12456), (8 bytes).
+    Removing driver_flash.o(ram_code.11448), (52 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.11448), (8 bytes).
+    Removing driver_flash.o(ram_code.10440), (52 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.10440), (8 bytes).
+    Removing driver_flash.o(ram_code.20675), (248 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.20675), (8 bytes).
+    Removing driver_flash.o(ram_code.21733), (128 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.21733), (8 bytes).
+    Removing driver_flash.o(.text.flash_init), (22 bytes).
+    Removing driver_flash.o(.ARM.exidx.text.flash_init), (8 bytes).
+    Removing driver_flash.o(ram_code.311120), (40 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.311120), (8 bytes).
+    Removing driver_flash.o(.ARM.exidx.text.flash_read_status), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.22793), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.23815), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.24830), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.25851), (8 bytes).
+    Removing driver_flash.o(ram_code.27965), (308 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.27965), (8 bytes).
+    Removing driver_flash.o(ram_code.0315), (36 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.0315), (8 bytes).
+    Removing driver_flash.o(.text.flash_read), (80 bytes).
+    Removing driver_flash.o(.ARM.exidx.text.flash_read), (8 bytes).
+    Removing driver_flash.o(ram_code.281048), (252 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.281048), (8 bytes).
+    Removing driver_flash.o(ram_code.291091), (76 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.291091), (8 bytes).
+    Removing driver_flash.o(ram_code.301107), (40 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.301107), (8 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.321137), (8 bytes).
+    Removing driver_flash.o(ram_code.331210), (562 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.331210), (8 bytes).
+    Removing driver_flash.o(ram_code.341301), (646 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.341301), (8 bytes).
+    Removing driver_flash.o(ram_code.351395), (348 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.351395), (8 bytes).
+    Removing driver_flash.o(ram_code.361444), (680 bytes).
+    Removing driver_flash.o(.ARM.exidxram_code.361444), (8 bytes).
+    Removing driver_flash.o(.data.sector_erase_cmd), (4 bytes).
+    Removing driver_flash.o(.data.read_uuid_cmd), (4 bytes).
+    Removing driver_flash.o(.data.write_status_h_cmd), (4 bytes).
+    Removing driver_flash.o(.data.block_erase_cmd), (4 bytes).
+    Removing driver_flash.o(.data.chip_erase_cmd), (4 bytes).
+    Removing driver_flash.o(.data.write_cmd), (4 bytes).
+    Removing driver_flash.o(.data.write_disable_cmd), (4 bytes).
+    Removing driver_flash.o(.data.read_cmd), (4 bytes).
+    Removing driver_flash.o(.data.deep_sleep_cmd), (4 bytes).
+    Removing driver_flash.o(.data.wakeup_cmd), (4 bytes).
+    Removing driver_flash.o(.data.sec_sector_erase_cmd), (4 bytes).
+    Removing driver_flash.o(.data.sec_sector_write_cmd), (4 bytes).
+    Removing driver_flash.o(.data.read_uid_cmd), (4 bytes).
+    Removing driver_qspi.o(.text), (0 bytes).
+    Removing driver_qspi.o(.ARM.exidxram_code.022), (8 bytes).
+    Removing driver_pdm.o(.text), (0 bytes).
+    Removing driver_pdm.o(.ARM.exidx.text.pdm_IRQHandler), (8 bytes).
+    Removing driver_pdm.o(.ARM.exidx.text.pdm_init), (8 bytes).
+    Removing driver_pdm.o(.ARM.exidx.text.pdm_vol_set), (8 bytes).
+    Removing driver_pdm.o(.ARM.exidx.text.pdm_start_IT), (8 bytes).
+    Removing driver_pdm.o(.ARM.exidx.text.pdm_read_data), (8 bytes).
+    Removing driver_pdm.o(.text.pdm_start), (32 bytes).
+    Removing driver_pdm.o(.ARM.exidx.text.pdm_start), (8 bytes).
+    Removing driver_pdm.o(.text.pdm_stop), (38 bytes).
+    Removing driver_pdm.o(.ARM.exidx.text.pdm_stop), (8 bytes).
+    Removing driver_i2s.o(.text), (0 bytes).
+    Removing driver_i2s.o(.text.i2s_IRQHandler), (366 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_IRQHandler), (8 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_init), (8 bytes).
+    Removing driver_i2s.o(.text.i2s_deinit), (60 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_deinit), (8 bytes).
+    Removing driver_i2s.o(.text.i2s_transmit_IT), (164 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_transmit_IT), (8 bytes).
+    Removing driver_i2s.o(.text.i2s_receive_IT), (168 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_receive_IT), (8 bytes).
+    Removing driver_i2s.o(.text.i2s_read_data), (190 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_read_data), (8 bytes).
+    Removing driver_i2s.o(.text.i2s_send_data), (190 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_send_data), (8 bytes).
+    Removing driver_i2s.o(.text.i2s_transmit_DMA), (46 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_transmit_DMA), (8 bytes).
+    Removing driver_i2s.o(.text.i2s_receive_DMA), (46 bytes).
+    Removing driver_i2s.o(.ARM.exidx.text.i2s_receive_DMA), (8 bytes).
+    Removing co_util.o(.text), (0 bytes).
+    Removing co_util.o(.text.ascii_strn2val), (130 bytes).
+    Removing co_util.o(.ARM.exidx.text.ascii_strn2val), (8 bytes).
+    Removing co_util.o(.text.ascii_char2val), (110 bytes).
+    Removing co_util.o(.ARM.exidx.text.ascii_char2val), (8 bytes).
+    Removing co_util.o(ram_code.199), (146 bytes).
+    Removing co_util.o(.ARM.exidxram_code.199), (8 bytes).
+    Removing co_util.o(ram_code.074), (14 bytes).
+    Removing co_util.o(.ARM.exidxram_code.074), (8 bytes).
+    Removing co_util.o(ram_code.2127), (144 bytes).
+    Removing co_util.o(.ARM.exidxram_code.2127), (8 bytes).
+    Removing co_util.o(ram_code.3170), (32 bytes).
+    Removing co_util.o(.ARM.exidxram_code.3170), (8 bytes).
+    Removing co_util.o(ram_code.4192), (114 bytes).
+    Removing co_util.o(.ARM.exidxram_code.4192), (8 bytes).
+    Removing driver_efuse.o(.text), (0 bytes).
+    Removing driver_efuse.o(.ARM.exidx.text.eFuse_siso_read), (8 bytes).
+    Removing driver_efuse.o(.text.eFuse_siso_write), (88 bytes).
+    Removing driver_efuse.o(.ARM.exidx.text.eFuse_siso_write), (8 bytes).
+    Removing driver_efuse.o(.text.eFuse_pipo_read), (92 bytes).
+    Removing driver_efuse.o(.ARM.exidx.text.eFuse_pipo_read), (8 bytes).
+    Removing driver_efuse.o(.text.eFuse_pipo_write), (90 bytes).
+    Removing driver_efuse.o(.ARM.exidx.text.eFuse_pipo_write), (8 bytes).
+    Removing crc32.o(.text), (0 bytes).
+    Removing crc32.o(.ARM.exidx.text.crc32), (8 bytes).
+    Removing crc32.o(.text.crc32_get_table), (10 bytes).
+    Removing crc32.o(.ARM.exidx.text.crc32_get_table), (8 bytes).
+    Removing main.o(.text), (0 bytes).
+    Removing main.o(.ARM.exidx.text.fputc), (8 bytes).
+    Removing main.o(.ARM.exidx.text.system_clock_config), (8 bytes).
+    Removing main.o(.ARM.exidx.text.main), (8 bytes).
+    Removing main.o(.ARM.use_no_argv), (4 bytes).
+    Removing i2s+pdm_demo.o(.text), (0 bytes).
+    Removing i2s+pdm_demo.o(.ARM.exidx.text.i2s_pdm_demo), (8 bytes).
+    Removing i2s+pdm_demo.o(.ARM.exidx.text.pdm_callback), (8 bytes).
+    Removing i2s+pdm_demo.o(.ARM.exidx.text.pdm0_irq), (8 bytes).
+    Removing i2s+pdm_demo.o(.bss.I2s_Txbuf), (984 bytes).
+    Removing dneg.o(.text), (6 bytes).
+
+377 unused section(s) (total 120532 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
+    ../clib/microlib/errno.c                 0x00000000   Number         0  errno.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixui.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  dflti.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
+    ../fplib/microlib/fpneg.c                0x00000000   Number         0  dneg.o ABSOLUTE
+    ../fplib/microlib/fpscalb.c              0x00000000   Number         0  dscalb.o ABSOLUTE
+    ../fplib/microlib/fpsqrt.c               0x00000000   Number         0  dsqrt.o ABSOLUTE
+    ../mathlib/dunder.c                      0x00000000   Number         0  dunder.o ABSOLUTE
+    ../mathlib/fabs.c                        0x00000000   Number         0  fabs.o ABSOLUTE
+    ../mathlib/fpclassify.c                  0x00000000   Number         0  fpclassify.o ABSOLUTE
+    ../mathlib/poly.c                        0x00000000   Number         0  poly.o ABSOLUTE
+    ../mathlib/pow.c                         0x00000000   Number         0  pow.o ABSOLUTE
+    ../mathlib/qnan.c                        0x00000000   Number         0  qnan.o ABSOLUTE
+    ../mathlib/sqrt.c                        0x00000000   Number         0  sqrt.o ABSOLUTE
+    ..\..\..\..\components\drivers\device\fr30xx\armcc\startup_fr30xx.s 0x00000000   Number         0  startup_fr30xx.o ABSOLUTE
+    cdrcmple.s                               0x00000000   Number         0  cdrcmple.o ABSOLUTE
+    co_util.c                                0x00000000   Number         0  co_util.o ABSOLUTE
+    crc32.c                                  0x00000000   Number         0  crc32.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    driver_efuse.c                           0x00000000   Number         0  driver_efuse.o ABSOLUTE
+    driver_flash.c                           0x00000000   Number         0  driver_flash.o ABSOLUTE
+    driver_frspim.c                          0x00000000   Number         0  driver_frspim.o ABSOLUTE
+    driver_gpio.c                            0x00000000   Number         0  driver_gpio.o ABSOLUTE
+    driver_i2s.c                             0x00000000   Number         0  driver_i2s.o ABSOLUTE
+    driver_pdm.c                             0x00000000   Number         0  driver_pdm.o ABSOLUTE
+    driver_pmu.c                             0x00000000   Number         0  driver_pmu.o ABSOLUTE
+    driver_pmu_iwdt.c                        0x00000000   Number         0  driver_pmu_iwdt.o ABSOLUTE
+    driver_qspi.c                            0x00000000   Number         0  driver_qspi.o ABSOLUTE
+    driver_uart.c                            0x00000000   Number         0  driver_uart.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    i2s+pdm_demo.c                           0x00000000   Number         0  i2s+pdm_demo.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    main.c                                   0x00000000   Number         0  main.o ABSOLUTE
+    system_fr30xx.c                          0x00000000   Number         0  system_fr30xx.o ABSOLUTE
+    trim_fr30xx.c                            0x00000000   Number         0  trim_fr30xx.o ABSOLUTE
+    RESET                                    0x08002000   Section      340  startup_fr30xx.o(RESET)
+    .ARM.Collect$$$$00000000                 0x08002154   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x08002154   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x08002158   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x0800215c   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x0800215c   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x0800215c   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    __lit__00000000                          0x08002164   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .ARM.Collect$$$$0000000D                 0x08002164   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x08002164   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x08002164   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    $v0                                      0x08002168   Number         0  startup_fr30xx.o(.text)
+    .text                                    0x08002168   Section      180  startup_fr30xx.o(.text)
+    .text                                    0x0800221c   Section        0  uldiv.o(.text)
+    .text                                    0x0800227e   Section        0  dmul.o(.text)
+    .text                                    0x08002362   Section        0  ddiv.o(.text)
+    .text                                    0x08002440   Section        0  dflti.o(.text)
+    .text                                    0x08002462   Section        0  dfixui.o(.text)
+    .text                                    0x08002494   Section        0  uidiv.o(.text)
+    .text                                    0x080024c0   Section        0  llshl.o(.text)
+    .text                                    0x080024de   Section        0  llushr.o(.text)
+    .text                                    0x080024fe   Section        0  iusefp.o(.text)
+    .text                                    0x080024fe   Section        0  depilogue.o(.text)
+    .text                                    0x080025b8   Section        0  dadd.o(.text)
+    .text                                    0x08002706   Section        0  dscalb.o(.text)
+    .text                                    0x08002734   Section        0  dfixul.o(.text)
+    .text                                    0x08002764   Section       48  cdrcmple.o(.text)
+    .text                                    0x08002794   Section       36  init.o(.text)
+    .text                                    0x080027b8   Section        0  llsshr.o(.text)
+    .text                                    0x080027dc   Section        0  dsqrt.o(.text)
+    [Anonymous Symbol]                       0x08002880   Section        0  system_fr30xx.o(.text.$Sub$$main)
+    [Anonymous Symbol]                       0x08002890   Section        0  driver_pmu.o(.text.PMU_ADKEY0_IRQHandler)
+    [Anonymous Symbol]                       0x08002894   Section        0  driver_pmu.o(.text.PMU_ADKEY1_IRQHandler)
+    [Anonymous Symbol]                       0x08002898   Section        0  driver_pmu.o(.text.PMU_Battery_Full_IRQHandler)
+    [Anonymous Symbol]                       0x0800289c   Section        0  driver_pmu.o(.text.PMU_Charge_Monitor_IRQHandler)
+    [Anonymous Symbol]                       0x080028a0   Section        0  driver_pmu.o(.text.PMU_GPIO_GROUPH_IRQHandler)
+    [Anonymous Symbol]                       0x080028a4   Section        0  driver_pmu.o(.text.PMU_GPIO_GROUPL_IRQHandler)
+    [Anonymous Symbol]                       0x080028a8   Section        0  driver_pmu.o(.text.PMU_GPIO_PMU_IRQHandler)
+    [Anonymous Symbol]                       0x080028ac   Section        0  driver_pmu.o(.text.PMU_IWDT_IRQhandler)
+    [Anonymous Symbol]                       0x080028b0   Section        0  driver_pmu.o(.text.PMU_LVD_IRQHandler)
+    [Anonymous Symbol]                       0x080028b4   Section        0  driver_pmu.o(.text.RTC_ALARMA_IRQHandler)
+    [Anonymous Symbol]                       0x080028b8   Section        0  driver_pmu.o(.text.RTC_ALARMB_IRQHandler)
+    [Anonymous Symbol]                       0x080028bc   Section        0  system_fr30xx.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x080028dc   Section        0  crc32.o(.text.crc32)
+    [Anonymous Symbol]                       0x08002a18   Section        0  driver_efuse.o(.text.eFuse_siso_read)
+    [Anonymous Symbol]                       0x08002a70   Section        0  driver_flash.o(.text.flash_read_id)
+    [Anonymous Symbol]                       0x08002a9c   Section        0  driver_flash.o(.text.flash_read_status)
+    [Anonymous Symbol]                       0x08002af8   Section        0  main.o(.text.fputc)
+    [Anonymous Symbol]                       0x08002b28   Section        0  driver_i2s.o(.text.i2s_init)
+    [Anonymous Symbol]                       0x08002d58   Section        0  i2s+pdm_demo.o(.text.i2s_pdm_demo)
+    [Anonymous Symbol]                       0x08002eb0   Section        0  main.o(.text.main)
+    [Anonymous Symbol]                       0x08002f7c   Section        0  i2s+pdm_demo.o(.text.pdm0_irq)
+    [Anonymous Symbol]                       0x08002f8c   Section        0  driver_pdm.o(.text.pdm_IRQHandler)
+    pdm_callback                             0x08002fb9   Thumb Code    18  i2s+pdm_demo.o(.text.pdm_callback)
+    [Anonymous Symbol]                       0x08002fb8   Section        0  i2s+pdm_demo.o(.text.pdm_callback)
+    [Anonymous Symbol]                       0x08002fcc   Section        0  driver_pdm.o(.text.pdm_init)
+    [Anonymous Symbol]                       0x08003090   Section        0  driver_pdm.o(.text.pdm_read_data)
+    [Anonymous Symbol]                       0x08003148   Section        0  driver_pdm.o(.text.pdm_start_IT)
+    [Anonymous Symbol]                       0x08003190   Section        0  driver_pdm.o(.text.pdm_vol_set)
+    [Anonymous Symbol]                       0x08003228   Section        0  driver_pmu.o(.text.pmu_clear_isr_state)
+    [Anonymous Symbol]                       0x080033f0   Section        0  driver_pmu.o(.text.pmu_get_isr_state)
+    [Anonymous Symbol]                       0x08003400   Section        0  driver_pmu.o(.text.pmu_init)
+    [Anonymous Symbol]                       0x08003738   Section        0  driver_pmu.o(.text.pmu_irq)
+    [Anonymous Symbol]                       0x08003814   Section        0  main.o(.text.system_clock_config)
+    [Anonymous Symbol]                       0x08003878   Section        0  system_fr30xx.o(.text.system_get_AUPLLCLK)
+    [Anonymous Symbol]                       0x08003884   Section        0  system_fr30xx.o(.text.system_get_CORE_HSCLK)
+    [Anonymous Symbol]                       0x08003890   Section        0  system_fr30xx.o(.text.system_get_DSPClock)
+    [Anonymous Symbol]                       0x0800389c   Section        0  system_fr30xx.o(.text.system_get_SPLLCLK)
+    [Anonymous Symbol]                       0x080038a8   Section        0  system_fr30xx.o(.text.system_get_peripheral_clock)
+    [Anonymous Symbol]                       0x08004114   Section        0  trim_fr30xx.o(.text.trim_cp_config)
+    [Anonymous Symbol]                       0x08004288   Section        0  trim_fr30xx.o(.text.trim_ft_config)
+    triming_byte_alignment_conversion        0x08004381   Thumb Code   252  trim_fr30xx.o(.text.triming_byte_alignment_conversion)
+    [Anonymous Symbol]                       0x08004380   Section        0  trim_fr30xx.o(.text.triming_byte_alignment_conversion)
+    [Anonymous Symbol]                       0x0800447c   Section        0  driver_uart.o(.text.uart_config_baudRate)
+    [Anonymous Symbol]                       0x080045e8   Section        0  driver_uart.o(.text.uart_init)
+    [Anonymous Symbol]                       0x08004724   Section        0  driver_uart.o(.text.uart_receive_IT_stop)
+    [Anonymous Symbol]                       0x08004754   Section        0  driver_uart.o(.text.uart_transmit_IT_stop)
+    i.__0printf                              0x08004794   Section        0  printfa.o(i.__0printf)
+    i.__ARM_fpclassify                       0x080047b4   Section        0  fpclassify.o(i.__ARM_fpclassify)
+    i.__hardfp_pow                           0x080047e8   Section        0  pow.o(i.__hardfp_pow)
+    i.__kernel_poly                          0x08005448   Section        0  poly.o(i.__kernel_poly)
+    i.__mathlib_dbl_divzero                  0x08005540   Section        0  dunder.o(i.__mathlib_dbl_divzero)
+    i.__mathlib_dbl_infnan2                  0x08005570   Section        0  dunder.o(i.__mathlib_dbl_infnan2)
+    i.__mathlib_dbl_invalid                  0x08005588   Section        0  dunder.o(i.__mathlib_dbl_invalid)
+    i.__mathlib_dbl_overflow                 0x080055a8   Section        0  dunder.o(i.__mathlib_dbl_overflow)
+    i.__mathlib_dbl_underflow                0x080055c8   Section        0  dunder.o(i.__mathlib_dbl_underflow)
+    i.__scatterload_copy                     0x080055e8   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x080055f6   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x080055f8   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i.__set_errno                            0x08005608   Section        0  errno.o(i.__set_errno)
+    _fp_digits                               0x08005615   Thumb Code   366  printfa.o(i._fp_digits)
+    i._fp_digits                             0x08005614   Section        0  printfa.o(i._fp_digits)
+    _printf_core                             0x08005799   Thumb Code  1744  printfa.o(i._printf_core)
+    i._printf_core                           0x08005798   Section        0  printfa.o(i._printf_core)
+    _printf_post_padding                     0x08005e75   Thumb Code    36  printfa.o(i._printf_post_padding)
+    i._printf_post_padding                   0x08005e74   Section        0  printfa.o(i._printf_post_padding)
+    _printf_pre_padding                      0x08005e99   Thumb Code    46  printfa.o(i._printf_pre_padding)
+    i._printf_pre_padding                    0x08005e98   Section        0  printfa.o(i._printf_pre_padding)
+    i.fabs                                   0x08005ec6   Section        0  fabs.o(i.fabs)
+    i.sqrt                                   0x08005ede   Section        0  sqrt.o(i.sqrt)
+    [Anonymous Symbol]                       0x08005f4c   Section        0  trim_fr30xx.o(ram_code.0148)
+    [Anonymous Symbol]                       0x08005f58   Section        0  driver_qspi.o(ram_code.022)
+    [Anonymous Symbol]                       0x08006100   Section        0  driver_gpio.o(ram_code.029)
+    [Anonymous Symbol]                       0x080063dc   Section        0  driver_frspim.o(ram_code.064)
+    [Anonymous Symbol]                       0x08006474   Section        0  system_fr30xx.o(ram_code.066)
+    [Anonymous Symbol]                       0x0800648c   Section        0  system_fr30xx.o(ram_code.111050)
+    [Anonymous Symbol]                       0x080064b8   Section        0  driver_flash.o(ram_code.13471)
+    [Anonymous Symbol]                       0x080065c0   Section        0  driver_flash.o(ram_code.14511)
+    [Anonymous Symbol]                       0x080065fc   Section        0  system_fr30xx.o(ram_code.151236)
+    [Anonymous Symbol]                       0x0800660c   Section        0  system_fr30xx.o(ram_code.161246)
+    [Anonymous Symbol]                       0x08006628   Section        0  driver_flash.o(ram_code.16574)
+    mul_mod                                  0x08006679   Thumb Code   234  system_fr30xx.o(ram_code.176)
+    [Anonymous Symbol]                       0x08006678   Section        0  system_fr30xx.o(ram_code.176)
+    [Anonymous Symbol]                       0x08006764   Section        0  driver_frspim.o(ram_code.2114)
+    [Anonymous Symbol]                       0x080067fc   Section        0  system_fr30xx.o(ram_code.2136)
+    [Anonymous Symbol]                       0x08006850   Section        0  driver_flash.o(ram_code.22793)
+    [Anonymous Symbol]                       0x080068bc   Section        0  driver_flash.o(ram_code.23815)
+    [Anonymous Symbol]                       0x08006904   Section        0  driver_flash.o(ram_code.24830)
+    [Anonymous Symbol]                       0x0800696c   Section        0  driver_flash.o(ram_code.25851)
+    [Anonymous Symbol]                       0x080069b0   Section        0  driver_flash.o(ram_code.26871)
+    [Anonymous Symbol]                       0x08006bb0   Section        0  system_fr30xx.o(ram_code.3193)
+    [Anonymous Symbol]                       0x08006f2c   Section        0  driver_flash.o(ram_code.321137)
+    [Anonymous Symbol]                       0x080070cc   Section        0  system_fr30xx.o(ram_code.4311)
+    [Anonymous Symbol]                       0x08007448   Section        0  system_fr30xx.o(ram_code.5440)
+    [Anonymous Symbol]                       0x0800756c   Section        0  system_fr30xx.o(ram_code.6476)
+    bp                                       0x08007578   Data          16  pow.o(.constdata)
+    .constdata                               0x08007578   Section      136  pow.o(.constdata)
+    dp_h                                     0x08007588   Data          16  pow.o(.constdata)
+    dp_l                                     0x08007598   Data          16  pow.o(.constdata)
+    L                                        0x080075a8   Data          48  pow.o(.constdata)
+    P                                        0x080075d8   Data          40  pow.o(.constdata)
+    .constdata                               0x08007600   Section        8  qnan.o(.constdata)
+    .L__const.i2s_init.data_length           0x08007608   Data          20  driver_i2s.o(.rodata..L__const.i2s_init.data_length)
+    crc_table                                0x0800761c   Data        1024  crc32.o(.rodata.crc_table)
+    [Anonymous Symbol]                       0x0800761c   Section        0  crc32.o(.rodata.crc_table)
+    [Anonymous Symbol]                       0x08007a1c   Section        0  driver_pdm.o(.rodata.str1.1)
+    .L.str.3                                 0x08007a2d   Data          20  main.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08007a2d   Section        0  main.o(.rodata.str1.1)
+    .L.str.4                                 0x08007a41   Data          21  main.o(.rodata.str1.1)
+    .L.str.2                                 0x08007a56   Data          23  main.o(.rodata.str1.1)
+    .L.str.1                                 0x08007a6d   Data          20  main.o(.rodata.str1.1)
+    .L.str                                   0x08007a81   Data          21  main.o(.rodata.str1.1)
+    .L.str.1                                 0x08007a96   Data          16  i2s+pdm_demo.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08007a96   Section        0  i2s+pdm_demo.o(.rodata.str1.1)
+    .L.str                                   0x08007aa6   Data          15  i2s+pdm_demo.o(.rodata.str1.1)
+    .data                                    0x20000000   Section        4  stdout.o(.data)
+    _errno                                   0x20000004   Data           4  errno.o(.data)
+    .data                                    0x20000004   Section        4  errno.o(.data)
+    SystemDSPClock                           0x2000000c   Data           4  system_fr30xx.o(.data.SystemDSPClock)
+    [Anonymous Symbol]                       0x2000000c   Section        0  system_fr30xx.o(.data.SystemDSPClock)
+    System_CORE_HSCLK                        0x20000010   Data           4  system_fr30xx.o(.data.System_CORE_HSCLK)
+    [Anonymous Symbol]                       0x20000010   Section        0  system_fr30xx.o(.data.System_CORE_HSCLK)
+    hex2char0                                0x20000014   Data           4  driver_pdm.o(.data.hex2char0)
+    [Anonymous Symbol]                       0x20000014   Section        0  driver_pdm.o(.data.hex2char0)
+    ADC_Cal_Param                            0x20000040   Data          16  trim_fr30xx.o(.bss.ADC_Cal_Param)
+    [Anonymous Symbol]                       0x20000040   Section        0  trim_fr30xx.o(.bss.ADC_Cal_Param)
+    CP_trim_version                          0x20000050   Data           1  trim_fr30xx.o(.bss.CP_trim_version)
+    [Anonymous Symbol]                       0x20000050   Section        0  trim_fr30xx.o(.bss.CP_trim_version)
+    FT_Trim_Param                            0x20000054   Data          32  trim_fr30xx.o(.bss.FT_Trim_Param)
+    [Anonymous Symbol]                       0x20000054   Section        0  trim_fr30xx.o(.bss.FT_Trim_Param)
+    System_AUPLLCLK                          0x20000270   Data           4  system_fr30xx.o(.bss.System_AUPLLCLK)
+    [Anonymous Symbol]                       0x20000270   Section        0  system_fr30xx.o(.bss.System_AUPLLCLK)
+    System_SPLLCLK                           0x20000274   Data           4  system_fr30xx.o(.bss.System_SPLLCLK)
+    [Anonymous Symbol]                       0x20000274   Section        0  system_fr30xx.o(.bss.System_SPLLCLK)
+    pkvdd_sleep_cfg                          0x20000304   Data           1  trim_fr30xx.o(.bss.pkvdd_sleep_cfg)
+    [Anonymous Symbol]                       0x20000304   Section        0  trim_fr30xx.o(.bss.pkvdd_sleep_cfg)
+    pkvdd_wakeup_cfg                         0x20000305   Data           1  trim_fr30xx.o(.bss.pkvdd_wakeup_cfg)
+    [Anonymous Symbol]                       0x20000305   Section        0  trim_fr30xx.o(.bss.pkvdd_wakeup_cfg)
+    __stack_limit                            0x20000308   Data           0  startup_fr30xx.o(STACK)
+    STACK                                    0x20000308   Section     4096  startup_fr30xx.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$8M$VFPi5$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$~IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$ROPI$IEEEX$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_Size                           0x00000154   Number         0  startup_fr30xx.o ABSOLUTE
+    __Vectors                                0x08002000   Data           4  startup_fr30xx.o(RESET)
+    __Vectors_End                            0x08002154   Data           0  startup_fr30xx.o(RESET)
+    __main                                   0x08002155   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x08002155   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x08002159   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x0800215d   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x0800215d   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x0800215d   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x0800215d   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x08002165   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x08002165   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    Reset_Handler                            0x08002169   Thumb Code    14  startup_fr30xx.o(.text)
+    NMI_Handler                              0x08002177   Thumb Code     2  startup_fr30xx.o(.text)
+    HardFault_Handler                        0x08002179   Thumb Code     2  startup_fr30xx.o(.text)
+    MemManage_Handler                        0x0800217b   Thumb Code     2  startup_fr30xx.o(.text)
+    BusFault_Handler                         0x0800217d   Thumb Code     2  startup_fr30xx.o(.text)
+    UsageFault_Handler                       0x0800217f   Thumb Code     2  startup_fr30xx.o(.text)
+    SecureFault_Handler                      0x08002181   Thumb Code     2  startup_fr30xx.o(.text)
+    SVC_Handler                              0x08002183   Thumb Code     2  startup_fr30xx.o(.text)
+    DebugMon_Handler                         0x08002185   Thumb Code     2  startup_fr30xx.o(.text)
+    PendSV_Handler                           0x08002187   Thumb Code     2  startup_fr30xx.o(.text)
+    SysTick_Handler                          0x08002189   Thumb Code     2  startup_fr30xx.o(.text)
+    timer0_irq                               0x0800218b   Thumb Code     2  startup_fr30xx.o(.text)
+    timer1_irq                               0x0800218d   Thumb Code     2  startup_fr30xx.o(.text)
+    timer2_irq                               0x0800218f   Thumb Code     2  startup_fr30xx.o(.text)
+    timer3_irq                               0x08002191   Thumb Code     2  startup_fr30xx.o(.text)
+    dma0_irq                                 0x08002193   Thumb Code     2  startup_fr30xx.o(.text)
+    dma1_irq                                 0x08002195   Thumb Code     2  startup_fr30xx.o(.text)
+    sdioh0_irq                               0x08002197   Thumb Code     2  startup_fr30xx.o(.text)
+    sdioh1_irq                               0x08002199   Thumb Code     2  startup_fr30xx.o(.text)
+    ipc_mcu_irq                              0x0800219b   Thumb Code     2  startup_fr30xx.o(.text)
+    usbotg_irq                               0x0800219d   Thumb Code     2  startup_fr30xx.o(.text)
+    iir_irq                                  0x0800219f   Thumb Code     2  startup_fr30xx.o(.text)
+    blend_irq                                0x080021a1   Thumb Code     2  startup_fr30xx.o(.text)
+    fft_irq                                  0x080021a3   Thumb Code     2  startup_fr30xx.o(.text)
+    sec_aes_irq                              0x080021a5   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt14_Handler                      0x080021a7   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt15_Handler                      0x080021a9   Thumb Code     2  startup_fr30xx.o(.text)
+    gpioa_irq                                0x080021ab   Thumb Code     2  startup_fr30xx.o(.text)
+    gpiob_irq                                0x080021ad   Thumb Code     2  startup_fr30xx.o(.text)
+    gpioc_irq                                0x080021af   Thumb Code     2  startup_fr30xx.o(.text)
+    gpiod_irq                                0x080021b1   Thumb Code     2  startup_fr30xx.o(.text)
+    uart0_irq                                0x080021b3   Thumb Code     2  startup_fr30xx.o(.text)
+    uart1_irq                                0x080021b5   Thumb Code     2  startup_fr30xx.o(.text)
+    uart2_irq                                0x080021b7   Thumb Code     2  startup_fr30xx.o(.text)
+    uart3_irq                                0x080021b9   Thumb Code     2  startup_fr30xx.o(.text)
+    uart4_irq                                0x080021bb   Thumb Code     2  startup_fr30xx.o(.text)
+    uart5_irq                                0x080021bd   Thumb Code     2  startup_fr30xx.o(.text)
+    i2c0_irq                                 0x080021bf   Thumb Code     2  startup_fr30xx.o(.text)
+    i2c1_irq                                 0x080021c1   Thumb Code     2  startup_fr30xx.o(.text)
+    i2c2_irq                                 0x080021c3   Thumb Code     2  startup_fr30xx.o(.text)
+    i2c3_irq                                 0x080021c5   Thumb Code     2  startup_fr30xx.o(.text)
+    i2c4_irq                                 0x080021c7   Thumb Code     2  startup_fr30xx.o(.text)
+    i2c5_irq                                 0x080021c9   Thumb Code     2  startup_fr30xx.o(.text)
+    spim0_irq                                0x080021cb   Thumb Code     2  startup_fr30xx.o(.text)
+    spim1_irq                                0x080021cd   Thumb Code     2  startup_fr30xx.o(.text)
+    spim2_irq                                0x080021cf   Thumb Code     2  startup_fr30xx.o(.text)
+    spis0_irq                                0x080021d1   Thumb Code     2  startup_fr30xx.o(.text)
+    spis1_irq                                0x080021d3   Thumb Code     2  startup_fr30xx.o(.text)
+    spimx8_0_irq                             0x080021d5   Thumb Code     2  startup_fr30xx.o(.text)
+    spimx8_1_irq                             0x080021d7   Thumb Code     2  startup_fr30xx.o(.text)
+    i2s0_irq                                 0x080021d9   Thumb Code     2  startup_fr30xx.o(.text)
+    i2s1_irq                                 0x080021db   Thumb Code     2  startup_fr30xx.o(.text)
+    i2s2_irq                                 0x080021dd   Thumb Code     2  startup_fr30xx.o(.text)
+    pdm1_irq                                 0x080021e1   Thumb Code     2  startup_fr30xx.o(.text)
+    pdm2_irq                                 0x080021e3   Thumb Code     2  startup_fr30xx.o(.text)
+    adc_irq                                  0x080021e5   Thumb Code     2  startup_fr30xx.o(.text)
+    codec_irq                                0x080021e7   Thumb Code     2  startup_fr30xx.o(.text)
+    spdif_irq                                0x080021e9   Thumb Code     2  startup_fr30xx.o(.text)
+    sbc_dec_irq                              0x080021eb   Thumb Code     2  startup_fr30xx.o(.text)
+    sbc_enc_irq                              0x080021ed   Thumb Code     2  startup_fr30xx.o(.text)
+    mp3dec_irq                               0x080021ef   Thumb Code     2  startup_fr30xx.o(.text)
+    parallel0_irq                            0x080021f1   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt52_Handler                      0x080021f3   Thumb Code     2  startup_fr30xx.o(.text)
+    cali_irq                                 0x080021f5   Thumb Code     2  startup_fr30xx.o(.text)
+    trng_irq                                 0x080021f7   Thumb Code     2  startup_fr30xx.o(.text)
+    tick_irq                                 0x080021f9   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt56_Handler                      0x080021fb   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt57_Handler                      0x080021fd   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt58_Handler                      0x080021ff   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt59_Handler                      0x08002201   Thumb Code     2  startup_fr30xx.o(.text)
+    timer4_irq                               0x08002203   Thumb Code     2  startup_fr30xx.o(.text)
+    timer5_irq                               0x08002205   Thumb Code     2  startup_fr30xx.o(.text)
+    Interrupt62_Handler                      0x08002207   Thumb Code     2  startup_fr30xx.o(.text)
+    ipc_dsp_irq                              0x08002209   Thumb Code     2  startup_fr30xx.o(.text)
+    yuv2rgb_irq                              0x0800220b   Thumb Code     2  startup_fr30xx.o(.text)
+    __aeabi_uldivmod                         0x0800221d   Thumb Code    98  uldiv.o(.text)
+    __aeabi_dmul                             0x0800227f   Thumb Code   228  dmul.o(.text)
+    __aeabi_ddiv                             0x08002363   Thumb Code   222  ddiv.o(.text)
+    __aeabi_i2d                              0x08002441   Thumb Code    34  dflti.o(.text)
+    __aeabi_d2uiz                            0x08002463   Thumb Code    50  dfixui.o(.text)
+    __aeabi_uidiv                            0x08002495   Thumb Code     0  uidiv.o(.text)
+    __aeabi_uidivmod                         0x08002495   Thumb Code    44  uidiv.o(.text)
+    __aeabi_llsl                             0x080024c1   Thumb Code    30  llshl.o(.text)
+    _ll_shift_l                              0x080024c1   Thumb Code     0  llshl.o(.text)
+    __aeabi_llsr                             0x080024df   Thumb Code    32  llushr.o(.text)
+    _ll_ushift_r                             0x080024df   Thumb Code     0  llushr.o(.text)
+    __I$use$fp                               0x080024ff   Thumb Code     0  iusefp.o(.text)
+    _double_round                            0x080024ff   Thumb Code    30  depilogue.o(.text)
+    _double_epilogue                         0x0800251d   Thumb Code   156  depilogue.o(.text)
+    __aeabi_dadd                             0x080025b9   Thumb Code   322  dadd.o(.text)
+    __aeabi_dsub                             0x080026fb   Thumb Code     6  dadd.o(.text)
+    __aeabi_drsub                            0x08002701   Thumb Code     6  dadd.o(.text)
+    __ARM_scalbn                             0x08002707   Thumb Code    46  dscalb.o(.text)
+    scalbn                                   0x08002707   Thumb Code     0  dscalb.o(.text)
+    __aeabi_d2ulz                            0x08002735   Thumb Code    48  dfixul.o(.text)
+    __aeabi_cdrcmple                         0x08002765   Thumb Code    48  cdrcmple.o(.text)
+    __scatterload                            0x08002795   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x08002795   Thumb Code     0  init.o(.text)
+    __aeabi_lasr                             0x080027b9   Thumb Code    36  llsshr.o(.text)
+    _ll_sshift_r                             0x080027b9   Thumb Code     0  llsshr.o(.text)
+    _dsqrt                                   0x080027dd   Thumb Code   162  dsqrt.o(.text)
+    main                                     0x08002881   Thumb Code    14  system_fr30xx.o(.text.$Sub$$main)
+    PMU_ADKEY0_IRQHandler                    0x08002891   Thumb Code     2  driver_pmu.o(.text.PMU_ADKEY0_IRQHandler)
+    PMU_ADKEY1_IRQHandler                    0x08002895   Thumb Code     2  driver_pmu.o(.text.PMU_ADKEY1_IRQHandler)
+    PMU_Battery_Full_IRQHandler              0x08002899   Thumb Code     2  driver_pmu.o(.text.PMU_Battery_Full_IRQHandler)
+    PMU_Charge_Monitor_IRQHandler            0x0800289d   Thumb Code     2  driver_pmu.o(.text.PMU_Charge_Monitor_IRQHandler)
+    PMU_GPIO_GROUPH_IRQHandler               0x080028a1   Thumb Code     2  driver_pmu.o(.text.PMU_GPIO_GROUPH_IRQHandler)
+    PMU_GPIO_GROUPL_IRQHandler               0x080028a5   Thumb Code     2  driver_pmu.o(.text.PMU_GPIO_GROUPL_IRQHandler)
+    PMU_GPIO_PMU_IRQHandler                  0x080028a9   Thumb Code     2  driver_pmu.o(.text.PMU_GPIO_PMU_IRQHandler)
+    PMU_IWDT_IRQhandler                      0x080028ad   Thumb Code     2  driver_pmu.o(.text.PMU_IWDT_IRQhandler)
+    PMU_LVD_IRQHandler                       0x080028b1   Thumb Code     2  driver_pmu.o(.text.PMU_LVD_IRQHandler)
+    RTC_ALARMA_IRQHandler                    0x080028b5   Thumb Code     2  driver_pmu.o(.text.RTC_ALARMA_IRQHandler)
+    RTC_ALARMB_IRQHandler                    0x080028b9   Thumb Code     2  driver_pmu.o(.text.RTC_ALARMB_IRQHandler)
+    SystemInit                               0x080028bd   Thumb Code    32  system_fr30xx.o(.text.SystemInit)
+    crc32                                    0x080028dd   Thumb Code   316  crc32.o(.text.crc32)
+    eFuse_siso_read                          0x08002a19   Thumb Code    88  driver_efuse.o(.text.eFuse_siso_read)
+    flash_read_id                            0x08002a71   Thumb Code    42  driver_flash.o(.text.flash_read_id)
+    flash_read_status                        0x08002a9d   Thumb Code    90  driver_flash.o(.text.flash_read_status)
+    fputc                                    0x08002af9   Thumb Code    46  main.o(.text.fputc)
+    i2s_init                                 0x08002b29   Thumb Code   560  driver_i2s.o(.text.i2s_init)
+    i2s_pdm_demo                             0x08002d59   Thumb Code   342  i2s+pdm_demo.o(.text.i2s_pdm_demo)
+    $Super$$main                             0x08002eb1   Thumb Code   202  main.o(.text.main)
+    pdm0_irq                                 0x08002f7d   Thumb Code    16  i2s+pdm_demo.o(.text.pdm0_irq)
+    pdm_IRQHandler                           0x08002f8d   Thumb Code    42  driver_pdm.o(.text.pdm_IRQHandler)
+    pdm_init                                 0x08002fcd   Thumb Code   196  driver_pdm.o(.text.pdm_init)
+    pdm_read_data                            0x08003091   Thumb Code   182  driver_pdm.o(.text.pdm_read_data)
+    pdm_start_IT                             0x08003149   Thumb Code    72  driver_pdm.o(.text.pdm_start_IT)
+    pdm_vol_set                              0x08003191   Thumb Code   152  driver_pdm.o(.text.pdm_vol_set)
+    pmu_clear_isr_state                      0x08003229   Thumb Code   456  driver_pmu.o(.text.pmu_clear_isr_state)
+    pmu_get_isr_state                        0x080033f1   Thumb Code    16  driver_pmu.o(.text.pmu_get_isr_state)
+    pmu_init                                 0x08003401   Thumb Code   822  driver_pmu.o(.text.pmu_init)
+    pmu_irq                                  0x08003739   Thumb Code   220  driver_pmu.o(.text.pmu_irq)
+    system_clock_config                      0x08003815   Thumb Code   100  main.o(.text.system_clock_config)
+    system_get_AUPLLCLK                      0x08003879   Thumb Code    12  system_fr30xx.o(.text.system_get_AUPLLCLK)
+    system_get_CORE_HSCLK                    0x08003885   Thumb Code    12  system_fr30xx.o(.text.system_get_CORE_HSCLK)
+    system_get_DSPClock                      0x08003891   Thumb Code    12  system_fr30xx.o(.text.system_get_DSPClock)
+    system_get_SPLLCLK                       0x0800389d   Thumb Code    12  system_fr30xx.o(.text.system_get_SPLLCLK)
+    system_get_peripheral_clock              0x080038a9   Thumb Code  2154  system_fr30xx.o(.text.system_get_peripheral_clock)
+    trim_cp_config                           0x08004115   Thumb Code   370  trim_fr30xx.o(.text.trim_cp_config)
+    trim_ft_config                           0x08004289   Thumb Code   248  trim_fr30xx.o(.text.trim_ft_config)
+    uart_config_baudRate                     0x0800447d   Thumb Code   362  driver_uart.o(.text.uart_config_baudRate)
+    uart_init                                0x080045e9   Thumb Code   314  driver_uart.o(.text.uart_init)
+    uart_receive_IT_stop                     0x08004725   Thumb Code    48  driver_uart.o(.text.uart_receive_IT_stop)
+    uart_transmit_IT_stop                    0x08004755   Thumb Code    64  driver_uart.o(.text.uart_transmit_IT_stop)
+    __0printf                                0x08004795   Thumb Code    22  printfa.o(i.__0printf)
+    __1printf                                0x08004795   Thumb Code     0  printfa.o(i.__0printf)
+    __2printf                                0x08004795   Thumb Code     0  printfa.o(i.__0printf)
+    __c89printf                              0x08004795   Thumb Code     0  printfa.o(i.__0printf)
+    printf                                   0x08004795   Thumb Code     0  printfa.o(i.__0printf)
+    __ARM_fpclassify                         0x080047b5   Thumb Code    48  fpclassify.o(i.__ARM_fpclassify)
+    __hardfp_pow                             0x080047e9   Thumb Code  3088  pow.o(i.__hardfp_pow)
+    __kernel_poly                            0x08005449   Thumb Code   248  poly.o(i.__kernel_poly)
+    __mathlib_dbl_divzero                    0x08005541   Thumb Code    28  dunder.o(i.__mathlib_dbl_divzero)
+    __mathlib_dbl_infnan2                    0x08005571   Thumb Code    20  dunder.o(i.__mathlib_dbl_infnan2)
+    __mathlib_dbl_invalid                    0x08005589   Thumb Code    24  dunder.o(i.__mathlib_dbl_invalid)
+    __mathlib_dbl_overflow                   0x080055a9   Thumb Code    24  dunder.o(i.__mathlib_dbl_overflow)
+    __mathlib_dbl_underflow                  0x080055c9   Thumb Code    24  dunder.o(i.__mathlib_dbl_underflow)
+    __scatterload_copy                       0x080055e9   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x080055f7   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x080055f9   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    __set_errno                              0x08005609   Thumb Code     6  errno.o(i.__set_errno)
+    fabs                                     0x08005ec7   Thumb Code    24  fabs.o(i.fabs)
+    sqrt                                     0x08005edf   Thumb Code   110  sqrt.o(i.sqrt)
+    trim_cp_get_version                      0x08005f4d   Thumb Code    12  trim_fr30xx.o(ram_code.0148)
+    qspi_stig_cmd                            0x08005f59   Thumb Code   424  driver_qspi.o(ram_code.022)
+    gpio_init                                0x08006101   Thumb Code   732  driver_gpio.o(ram_code.029)
+    frspim_rd                                0x080063dd   Thumb Code   150  driver_frspim.o(ram_code.064)
+    main_entry_point                         0x08006475   Thumb Code    22  system_fr30xx.o(ram_code.066)
+    system_delay_us                          0x0800648d   Thumb Code    42  system_fr30xx.o(ram_code.111050)
+    flash_preinit                            0x080064b9   Thumb Code   264  driver_flash.o(ram_code.13471)
+    flash_wait_wip_clear                     0x080065c1   Thumb Code    60  driver_flash.o(ram_code.14511)
+    CPU_SR_Restore                           0x080065fd   Thumb Code    14  system_fr30xx.o(ram_code.151236)
+    CPU_SR_Save                              0x0800660d   Thumb Code    26  system_fr30xx.o(ram_code.161246)
+    flash_set_IO_DRV                         0x08006629   Thumb Code    78  driver_flash.o(ram_code.16574)
+    frspim_wr                                0x08006765   Thumb Code   150  driver_frspim.o(ram_code.2114)
+    System_CORE_HSCLK_config                 0x080067fd   Thumb Code    84  system_fr30xx.o(ram_code.2136)
+    flash_write_status                       0x08006851   Thumb Code   108  driver_flash.o(ram_code.22793)
+    flash_write_status_2                     0x080068bd   Thumb Code    72  driver_flash.o(ram_code.23815)
+    flash_write_status_volatile              0x08006905   Thumb Code   102  driver_flash.o(ram_code.24830)
+    flash_write_status_2_volatile            0x0800696d   Thumb Code    66  driver_flash.o(ram_code.25851)
+    flash_protect_bit_set                    0x080069b1   Thumb Code   512  driver_flash.o(ram_code.26871)
+    System_SPLL_config                       0x08006bb1   Thumb Code   892  system_fr30xx.o(ram_code.3193)
+    flash_OTP_read                           0x08006f2d   Thumb Code   414  driver_flash.o(ram_code.321137)
+    System_AUPLL_config                      0x080070cd   Thumb Code   892  system_fr30xx.o(ram_code.4311)
+    System_MCU_clock_Config                  0x08007449   Thumb Code   292  system_fr30xx.o(ram_code.5440)
+    system_get_CoreClock                     0x0800756d   Thumb Code    12  system_fr30xx.o(ram_code.6476)
+    __mathlib_zero                           0x08007600   Data           8  qnan.o(.constdata)
+    Region$$Table$$Base                      0x08007ab8   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08007ad8   Number         0  anon$$obj.o(Region$$Table)
+    __stdout                                 0x20000000   Data           4  stdout.o(.data)
+    SystemCoreClock                          0x20000008   Data           4  system_fr30xx.o(.data.SystemCoreClock)
+    read_id_cmd                              0x20000018   Data           4  driver_flash.o(.data.read_id_cmd)
+    read_status_cmd                          0x2000001c   Data           4  driver_flash.o(.data.read_status_cmd)
+    read_status_h_cmd                        0x20000020   Data           4  driver_flash.o(.data.read_status_h_cmd)
+    sec_sector_read_cmd                      0x20000024   Data           4  driver_flash.o(.data.sec_sector_read_cmd)
+    write_enable_cmd                         0x20000028   Data           4  driver_flash.o(.data.write_enable_cmd)
+    write_status_2_cmd                       0x2000002c   Data           4  driver_flash.o(.data.write_status_2_cmd)
+    write_status_3_cmd                       0x20000030   Data           4  driver_flash.o(.data.write_status_3_cmd)
+    write_status_cmd                         0x20000034   Data           4  driver_flash.o(.data.write_status_cmd)
+    write_volatile_enable_cmd                0x20000038   Data           4  driver_flash.o(.data.write_volatile_enable_cmd)
+    GPIO_Handle                              0x20000074   Data          16  i2s+pdm_demo.o(.bss.GPIO_Handle)
+    Pdm_Rxbuf                                0x20000084   Data         492  i2s+pdm_demo.o(.bss.Pdm_Rxbuf)
+    Uart3_handle                             0x20000278   Data          72  main.o(.bss.Uart3_handle)
+    hi2s                                     0x200002c0   Data          44  i2s+pdm_demo.o(.bss.hi2s)
+    hpdm                                     0x200002ec   Data          24  i2s+pdm_demo.o(.bss.hpdm)
+    __initial_sp                             0x20001308   Data           0  startup_fr30xx.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x08002155
+
+  Load Region LR_IROM1 (Base: 0x08002000, Size: 0x00005b18, Max: 0x00200000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Exec base: 0x08002000, Load base: 0x08002000, Size: 0x00005ad8, Max: 0x00200000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08002000   0x08002000   0x00000154   Data   RO           96    RESET               startup_fr30xx.o
+    0x08002154   0x08002154   0x00000000   Code   RO          586  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08002154   0x08002154   0x00000004   Code   RO          662    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x08002158   0x08002158   0x00000004   Code   RO          665    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x0800215c   0x0800215c   0x00000000   Code   RO          667    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x0800215c   0x0800215c   0x00000000   Code   RO          669    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x0800215c   0x0800215c   0x00000008   Code   RO          670    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08002164   0x08002164   0x00000000   Code   RO          672    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x08002164   0x08002164   0x00000000   Code   RO          674    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x08002164   0x08002164   0x00000004   Code   RO          663    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08002168   0x08002168   0x000000b4   Code   RO           97    .text               startup_fr30xx.o
+    0x0800221c   0x0800221c   0x00000062   Code   RO          589    .text               mc_w.l(uldiv.o)
+    0x0800227e   0x0800227e   0x000000e4   Code   RO          623    .text               mf_w.l(dmul.o)
+    0x08002362   0x08002362   0x000000de   Code   RO          625    .text               mf_w.l(ddiv.o)
+    0x08002440   0x08002440   0x00000022   Code   RO          627    .text               mf_w.l(dflti.o)
+    0x08002462   0x08002462   0x00000032   Code   RO          629    .text               mf_w.l(dfixui.o)
+    0x08002494   0x08002494   0x0000002c   Code   RO          686    .text               mc_w.l(uidiv.o)
+    0x080024c0   0x080024c0   0x0000001e   Code   RO          688    .text               mc_w.l(llshl.o)
+    0x080024de   0x080024de   0x00000020   Code   RO          690    .text               mc_w.l(llushr.o)
+    0x080024fe   0x080024fe   0x00000000   Code   RO          699    .text               mc_w.l(iusefp.o)
+    0x080024fe   0x080024fe   0x000000ba   Code   RO          700    .text               mf_w.l(depilogue.o)
+    0x080025b8   0x080025b8   0x0000014e   Code   RO          702    .text               mf_w.l(dadd.o)
+    0x08002706   0x08002706   0x0000002e   Code   RO          706    .text               mf_w.l(dscalb.o)
+    0x08002734   0x08002734   0x00000030   Code   RO          708    .text               mf_w.l(dfixul.o)
+    0x08002764   0x08002764   0x00000030   Code   RO          710    .text               mf_w.l(cdrcmple.o)
+    0x08002794   0x08002794   0x00000024   Code   RO          712    .text               mc_w.l(init.o)
+    0x080027b8   0x080027b8   0x00000024   Code   RO          714    .text               mc_w.l(llsshr.o)
+    0x080027dc   0x080027dc   0x000000a2   Code   RO          716    .text               mf_w.l(dsqrt.o)
+    0x0800287e   0x0800287e   0x00000002   PAD
+    0x08002880   0x08002880   0x0000000e   Code   RO            2    .text.$Sub$$main    system_fr30xx.o
+    0x0800288e   0x0800288e   0x00000002   PAD
+    0x08002890   0x08002890   0x00000002   Code   RO          266    .text.PMU_ADKEY0_IRQHandler  driver_pmu.o
+    0x08002892   0x08002892   0x00000002   PAD
+    0x08002894   0x08002894   0x00000002   Code   RO          268    .text.PMU_ADKEY1_IRQHandler  driver_pmu.o
+    0x08002896   0x08002896   0x00000002   PAD
+    0x08002898   0x08002898   0x00000002   Code   RO          250    .text.PMU_Battery_Full_IRQHandler  driver_pmu.o
+    0x0800289a   0x0800289a   0x00000002   PAD
+    0x0800289c   0x0800289c   0x00000002   Code   RO          252    .text.PMU_Charge_Monitor_IRQHandler  driver_pmu.o
+    0x0800289e   0x0800289e   0x00000002   PAD
+    0x080028a0   0x080028a0   0x00000002   Code   RO          260    .text.PMU_GPIO_GROUPH_IRQHandler  driver_pmu.o
+    0x080028a2   0x080028a2   0x00000002   PAD
+    0x080028a4   0x080028a4   0x00000002   Code   RO          262    .text.PMU_GPIO_GROUPL_IRQHandler  driver_pmu.o
+    0x080028a6   0x080028a6   0x00000002   PAD
+    0x080028a8   0x080028a8   0x00000002   Code   RO          258    .text.PMU_GPIO_PMU_IRQHandler  driver_pmu.o
+    0x080028aa   0x080028aa   0x00000002   PAD
+    0x080028ac   0x080028ac   0x00000002   Code   RO          270    .text.PMU_IWDT_IRQhandler  driver_pmu.o
+    0x080028ae   0x080028ae   0x00000002   PAD
+    0x080028b0   0x080028b0   0x00000002   Code   RO          264    .text.PMU_LVD_IRQHandler  driver_pmu.o
+    0x080028b2   0x080028b2   0x00000002   PAD
+    0x080028b4   0x080028b4   0x00000002   Code   RO          254    .text.RTC_ALARMA_IRQHandler  driver_pmu.o
+    0x080028b6   0x080028b6   0x00000002   PAD
+    0x080028b8   0x080028b8   0x00000002   Code   RO          256    .text.RTC_ALARMB_IRQHandler  driver_pmu.o
+    0x080028ba   0x080028ba   0x00000002   PAD
+    0x080028bc   0x080028bc   0x00000020   Code   RO            6    .text.SystemInit    system_fr30xx.o
+    0x080028dc   0x080028dc   0x0000013c   Code   RO          533    .text.crc32         crc32.o
+    0x08002a18   0x08002a18   0x00000058   Code   RO          518    .text.eFuse_siso_read  driver_efuse.o
+    0x08002a70   0x08002a70   0x0000002a   Code   RO          331    .text.flash_read_id  driver_flash.o
+    0x08002a9a   0x08002a9a   0x00000002   PAD
+    0x08002a9c   0x08002a9c   0x0000005a   Code   RO          379    .text.flash_read_status  driver_flash.o
+    0x08002af6   0x08002af6   0x00000002   PAD
+    0x08002af8   0x08002af8   0x0000002e   Code   RO          545    .text.fputc         main.o
+    0x08002b26   0x08002b26   0x00000002   PAD
+    0x08002b28   0x08002b28   0x00000230   Code   RO          473    .text.i2s_init      driver_i2s.o
+    0x08002d58   0x08002d58   0x00000156   Code   RO          561    .text.i2s_pdm_demo  i2s+pdm_demo.o
+    0x08002eae   0x08002eae   0x00000002   PAD
+    0x08002eb0   0x08002eb0   0x000000ca   Code   RO          549    .text.main          main.o
+    0x08002f7a   0x08002f7a   0x00000002   PAD
+    0x08002f7c   0x08002f7c   0x00000010   Code   RO          565    .text.pdm0_irq      i2s+pdm_demo.o
+    0x08002f8c   0x08002f8c   0x0000002a   Code   RO          448    .text.pdm_IRQHandler  driver_pdm.o
+    0x08002fb6   0x08002fb6   0x00000002   PAD
+    0x08002fb8   0x08002fb8   0x00000012   Code   RO          563    .text.pdm_callback  i2s+pdm_demo.o
+    0x08002fca   0x08002fca   0x00000002   PAD
+    0x08002fcc   0x08002fcc   0x000000c4   Code   RO          450    .text.pdm_init      driver_pdm.o
+    0x08003090   0x08003090   0x000000b6   Code   RO          456    .text.pdm_read_data  driver_pdm.o
+    0x08003146   0x08003146   0x00000002   PAD
+    0x08003148   0x08003148   0x00000048   Code   RO          454    .text.pdm_start_IT  driver_pdm.o
+    0x08003190   0x08003190   0x00000098   Code   RO          452    .text.pdm_vol_set   driver_pdm.o
+    0x08003228   0x08003228   0x000001c8   Code   RO          248    .text.pmu_clear_isr_state  driver_pmu.o
+    0x080033f0   0x080033f0   0x00000010   Code   RO          246    .text.pmu_get_isr_state  driver_pmu.o
+    0x08003400   0x08003400   0x00000336   Code   RO          186    .text.pmu_init      driver_pmu.o
+    0x08003736   0x08003736   0x00000002   PAD
+    0x08003738   0x08003738   0x000000dc   Code   RO          272    .text.pmu_irq       driver_pmu.o
+    0x08003814   0x08003814   0x00000064   Code   RO          547    .text.system_clock_config  main.o
+    0x08003878   0x08003878   0x0000000c   Code   RO           32    .text.system_get_AUPLLCLK  system_fr30xx.o
+    0x08003884   0x08003884   0x0000000c   Code   RO           28    .text.system_get_CORE_HSCLK  system_fr30xx.o
+    0x08003890   0x08003890   0x0000000c   Code   RO           26    .text.system_get_DSPClock  system_fr30xx.o
+    0x0800389c   0x0800389c   0x0000000c   Code   RO           30    .text.system_get_SPLLCLK  system_fr30xx.o
+    0x080038a8   0x080038a8   0x0000086a   Code   RO           38    .text.system_get_peripheral_clock  system_fr30xx.o
+    0x08004112   0x08004112   0x00000002   PAD
+    0x08004114   0x08004114   0x00000172   Code   RO          104    .text.trim_cp_config  trim_fr30xx.o
+    0x08004286   0x08004286   0x00000002   PAD
+    0x08004288   0x08004288   0x000000f8   Code   RO          110    .text.trim_ft_config  trim_fr30xx.o
+    0x08004380   0x08004380   0x000000fc   Code   RO          106    .text.triming_byte_alignment_conversion  trim_fr30xx.o
+    0x0800447c   0x0800447c   0x0000016a   Code   RO          312    .text.uart_config_baudRate  driver_uart.o
+    0x080045e6   0x080045e6   0x00000002   PAD
+    0x080045e8   0x080045e8   0x0000013a   Code   RO          306    .text.uart_init     driver_uart.o
+    0x08004722   0x08004722   0x00000002   PAD
+    0x08004724   0x08004724   0x00000030   Code   RO          310    .text.uart_receive_IT_stop  driver_uart.o
+    0x08004754   0x08004754   0x00000040   Code   RO          308    .text.uart_transmit_IT_stop  driver_uart.o
+    0x08004794   0x08004794   0x00000020   Code   RO          596    i.__0printf         mc_w.l(printfa.o)
+    0x080047b4   0x080047b4   0x00000030   Code   RO          651    i.__ARM_fpclassify  m_wm.l(fpclassify.o)
+    0x080047e4   0x080047e4   0x00000004   PAD
+    0x080047e8   0x080047e8   0x00000c60   Code   RO          579    i.__hardfp_pow      m_wm.l(pow.o)
+    0x08005448   0x08005448   0x000000f8   Code   RO          653    i.__kernel_poly     m_wm.l(poly.o)
+    0x08005540   0x08005540   0x00000030   Code   RO          631    i.__mathlib_dbl_divzero  m_wm.l(dunder.o)
+    0x08005570   0x08005570   0x00000014   Code   RO          633    i.__mathlib_dbl_infnan2  m_wm.l(dunder.o)
+    0x08005584   0x08005584   0x00000004   PAD
+    0x08005588   0x08005588   0x00000020   Code   RO          634    i.__mathlib_dbl_invalid  m_wm.l(dunder.o)
+    0x080055a8   0x080055a8   0x00000020   Code   RO          635    i.__mathlib_dbl_overflow  m_wm.l(dunder.o)
+    0x080055c8   0x080055c8   0x00000020   Code   RO          637    i.__mathlib_dbl_underflow  m_wm.l(dunder.o)
+    0x080055e8   0x080055e8   0x0000000e   Code   RO          720    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080055f6   0x080055f6   0x00000002   Code   RO          721    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080055f8   0x080055f8   0x0000000e   Code   RO          722    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08005606   0x08005606   0x00000002   PAD
+    0x08005608   0x08005608   0x0000000c   Code   RO          694    i.__set_errno       mc_w.l(errno.o)
+    0x08005614   0x08005614   0x00000184   Code   RO          603    i._fp_digits        mc_w.l(printfa.o)
+    0x08005798   0x08005798   0x000006dc   Code   RO          604    i._printf_core      mc_w.l(printfa.o)
+    0x08005e74   0x08005e74   0x00000024   Code   RO          605    i._printf_post_padding  mc_w.l(printfa.o)
+    0x08005e98   0x08005e98   0x0000002e   Code   RO          606    i._printf_pre_padding  mc_w.l(printfa.o)
+    0x08005ec6   0x08005ec6   0x00000018   Code   RO          647    i.fabs              m_wm.l(fabs.o)
+    0x08005ede   0x08005ede   0x0000006e   Code   RO          658    i.sqrt              m_wm.l(sqrt.o)
+    0x08005f4c   0x08005f4c   0x0000000c   Code   RO          108    ram_code.0148       trim_fr30xx.o
+    0x08005f58   0x08005f58   0x000001a8   Code   RO          440    ram_code.022        driver_qspi.o
+    0x08006100   0x08006100   0x000002dc   Code   RO          137    ram_code.029        driver_gpio.o
+    0x080063dc   0x080063dc   0x00000096   Code   RO          170    ram_code.064        driver_frspim.o
+    0x08006472   0x08006472   0x00000002   PAD
+    0x08006474   0x08006474   0x00000016   Code   RO            4    ram_code.066        system_fr30xx.o
+    0x0800648a   0x0800648a   0x00000002   PAD
+    0x0800648c   0x0800648c   0x0000002a   Code   RO           12    ram_code.111050     system_fr30xx.o
+    0x080064b6   0x080064b6   0x00000002   PAD
+    0x080064b8   0x080064b8   0x00000108   Code   RO          329    ram_code.13471      driver_flash.o
+    0x080065c0   0x080065c0   0x0000003c   Code   RO          337    ram_code.14511      driver_flash.o
+    0x080065fc   0x080065fc   0x0000000e   Code   RO           54    ram_code.151236     system_fr30xx.o
+    0x0800660a   0x0800660a   0x00000002   PAD
+    0x0800660c   0x0800660c   0x0000001a   Code   RO           52    ram_code.161246     system_fr30xx.o
+    0x08006626   0x08006626   0x00000002   PAD
+    0x08006628   0x08006628   0x0000004e   Code   RO          333    ram_code.16574      driver_flash.o
+    0x08006676   0x08006676   0x00000002   PAD
+    0x08006678   0x08006678   0x000000ea   Code   RO           14    ram_code.176        system_fr30xx.o
+    0x08006762   0x08006762   0x00000002   PAD
+    0x08006764   0x08006764   0x00000096   Code   RO          174    ram_code.2114       driver_frspim.o
+    0x080067fa   0x080067fa   0x00000002   PAD
+    0x080067fc   0x080067fc   0x00000054   Code   RO            8    ram_code.2136       system_fr30xx.o
+    0x08006850   0x08006850   0x0000006c   Code   RO          381    ram_code.22793      driver_flash.o
+    0x080068bc   0x080068bc   0x00000048   Code   RO          383    ram_code.23815      driver_flash.o
+    0x08006904   0x08006904   0x00000066   Code   RO          385    ram_code.24830      driver_flash.o
+    0x0800696a   0x0800696a   0x00000002   PAD
+    0x0800696c   0x0800696c   0x00000042   Code   RO          387    ram_code.25851      driver_flash.o
+    0x080069ae   0x080069ae   0x00000002   PAD
+    0x080069b0   0x080069b0   0x00000200   Code   RO          335    ram_code.26871      driver_flash.o
+    0x08006bb0   0x08006bb0   0x0000037c   Code   RO           10    ram_code.3193       system_fr30xx.o
+    0x08006f2c   0x08006f2c   0x0000019e   Code   RO          401    ram_code.321137     driver_flash.o
+    0x080070ca   0x080070ca   0x00000002   PAD
+    0x080070cc   0x080070cc   0x0000037c   Code   RO           16    ram_code.4311       system_fr30xx.o
+    0x08007448   0x08007448   0x00000124   Code   RO           22    ram_code.5440       system_fr30xx.o
+    0x0800756c   0x0800756c   0x0000000c   Code   RO           24    ram_code.6476       system_fr30xx.o
+    0x08007578   0x08007578   0x00000088   Data   RO          582    .constdata          m_wm.l(pow.o)
+    0x08007600   0x08007600   0x00000008   Data   RO          655    .constdata          m_wm.l(qnan.o)
+    0x08007608   0x08007608   0x00000014   Data   RO          489    .rodata..L__const.i2s_init.data_length  driver_i2s.o
+    0x0800761c   0x0800761c   0x00000400   Data   RO          537    .rodata.crc_table   crc32.o
+    0x08007a1c   0x08007a1c   0x00000011   Data   RO          463    .rodata.str1.1      driver_pdm.o
+    0x08007a2d   0x08007a2d   0x00000069   Data   RO          552    .rodata.str1.1      main.o
+    0x08007a96   0x08007a96   0x0000001f   Data   RO          567    .rodata.str1.1      i2s+pdm_demo.o
+    0x08007ab5   0x08007ab5   0x00000003   PAD
+    0x08007ab8   0x08007ab8   0x00000020   Data   RO          719    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08007ad8, Size: 0x00001308, Max: 0x00020000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x08007ad8   0x00000004   Data   RW          676    .data               mc_w.l(stdout.o)
+    0x20000004   0x08007adc   0x00000004   Data   RW          695    .data               mc_w.l(errno.o)
+    0x20000008   0x08007ae0   0x00000004   Data   RW           80    .data.SystemCoreClock  system_fr30xx.o
+    0x2000000c   0x08007ae4   0x00000004   Data   RW           84    .data.SystemDSPClock  system_fr30xx.o
+    0x20000010   0x08007ae8   0x00000004   Data   RW           81    .data.System_CORE_HSCLK  system_fr30xx.o
+    0x20000014   0x08007aec   0x00000004   Data   RW          462    .data.hex2char0     driver_pdm.o
+    0x20000018   0x08007af0   0x00000004   Data   RW          412    .data.read_id_cmd   driver_flash.o
+    0x2000001c   0x08007af4   0x00000004   Data   RW          414    .data.read_status_cmd  driver_flash.o
+    0x20000020   0x08007af8   0x00000004   Data   RW          415    .data.read_status_h_cmd  driver_flash.o
+    0x20000024   0x08007afc   0x00000004   Data   RW          430    .data.sec_sector_read_cmd  driver_flash.o
+    0x20000028   0x08007b00   0x00000004   Data   RW          416    .data.write_enable_cmd  driver_flash.o
+    0x2000002c   0x08007b04   0x00000004   Data   RW          419    .data.write_status_2_cmd  driver_flash.o
+    0x20000030   0x08007b08   0x00000004   Data   RW          420    .data.write_status_3_cmd  driver_flash.o
+    0x20000034   0x08007b0c   0x00000004   Data   RW          418    .data.write_status_cmd  driver_flash.o
+    0x20000038   0x08007b10   0x00000004   Data   RW          417    .data.write_volatile_enable_cmd  driver_flash.o
+    0x2000003c   0x08007b14   0x00000004   PAD
+    0x20000040        -       0x00000010   Zero   RW          126    .bss.ADC_Cal_Param  trim_fr30xx.o
+    0x20000050        -       0x00000001   Zero   RW          124    .bss.CP_trim_version  trim_fr30xx.o
+    0x20000051   0x08007b14   0x00000003   PAD
+    0x20000054        -       0x00000020   Zero   RW          125    .bss.FT_Trim_Param  trim_fr30xx.o
+    0x20000074        -       0x00000010   Zero   RW          568    .bss.GPIO_Handle    i2s+pdm_demo.o
+    0x20000084        -       0x000001ec   Zero   RW          571    .bss.Pdm_Rxbuf      i2s+pdm_demo.o
+    0x20000270        -       0x00000004   Zero   RW           83    .bss.System_AUPLLCLK  system_fr30xx.o
+    0x20000274        -       0x00000004   Zero   RW           82    .bss.System_SPLLCLK  system_fr30xx.o
+    0x20000278        -       0x00000048   Zero   RW          551    .bss.Uart3_handle   main.o
+    0x200002c0        -       0x0000002c   Zero   RW          570    .bss.hi2s           i2s+pdm_demo.o
+    0x200002ec        -       0x00000018   Zero   RW          569    .bss.hpdm           i2s+pdm_demo.o
+    0x20000304        -       0x00000001   Zero   RW          123    .bss.pkvdd_sleep_cfg  trim_fr30xx.o
+    0x20000305        -       0x00000001   Zero   RW          122    .bss.pkvdd_wakeup_cfg  trim_fr30xx.o
+    0x20000306   0x08007b14   0x00000002   PAD
+    0x20000308        -       0x00001000   Zero   RW           94    STACK               startup_fr30xx.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+       316          0       1024          0          0       1043   crc32.o
+        88          0          0          0          0       1709   driver_efuse.o
+      1808          0          0         36          0      17913   driver_flash.o
+       300          0          0          0          0       2585   driver_frspim.o
+       732          0          0          0          0      19836   driver_gpio.o
+       560          4         20          0          0       6577   driver_i2s.o
+       644         24         17          4          0       3683   driver_pdm.o
+      1536          0          0          0          0       9821   driver_pmu.o
+       424          0          0          0          0       6171   driver_qspi.o
+       788          4          0          0          0       6725   driver_uart.o
+       376          0         31          0        576      24779   i2s+pdm_demo.o
+       348          0        105          0         72      20102   main.o
+       180         14        340          0       4096       3384   startup_fr30xx.o
+      4758         46          0         12          8      36836   system_fr30xx.o
+       882          0          0          0         51      23921   trim_fr30xx.o
+
+    ----------------------------------------------------------------------
+     13812         92       1572         52       4812     185085   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+        72          0          3          0          9          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+       164         44          0          0          0        620   dunder.o
+        24          0          0          0          0        124   fabs.o
+        48          0          0          0          0        124   fpclassify.o
+       248          0          0          0          0        152   poly.o
+      3168        296        136          0          0        352   pow.o
+         0          0          8          0          0          0   qnan.o
+       110          0          0          0          0        148   sqrt.o
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        12          6          0          4          0         68   errno.o
+        30          0          0          0          0          0   handlers.o
+        36          8          0          0          0         68   init.o
+         0          0          0          0          0          0   iusefp.o
+        30          0          0          0          0         68   llshl.o
+        36          0          0          0          0         68   llsshr.o
+        32          0          0          0          0         68   llushr.o
+      2258         90          0          0          0        452   printfa.o
+         0          0          0          4          0          0   stdout.o
+        44          0          0          0          0         80   uidiv.o
+        98          0          0          0          0         92   uldiv.o
+        48          0          0          0          0         68   cdrcmple.o
+       334          0          0          0          0        148   dadd.o
+       222          0          0          0          0        100   ddiv.o
+       186          0          0          0          0        176   depilogue.o
+        50          0          0          0          0         76   dfixui.o
+        48          0          0          0          0         68   dfixul.o
+        34          0          0          0          0         76   dflti.o
+       228          0          0          0          0         96   dmul.o
+        46          0          0          0          0         80   dscalb.o
+       162          0          0          0          0        100   dsqrt.o
+
+    ----------------------------------------------------------------------
+      7728        452        144          8          0       3472   Library Totals
+        12          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+      3762        340        144          0          0       1520   m_wm.l
+      2596        112          0          8          0        964   mc_w.l
+      1358          0          0          0          0        988   mf_w.l
+
+    ----------------------------------------------------------------------
+      7728        452        144          8          0       3472   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     21540        544       1716         60       4812     186613   Grand Totals
+     21540        544       1716         60       4812     186613   ELF Image Totals
+     21540        544       1716         60          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                23256 (  22.71kB)
+    Total RW  Size (RW Data + ZI Data)              4872 (   4.76kB)
+    Total ROM Size (Code + RO Data + RW Data)      23316 (  22.77kB)
+
+==============================================================================
+
