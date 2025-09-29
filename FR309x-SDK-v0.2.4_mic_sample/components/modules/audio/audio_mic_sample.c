@@ -7,6 +7,11 @@
 
 #include "audio_mic_sample.h"
 
+#if BLE_AGREEMENT
+#include "user_bt.h"
+#include "app_event_ctl.h"
+#endif
+
 const static char *hex2char1 = "0123456789abcdef";
 
 #define AUDIO_ALGO_ADC_IN_BUFFER_FRAME_COUNT    8       // unit: algo_frame_size
@@ -208,9 +213,15 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                 audio_scene_evt_hw_in_new_samples_t *_evt = (void *)evt;
                 uint32_t adc_samples = _evt->adc_new_samples;
                 uint32_t available_samples;
+#if BLE_AGREEMENT
+                uint16_t  output_data_sice = 64;
+                uint16_t output_data[32]; 
+                static uint8_t flag = 10;
+                uint8_t pcm_audio_data[output_data_sice];
+#endif
 
-                 printf("adc1111_samples:%d\r\n",adc_samples);
-				#if 0			
+                 //printf("adc1111_samples:%d\r\n",adc_samples);
+				#if 1			
                 audio_hw_read_pcm(mic_sample_env->audio_hw_output, &mic_sample_env->adc_input[0], adc_samples, AUDIO_CHANNELS_STEREO);
                 for(uint8_t i = 0; i < adc_samples; i++)
                 {
@@ -222,7 +233,11 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                     //fputc(hex2char1[(mic_sample_env->pdm_left_buf[i] >> 12)&0xf], 		0);
                     //fputc(hex2char1[(mic_sample_env->pdm_left_buf[i] >> 8)&0xf], 		0);
                     //fputc(hex2char1[(mic_sample_env->pdm_left_buf[i] >> 4)&0xf], 		0);
-                    //fputc(hex2char1[(mic_sample_env->pdm_left_buf[i] >> 0)&0xf], 		0);                                
+                    //fputc(hex2char1[(mic_sample_env->pdm_left_buf[i] >> 0)&0xf], 		0); 
+#if BLE_AGREEMENT
+                    output_data[i*2]   = mic_sample_env->adc_input[i];
+                    output_data[i*2+1] = mic_sample_env->adc_input[i];
+#endif
                 }
                 uart_transmit(&Uart3_handle,(uint8_t *)&mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], 2*adc_samples);
                 
@@ -234,24 +249,42 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                     fputc(hex2char1[(mic_sample_env->adc_input[i] >> 4)&0xf], 		0);
                     fputc(hex2char1[(mic_sample_env->adc_input[i] >> 0)&0xf], 		0);     
                 }*/
-                #endif
 
-				#if 1	
+#if BLE_AGREEMENT
+                for (uint8_t i = 0; i < 32; i++) 
+                { 
+                        pcm_audio_data[2*i] = (uint8_t)(output_data[i] >> 8);      // 低字节
+                        pcm_audio_data[2*i + 1] = (uint8_t)(output_data[i] & 0xFF);
+                }
+
+                if(shared_flags.First_Byte_Discard)
+                {
+                        shared_flags.First_Byte_Discard = false;
+                        memmove(pcm_audio_data, pcm_audio_data+1, output_data_sice-1);
+                        output_data_sice--;
+                }
+
+                //array_save((uint8_t *)pcm_audio_data, output_data_sice);
+                
+#endif
+#endif
+              
+						#if 1	
                 /* save adc data into framebuffer */
                 left_space = mic_sample_env->adc_input_size - mic_sample_env->adc_input_wr_ptr;
                 if (left_space > adc_samples) {
                     audio_hw_read_pcm(mic_sample_env->audio_hw_output, &mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], adc_samples, AUDIO_CHANNELS_MONO); 
-                    //uart_transmit(&Uart3_handle,(uint8_t *)&mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], 2*adc_samples);
+                    uart_transmit(&Uart3_handle,(uint8_t *)&mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], 2*adc_samples);
                     mic_sample_env->adc_input_wr_ptr += adc_samples;
                 }
                 else {
                     audio_hw_read_pcm(mic_sample_env->audio_hw_output, &mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], left_space, AUDIO_CHANNELS_MONO);
-                    //uart_transmit(&Uart3_handle,(uint8_t *)&mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], 2*left_space);
+                    uart_transmit(&Uart3_handle,(uint8_t *)&mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], 2*left_space);
                     adc_samples -= left_space;
                     mic_sample_env->adc_input_wr_ptr = 0;
                     if (adc_samples) {
                         audio_hw_read_pcm(mic_sample_env->audio_hw_output, &mic_sample_env->adc_input[0], adc_samples, AUDIO_CHANNELS_MONO);
-                        //uart_transmit(&Uart3_handle,(uint8_t *)&mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], 2*adc_samples);
+                        uart_transmit(&Uart3_handle,(uint8_t *)&mic_sample_env->adc_input[mic_sample_env->adc_input_wr_ptr], 2*adc_samples);
                         mic_sample_env->adc_input_wr_ptr = adc_samples;
                     }
                 }
@@ -275,10 +308,6 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                                             &mic_sample_env->adc_output[0],
                                             &mic_sample_env->adc_input[mic_sample_env->adc_input_rd_ptr], 
                                             &output);
-                        for (size_t i = 0; i < mic_sample_env->algo_frame_size; i++)
-                        {
-                            printf(" %04x",mic_sample_env->adc_output[i]);
-                        }
                         
                         mic_sample_env->adc_input_rd_ptr += mic_sample_env->algo_frame_size;
                         if (mic_sample_env->adc_input_rd_ptr >= mic_sample_env->adc_input_size) {

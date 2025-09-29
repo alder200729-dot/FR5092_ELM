@@ -10,21 +10,17 @@
 #include "app_task.h"
 #include "app_bt.h"
 
-#if BLE_AGREEMENT
 //#include "app_event_ble.h"
 //#include "timers.h"
 //#include "projdefs.h"
 //#include "portmacro.h"
-#endif
 
 #define MAX_DATA_LEN 120
 #define SPP_DEV      user_bt_env.dev[user_bt_env.last_active_index].spp_dev
 
-int array_readDATA_sendSPP(void);
 void app_event_task_sppsend(void);
 
-#if BLE_AGREEMENT
-//void app_ble_DmicTimer(void);
+Individual_struct shared_flags; 
 
 //static TimerHandle_t bt_linkloss_connect_timer = NULL;
 uint8_t conn_idx_t;
@@ -35,7 +31,6 @@ typedef struct {
     uint32_t session_id;
 } ble_receive_app_date;
 #pragma pack(pop) 
-#endif
 
 uint8_t NOR_Flash_ReadData(uint8_t *buffer, uint8_t length) {
 
@@ -75,7 +70,6 @@ uint8_t BLE_GetLastCommand(void)
 }
  
 
-#if BLE_AGREEMENT
 void ble_send_data(uint8_t p_msg_conn_idx ,uint8_t *val_date,uint8_t val_len)
 {
 
@@ -98,7 +92,8 @@ uint32_t swap_uint32(uint32_t val)
 #pragma pack(push, 1)
 
 
-#if 1
+/*BLE  protocol communication*/
+#if 0
 void handle_handshake(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
 {
     ble_cmd_packet_t *cmd =  (ble_cmd_packet_t *)date;
@@ -393,175 +388,21 @@ void handle_handshake(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
     }
 }
 #else
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <termios.h>
-#include <time.h>
-
-#define MAX_RETRIES 8
-#define ACK_TIMEOUT_MS 2000
-#define PACKET_INTERVAL_MS 20
-#define MAX_PACKET_SIZE 512
-
-// 串口文件描述符
-int serial_fd = -1;
-
-// CRC16计算函数
-unsigned short crc16(const unsigned char *data, int length) {
-    unsigned short crc = 0xFFFF;
-    for (int pos = 0; pos < length; pos++) {
-        crc ^= (unsigned short)data[pos];
-        for (int i = 8; i != 0; i--) {
-            if ((crc & 0x0001) != 0) {
-                crc >>= 1;
-                crc ^= 0xA001;
-            } else {
-                crc >>= 1;
-            }
-        }
-    }
-    return crc;
-}
-
-// 初始化串口
-int init_serial(const char *port) {
-    serial_fd = open(port, O_RDWR | O_NOCTTY | O_NDELAY);
-    if (serial_fd == -1) {
-        perror("Unable to open serial port");
-        return -1;
-    }
-
-    struct termios options;
-    tcgetattr(serial_fd, &options);
-    cfsetispeed(&options, B115200);
-    cfsetospeed(&options, B115200);
-    options.c_cflag |= (CLOCAL | CREAD);
-    options.c_cflag &= ~PARENB;
-    options.c_cflag &= ~CSTOPB;
-    options.c_cflag &= ~CSIZE;
-    options.c_cflag |= CS8;
-    options.c_lflag &= ~(ICANON | ECHO | ECHOE | ISIG);
-    options.c_oflag &= ~OPOST;
-    options.c_cc[VMIN] = 0;
-    options.c_cc[VTIME] = 1;
-    tcsetattr(serial_fd, TCSANOW, &options);
-
-    return 0;
-}
-
-// 发送数据包并等待ACK
-int send_packet(const unsigned char *data, int length, unsigned int seq_num) {
-    if (serial_fd == -1) {
-        fprintf(stderr, "Serial port not initialized\n");
-        return -1;
-    }
-
-    // 构建完整数据包: FDATA: + 序号(4字节) + 数据 + CRC16(2字节)
-    unsigned char packet[MAX_PACKET_SIZE + 10];
-    int packet_len = 0;
-    
-    // 添加包头
-    memcpy(packet, "FDATA:", 6);
-    packet_len += 6;
-    
-    // 添加序号(大端序)
-    packet[packet_len++] = (seq_num >> 24) & 0xFF;
-    packet[packet_len++] = (seq_num >> 16) & 0xFF;
-    packet[packet_len++] = (seq_num >> 8) & 0xFF;
-    packet[packet_len++] = seq_num & 0xFF;
-    
-    // 添加数据
-    memcpy(packet + packet_len, data, length);
-    packet_len += length;
-    
-    // 计算并添加CRC16
-    unsigned short crc = crc16(data, length);
-    packet[packet_len++] = (crc >> 8) & 0xFF;
-    packet[packet_len++] = crc & 0xFF;
-
-    int retries = 0;
-    while (retries < MAX_RETRIES) {
-        // 发送数据包
-        write(serial_fd, packet, packet_len);
-        
-        // 等待ACK/NAK响应
-        struct timespec start, current;
-        clock_gettime(CLOCK_MONOTONIC, &start);
-        
-        while (1) {
-            unsigned char response[3] = {0};
-            int bytes_read = read(serial_fd, response, 3);
-            
-            if (bytes_read > 0) {
-                if (strncmp((char *)response, "ACK", 3) == 0) {
-                    return 0; // 发送成功
-                } else if (strncmp((char *)response, "NAK", 3) == 0) {
-                    break; // 需要重试
-                }
-            }
-            
-            clock_gettime(CLOCK_MONOTONIC, &current);
-            long elapsed_ms = (current.tv_sec - start.tv_sec) * 1000 + 
-                             (current.tv_nsec - start.tv_nsec) / 1000000;
-            if (elapsed_ms >= ACK_TIMEOUT_MS) {
-                break; // 超时
-            }
-            
-            usleep(10000); // 10ms轮询间隔
-        }
-        
-        retries++;
-        usleep(PACKET_INTERVAL_MS * 1000); // 保持包间隔
-    }
-    
-    return -1; // 重试次数耗尽
-}
-
-// 主函数示例
-int main(int argc, char *argv[]) {
-    if (argc < 2) {
-        printf("Usage: %s <serial_port>\n", argv[0]);
-        return 1;
-    }
-
-    if (init_serial(argv[1]) != 0) {
-        return 1;
-    }
-
-    // 示例: 发送测试数据
-    unsigned char test_data[] = "Hello, SPP Protocol!";
-    unsigned int seq_num = 0;
-    
-    if (send_packet(test_data, sizeof(test_data) - 1, seq_num) == 0) {
-        printf("Packet sent successfully\n");
-    } else {
-        printf("Failed to send packet after %d retries\n", MAX_RETRIES);
-    }
-
-    close(serial_fd);
-    return 0;
-}
-#endif
 #endif
 
 /** 
   * @brief  FLASH_PAGE_SIZE
   */
 #define FLASH_PAGE_SIZE   0x1000
+ uint32_t data_address = 0x000100;//读取开始地址;
+ char ExternAppData[3];
 
-/** 
-  * @brief  GUN CMD BASE ADDR
-  */
-#define FLASH_BASE_ADDR   0x000100   // 起始地址
-#define FLASH_TOTAL_SIZE  (128*1024*1024)    // 128MB
-#define FLASH_SECTOR_SIZE (4*1024)     // 每次擦除 4KB
-#define EMPTY_DATA 0xFF
-#define MAX_PACKET_SIZE 896
-#define MAX_PACKET_SIZE_t 64
-#define RECORD_MAGIC 0xA5A55A5A
+ NorFlashOpMode nor_flash_addr = {
+    .nor_flash_read  = 0x000100,
+    .nor_flash_write = 0x000100,
+    .nor_flash_RecordWrite = 0x000100,
+};//读写地址初始化;
+
 /** 
   * @brief  GUN CMD BASE ADDR
   */
@@ -572,45 +413,6 @@ typedef struct
     uint16_t counter;
 } RECORD_HDR;
 
-
-/**
-  * @brief  next_addr
-  * @param  xxx
-  * @arg	xxx
-  * @retval xxx
-  */
-static uint32_t next_addr(uint32_t addr, uint32_t len)
-{
-    addr += len;
-    if (addr >= FLASH_BASE_ADDR + FLASH_TOTAL_SIZE)
-        addr = FLASH_BASE_ADDR + (addr - (FLASH_BASE_ADDR + FLASH_TOTAL_SIZE));
-    return addr;
-}
-
-/**
-  * @brief  get_last_record_addr
-  * @param  xxx
-  * @arg	xxx
-  * @retval xxx
-  */
-static uint32_t get_last_record_addr(RECORD_HDR *hdr)
-{
-    uint32_t addr = FLASH_BASE_ADDR;
-    RECORD_HDR tmp;
-    uint32_t last_addr = FLASH_BASE_ADDR;
-
-    while (addr < FLASH_BASE_ADDR + FLASH_TOTAL_SIZE)
-    {
-        IC_W25Qxx_Read_Quad_Output((uint8_t *)&tmp, addr, sizeof(RECORD_HDR));
-        if (tmp.magic != RECORD_MAGIC) break;
-        if (hdr) *hdr = tmp;
-        last_addr = addr;
-        addr = next_addr(addr, tmp.length);
-    }
-
-    return last_addr;
-}
-
 /**
   * @brief  array_save
   * @param  xxx
@@ -619,23 +421,22 @@ static uint32_t get_last_record_addr(RECORD_HDR *hdr)
   */
 int array_save(const void *array, uint16_t array_size)
 {
-    static uint32_t data_address = 0x000100;
 
         // 当前扇区边界计算
-    uint32_t sector_start = data_address & ~(FLASH_SECTOR_SIZE - 1);
+    uint32_t sector_start = nor_flash_addr.nor_flash_write & ~(FLASH_SECTOR_SIZE - 1);
     uint32_t sector_end = sector_start + FLASH_SECTOR_SIZE - 1;
-    uint32_t remaining_space = sector_end - data_address + 1;
+    uint32_t remaining_space = sector_end - nor_flash_addr.nor_flash_write + 1;
     /*printf("Addr:%06X, Sector:%06X-%06X, Remain:%u, ArraySize:%u\n", 
         data_address, sector_start, sector_end, remaining_space, array_size);*/
     // 需要跨扇区写入时
-    if (array_size > remaining_space || remaining_space == 0) 
+    if (array_size >= remaining_space) 
     {
         if (remaining_space > 0) 
         {
-            IC_W25Qxx_PageProgram_Quad((uint8_t *)array, data_address, remaining_space);
+            IC_W25Qxx_PageProgram_Quad((uint8_t *)array, nor_flash_addr.nor_flash_write, remaining_space);
             array = (uint8_t *)array + remaining_space;
             array_size -= remaining_space;
-            data_address += remaining_space;
+            nor_flash_addr.nor_flash_write += remaining_space;
         }
 
         // 第二阶段：处理剩余数据到新扇区
@@ -645,16 +446,36 @@ int array_save(const void *array, uint16_t array_size)
         }
         //printf("2222222222222222222");
         IC_W25Qxx_EraseSector(next_sector);
-        data_address = next_sector;
+        nor_flash_addr.nor_flash_write = next_sector;
+    }
+
+
+        // 处理剩余数据，确保不会跨越页边界
+    while (array_size > 0) {
+        uint32_t current_page_end = (nor_flash_addr.nor_flash_write & ~(PAGE_SIZE - 1)) + PAGE_SIZE;
+        uint32_t space_in_page = current_page_end - nor_flash_addr.nor_flash_write;
+        uint32_t write_size = (array_size < space_in_page) ? array_size : space_in_page;
+
+        IC_W25Qxx_PageProgram_Quad((uint8_t *)array, nor_flash_addr.nor_flash_write, write_size);
+        nor_flash_addr.nor_flash_write += write_size;
+        array = (uint8_t *)array + write_size;
+        array_size -= write_size;
+
+        // 如果写入跨越了当前页，则更新地址
+        if (nor_flash_addr.nor_flash_write >= current_page_end) {
+            // 处理页边界情况
+            nor_flash_addr.nor_flash_write = current_page_end;
+        }
     }
 
     // 写入数组
-    IC_W25Qxx_PageProgram_Quad((uint8_t *)array, data_address, array_size);
-    printf("Written to %06x",data_address);
+    //IC_W25Qxx_PageProgram_Quad((uint8_t *)array, data_address, array_size);
+    ///data_address += array_size;
+    //printf("Written to %06x",data_address);
+
     // update Flash address
-    data_address += array_size;
-    if (data_address >= FLASH_BASE_ADDR + FLASH_TOTAL_SIZE) {
-        data_address = FLASH_BASE_ADDR;  // Flash Address rollback
+    if (nor_flash_addr.nor_flash_write >= FLASH_BASE_ADDR + FLASH_TOTAL_SIZE) {
+        nor_flash_addr.nor_flash_write = FLASH_BASE_ADDR;  // Flash Address rollback
     }
 
     return 0;
@@ -668,63 +489,16 @@ int array_save(const void *array, uint16_t array_size)
   */
 int array_load(void *array, uint16_t max_size, uint16_t *real_size, uint16_t *counter)
 {
-    static uint32_t data_address = 0x000100;
 
-    IC_W25Qxx_Read_Quad_Output((uint8_t *)array, data_address, max_size);
-    printf("\r\naddress %06x \r\n",data_address);
-    data_address += max_size;
-    if (data_address >= FLASH_TOTAL_SIZE) {
-        data_address = FLASH_BASE_ADDR;  // Flash Address rollback
+    IC_W25Qxx_Read_Quad_Output((uint8_t *)array, nor_flash_addr.nor_flash_read, max_size);
+    printf("\r\naddress %06x \r\n",nor_flash_addr.nor_flash_read);
+    nor_flash_addr.nor_flash_read += max_size;
+    if (nor_flash_addr.nor_flash_read >= FLASH_TOTAL_SIZE) {
+        nor_flash_addr.nor_flash_read = FLASH_BASE_ADDR;  // Flash Address rollback
     }
 
 
     return 0;
-}
-
-int array_readDATA_sendSPP(void)
-{
-    uint8_t buffer[MAX_PACKET_SIZE]; // 准备足够大的缓冲区
-    uint8_t buffer_t[MAX_PACKET_SIZE_t]; // 临时的缓冲区
-    uint8_t MARKER_COUNT = 3;
-    uint32_t write_pos = 0;
-    uint16_t consecutive_00 = 0;
-    for (int i = 0; i < MAX_PACKET_SIZE; i++)
-    {
-        buffer[i] = 0;
-    }
-    
-    while(1)
-    {
-        vTaskDelay(30);
-        memset(buffer_t, 0, MAX_PACKET_SIZE_t); 
-        uint8_t ret = array_load(buffer_t, sizeof(buffer_t), NULL, NULL);
-        for (int i = 0; i < MAX_PACKET_SIZE_t; i++)
-        {
-           buffer[write_pos++] = buffer_t[i];
-        }
-        if(sizeof(buffer) >= MAX_PACKET_SIZE)
-        {
-            spp_send(SPP_DEV,&buffer,sizeof(buffer));
-            memset(buffer, 0, MAX_PACKET_SIZE);  // 重置缓冲区
-            write_pos = 0;
-            vTaskDelay(30);
-        }
-        printf("ret\r\n");
-        for (size_t i = 0; i < 32; i++)
-        {
-            printf("%02x ",buffer[i]);
-            if(buffer[i] == 0xFF) {
-                if(++consecutive_00 >= MARKER_COUNT) {
-                    spp_send(SPP_DEV,&buffer,sizeof(buffer));
-                    return 0; // 成功检测到终止条件
-                }
-            } else {
-                consecutive_00 = 0;
-            }
-        }
-        
-    }	
-
 }
 
 uint16_t calc_crc16(const uint8_t *data, size_t len) {
@@ -743,7 +517,6 @@ uint16_t calc_crc16(const uint8_t *data, size_t len) {
     return crc;
 }
 
- char ExternAppData[3];
  SppState current_stat_pack = STATE_WAITING_IDLE;
 int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len) 
 {
@@ -855,11 +628,11 @@ int spp_communication_task(void) {
                 break;
                 
             case STATE_WAITING_ACK: {
-                int len = sizeof(ExternAppData);
-                if(len > 0) {
+                //int len = sizeof(ExternAppData);
+                if(retry_count < 8) {
                     for (size_t i = 0; i < 3; i++)
                     {
-                       printf("ACK  %c" ,ExternAppData[i]);
+                       printf("5555555555 %c" ,ExternAppData[i]);
                     }
                     
                     if(strncmp(ExternAppData, "ACK", 3) == 0) {
@@ -869,26 +642,30 @@ int spp_communication_task(void) {
                         state = STATE_IDLE;
                     } else if(strncmp(ExternAppData, "NAK", 3) == 0) {
                         state = STATE_SENDING;
+                        memset(buffer.data, 0, sizeof(buffer));
                         memset(ExternAppData, 0, sizeof(ExternAppData));
+
                         retry_count++;
                     }
-                } else if(retry_count < 8) {
+                } else if(retry_count > 8) {
+                    printf("\r\nretry_count > 8\r\n");
                     // 2000ms超时检测
-                    if((xTaskGetTickCount() - send_tick) > pdMS_TO_TICKS(2000)) {
-                        state = STATE_SENDING;
-                        retry_count++;
-                    }
-                } else {
+                    vTaskDelay(2000);
                     state = STATE_ERROR;
-                }
+                    retry_count =0;
+                    
+                } 
                 break;
             }
                 
             case STATE_ERROR:
-                printf("STATE_ERROR");
+                printf("\r\nSTATE_ERROR\r\n");
                 // 错误处理逻辑
-                vTaskDelay(1000);
-                state = STATE_IDLE;
+                nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;//回到开始发送的位置
+                char PREPARE[16]="PREPARE:pcm:524";
+                spp_send(SPP_DEV,&PREPARE, sizeof(PREPARE));
+
+                //state = STATE_IDLE;
                 break;
         }
         
@@ -898,11 +675,13 @@ int spp_communication_task(void) {
             if(buffer.data[i] == 0xFF) {
                 if(++consecutive_00 >= MARKER_COUNT) {
                     memcpy(buffer.header, "FDATA:", SPP_HEADER_SIZE);
+                    printf("\r\n66666666666666%02x\r\n ",buffer.data[i]);
                     buffer.seq_num = seq_num++;
                     buffer.seq_num = swap_uint32(buffer.seq_num);
                     buffer.crc = calc_crc16(buffer.data,MAX_PACKET_SIZE);
                     spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
                     spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
+
                     return 0;
                 }
             } else {
@@ -921,54 +700,6 @@ void app_event_task_sppsend(void)
     {
         app_task_event_post( event, false );
     }
-}
-/**
-  * @brief  array_get_counter
-  * @param  xxx
-  * @arg	xxx
-  * @retval xxx
-  */
-uint16_t array_get_counter(void)
-{
-    RECORD_HDR hdr;
-    get_last_record_addr(&hdr);
-    return hdr.magic == RECORD_MAGIC ? hdr.counter : 0;
-}
-
-/**
-  * @brief  get_write_addr
-  * @param  xxx
-  * @arg	xxx
-  * @retval xxx
-  */
-static uint32_t get_write_addr(void)
-{
-    RECORD_HDR hdr;
-    uint32_t last_addr = get_last_record_addr(&hdr);
-    if (hdr.magic != RECORD_MAGIC)
-        return FLASH_BASE_ADDR;
-    return next_addr(last_addr, hdr.length);
-}
-
-/**
-  * @brief  array_get_free_space
-  * @param  xxx
-  * @arg	xxx
-  * @retval xxx
-  */
-uint32_t array_get_free_space(void)
-{
-    uint32_t write_addr = get_write_addr();
-
-    // 当前扇区的结尾地址
-    uint32_t sector_start = (write_addr - FLASH_BASE_ADDR) / FLASH_SECTOR_SIZE * FLASH_SECTOR_SIZE + FLASH_BASE_ADDR;
-    uint32_t sector_end   = sector_start + FLASH_SECTOR_SIZE;
-
-    // 当前扇区剩余可用空间
-    if (write_addr < sector_end)
-        return sector_end - write_addr;
-    else
-        return 0;
 }
 
 /******************* (C) COPYRIGHT 2011SDelectronics *****END OF FILE****/

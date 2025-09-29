@@ -10,6 +10,10 @@
 #include "audio_mic_sample.h"
 #include "local_playback.h"
 
+#ifdef BLE_AGREEMENT
+#include "app_event_ctl.h"
+#endif
+
 #define APP_AUDIO_DATA_READY_THD            6
 #define APP_AUDIO_DATA_BUFFER_MAX           12
 
