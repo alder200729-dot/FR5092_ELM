@@ -1,0 +1,25 @@
+rpmsg_env_freertos.o: \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\rpmsg_lite\porting\environment\rpmsg_env_freertos.c \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\include\rpmsg_env.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\include\rpmsg_default_config.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\src\inc\rpmsg_config.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\include\platform\fr509x_hifi3z\rpmsg_platform.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\FreeRTOS.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\src\inc\FreeRTOSConfig.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\portable\ThirdParty\XCC\Xtensa\xtensa_config.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\portable\ThirdParty\XCC\Xtensa\xtensa_context.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\projdefs.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\portable.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\deprecated_definitions.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\portable\ThirdParty\XCC\Xtensa\portmacro.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\portable\ThirdParty\XCC\Xtensa\portbenchmark.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\mpu_wrappers.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\task.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\list.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\semphr.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\queue.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\FreeRTOS\include\task.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\include\virtqueue.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\include\virtio_ring.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\include\llist.h \
+  Z:\gitee_Project_SVN\FR_509X\FR509x_hifi3z_owen\demos\components\modules\rpmsg-lite\lib\include\rpmsg_compiler.h

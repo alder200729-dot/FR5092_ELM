@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<BuildTarget tool="xtensa" version="1.0">
+    <BuildSettings>
+        <BaseSettings path="project">
+            <PreprocessorOptions>
+                <StringListMapOptions>
+                    <StringListMapEntry>
+                        <key>Includes</key>
+                        <value flag="-I" inheritance="prepend">
+                            <ListEntry>${workspace_loc:demos/src/tflite-micro}</ListEntry>
+                        </value>
+                    </StringListMapEntry>
+                </StringListMapOptions>
+                <KeyValueListMapOptions>
+                    <KeyValueListMapEntry>
+                        <key>Defines</key>
+                        <value flag="-D" inheritance="append">
+                            <ListEntry key="TF_LITE_STATIC_MEMORY" value=""/>
+                            <ListEntry key="TF_LITE_MCU_DEBUG_LOG" value=""/>
+                            <ListEntry key="TF_LITE_USE_CTIME" value=""/>
+                            <ListEntry key="MAX_RFFT_PWR" value="9"/>
+                            <ListEntry key="MIN_RFFT_PWR" value="MAX_RFFT_PWR"/>
+                        </value>
+                    </KeyValueListMapEntry>
+                </KeyValueListMapOptions>
+            </PreprocessorOptions>
+            <CompilerOptions>
+                <SingleFlagMapOptions>
+                    <SingleFlagMapEntry>
+                        <key>CompilerEnableLongCall</key>
+                        <value flag="-mlongcalls" use="true"/>
+                    </SingleFlagMapEntry>
+                    <SingleFlagMapEntry>
+                        <key>CompilerPlaceLiteralinText</key>
+                        <value flag="-mtext-section-literals" use="true"/>
+                    </SingleFlagMapEntry>
+                    <SingleFlagMapEntry>
+                        <key>UseNewCPlusPlusLib</key>
+                        <value flag="-stdlib=libc++-re" use="true"/>
+                    </SingleFlagMapEntry>
+                    <SingleFlagMapEntry>
+                        <key>OptimizeSpace</key>
+                        <value flag="-Os" use="true"/>
+                    </SingleFlagMapEntry>
+                </SingleFlagMapOptions>
+                <FlagValueMapOptions>
+                    <FlagValueMapEntry>
+                        <key>Optimization</key>
+                        <value level="2" flag="-O" use="true"/>
+                    </FlagValueMapEntry>
+                    <FlagValueMapEntry>
+                        <key>Debug</key>
+                        <value level="3" flag="-g" use="true"/>
+                    </FlagValueMapEntry>
+                </FlagValueMapOptions>
+                <StringListMapOptions>
+                    <StringListMapEntry>
+                        <key>CompilerAdditionalOptions</key>
+                        <value flag="" inheritance="append">
+                            <ListEntry>-ffunction-sections -fdata-sections -no-short-bitfields -DFT2_BUILD_LIBRARY -DSTANDALONE_</ListEntry>
+                        </value>
+                    </StringListMapEntry>
+                </StringListMapOptions>
+            </CompilerOptions>
+            <AssemblerOptions>
+                <SingleFlagMapOptions>
+                    <SingleFlagMapEntry>
+                        <key>AssemblerLongCall</key>
+                        <value flag="--longcalls" use="true"/>
+                    </SingleFlagMapEntry>
+                    <SingleFlagMapEntry>
+                        <key>AssemblerIncludeDebug</key>
+                        <value flag="--gdwarf-2" use="true"/>
+                    </SingleFlagMapEntry>
+                </SingleFlagMapOptions>
+            </AssemblerOptions>
+            <LinkerOptions>
+                <BooleanMapOptions>
+                    <BooleanMapEntry>
+                        <key>CreateMinsize</key>
+                        <value selected="true"/>
+                    </BooleanMapEntry>
+                    <BooleanMapEntry>
+                        <key>GenerateMapFile</key>
+                        <value selected="true"/>
+                    </BooleanMapEntry>
+                </BooleanMapOptions>
+                <StringListMapOptions>
+                    <StringListMapEntry>
+                        <key>LibrarySearchPath</key>
+                        <value flag="-L" inheritance="prepend">
+                            <ListEntry>${workspace_loc:demos/components/lib}</ListEntry>
+                        </value>
+                    </StringListMapEntry>
+                    <StringListMapEntry>
+                        <key>LinkerAdditionalOptions</key>
+                        <value flag="" inheritance="append">
+                            <ListEntry>-Wl,-gc-sections -Wl,-z muldefs --just-symbols=..\..\..\rom</ListEntry>
+                        </value>
+                    </StringListMapEntry>
+                    <StringListMapEntry>
+                        <key>Libraries</key>
+                        <value flag="-l" inheritance="prepend">
+                            <ListEntry>webrtc_lib</ListEntry>
+                            <ListEntry>audio_lib</ListEntry>
+                            <ListEntry>HiFi3z_VFPU_Library</ListEntry>
+                            <ListEntry>xa_opus_codec</ListEntry>
+                            <ListEntry>xa_lc3_codec</ListEntry>
+                            <ListEntry>xa_aac_enc</ListEntry>
+                            <ListEntry>xa_aac_dec</ListEntry>
+                            <ListEntry>tensorflow-microlite</ListEntry>
+                        </value>
+                    </StringListMapEntry>
+                </StringListMapOptions>
+                <LinkerSupport custom="true" key="-mlsp=" value="..\..\..\components\lsp\min-rt-flash-fr5090"/>
+            </LinkerOptions>
+        </BaseSettings>
+        <OverriddenSettings>
+            <OverriddenSettingsEntry>
+                <key>components/modules/audio/algorithm/webrtc/echo_cancellation.c</key>
+                <value path="components/modules/audio/algorithm/webrtc/echo_cancellation.c">
+                    <CompilerOptions>
+                        <FlagValueMapOptions>
+                            <FlagValueMapEntry>
+<key>Optimization</key>
+<value level="-1" flag="-O" use="false"/>
+                            </FlagValueMapEntry>
+                        </FlagValueMapOptions>
+                    </CompilerOptions>
+                </value>
+            </OverriddenSettingsEntry>
+            <OverriddenSettingsEntry>
+                <key>components/modules/freetype</key>
+                <value path="components/modules/freetype">
+                    <CompilerOptions>
+                        <SingleFlagMapOptions>
+                            <SingleFlagMapEntry>
+<key>UseDspCoprocessor</key>
+<value flag="-mcoproc" use="true"/>
+                            </SingleFlagMapEntry>
+                        </SingleFlagMapOptions>
+                    </CompilerOptions>
+                </value>
+            </OverriddenSettingsEntry>
+            <OverriddenSettingsEntry>
+                <key>src/tflite-micro</key>
+                <value path="src/tflite-micro">
+                    <CompilerOptions>
+                        <SingleFlagMapOptions>
+                            <SingleFlagMapEntry>
+<key>ISOStandard</key>
+<value flag="-std=c++17" use="true"/>
+                            </SingleFlagMapEntry>
+                        </SingleFlagMapOptions>
+                    </CompilerOptions>
+                </value>
+            </OverriddenSettingsEntry>
+            <OverriddenSettingsEntry>
+                <key>components/modules/lvgl</key>
+                <value path="components/modules/lvgl">
+                    <CompilerOptions>
+                        <SingleFlagMapOptions>
+                            <SingleFlagMapEntry>
+<key>UseDspCoprocessor</key>
+<value flag="-mcoproc" use="true"/>
+                            </SingleFlagMapEntry>
+                        </SingleFlagMapOptions>
+                        <StringListMapOptions>
+                            <StringListMapEntry>
+<key>CompilerAdditionalOptions</key>
+<value flag="" inheritance="append">
+    <ListEntry>-DLV_CONF_INCLUDE_SIMPLE -DLV_LVGL_H_INCLUDE_SIMPLE</ListEntry>
+</value>
+                            </StringListMapEntry>
+                        </StringListMapOptions>
+                    </CompilerOptions>
+                </value>
+            </OverriddenSettingsEntry>
+            <OverriddenSettingsEntry>
+                <key>components/modules/freetype/src</key>
+                <value path="components/modules/freetype/src">
+                    <CompilerOptions>
+                        <SingleFlagMapOptions>
+                            <SingleFlagMapEntry>
+<key>UseDspCoprocessor</key>
+<value flag="-mcoproc" use="false"/>
+                            </SingleFlagMapEntry>
+                        </SingleFlagMapOptions>
+                    </CompilerOptions>
+                </value>
+            </OverriddenSettingsEntry>
+            <OverriddenSettingsEntry>
+                <key>components/modules/coremark</key>
+                <value path="components/modules/coremark">
+                    <CompilerOptions>
+                        <SingleFlagMapOptions>
+                            <SingleFlagMapEntry>
+<key>UseDspCoprocessor</key>
+<value flag="-mcoproc" use="true"/>
+                            </SingleFlagMapEntry>
+                            <SingleFlagMapEntry>
+<key>OptimizeSpace</key>
+<value flag="none" use="false"/>
+                            </SingleFlagMapEntry>
+                        </SingleFlagMapOptions>
+                        <FlagValueMapOptions>
+                            <FlagValueMapEntry>
+<key>Optimization</key>
+<value level="3" flag="-O" use="true"/>
+                            </FlagValueMapEntry>
+                        </FlagValueMapOptions>
+                    </CompilerOptions>
+                </value>
+            </OverriddenSettingsEntry>
+        </OverriddenSettings>
+    </BuildSettings>
+</BuildTarget>
