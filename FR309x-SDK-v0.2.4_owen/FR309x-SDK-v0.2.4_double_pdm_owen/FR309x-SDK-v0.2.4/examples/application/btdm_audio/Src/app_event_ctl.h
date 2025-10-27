@@ -10,7 +10,7 @@
 #define SPP_HEADER_SIZE 6      // "FDATA:"
 #define SEQ_NUM_SIZE 4         // 序列号
 #define CRC_SIZE 2             // CRC校验
-#define MAX_DATA_SIZE 512      // 有效数据
+#define MAX_DATA_SIZE 500      // 有效数据
 #define TOTAL_PACKET_SIZE (SPP_HEADER_SIZE + SEQ_NUM_SIZE + CRC_SIZE + MAX_DATA_SIZE) // 524字节
 
 /** 
@@ -22,7 +22,7 @@
 #define PAGE_SIZE 256
 #define EMPTY_DATA 0xFF
 #define MAX_PACKET_SIZE MAX_DATA_SIZE
-#define MAX_PACKET_SIZE_t 64
+#define MAX_PACKET_SIZE_t 50
 #define RECORD_MAGIC 0xA5A55A5A
 typedef enum {
     CMD_HANDSHAKE_REQ = 0x0001,
@@ -62,6 +62,10 @@ typedef struct {
     uint8_t pkt_data[16]; 
 } spp_AppData_t;
 
+// typedef struct {
+//     char header_file[12] = "PREPARE:bFR:"; 
+//     uint16_t header_size;
+// } spp_header_t;
 typedef struct {
     char pkt_data_A[3]; 
     char pkt_data_F[13]; 

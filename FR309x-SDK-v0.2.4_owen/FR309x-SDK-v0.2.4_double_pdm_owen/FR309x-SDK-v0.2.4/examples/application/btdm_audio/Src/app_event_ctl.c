@@ -581,6 +581,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     memcpy(DeviceData.pkt_data_A, "ACK", 3);
                     memcpy(DeviceData.pkt_data_F, "FILESTART:bFR", 13);
                     spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
+                    vTaskDelay(50);
                     spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_F, 13);
                 }
             }
@@ -611,8 +612,8 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                             memcpy(DeviceData.pkt_data_A, "ACK", 3);
                             spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                             recoder_stop();
-                            vTaskDelay(50);
-                            char PREPARE[16]="PREPARE:bFR:524";
+                            vTaskDelay(100);
+                            char PREPARE[16]="PREPARE:bFR:512";
                             nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
                             spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
                                     ,&PREPARE, sizeof(PREPARE));
@@ -723,7 +724,7 @@ int spp_communication_task(void) {
                 printf("\r\nSTATE_ERROR\r\n");
                 // 错误处理逻辑
                 nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;//回到开始发送的位置
-                char PREPARE[17]="PREPARE:opus:524";
+                char PREPARE[16]="PREPARE:bFR:512";
                 spp_send(SPP_DEV,&PREPARE, sizeof(PREPARE));
 
                 //state = STATE_IDLE;
@@ -732,7 +733,7 @@ int spp_communication_task(void) {
         
         // 终止条件检测（原逻辑保留）
         for (size_t i = 0; i < MAX_PACKET_SIZE_t; i++) {
-            if(buffer.data[write_pos - (64 - i)] == 0xFF ) {               
+            if(buffer.data[write_pos - (MAX_PACKET_SIZE_t - i)] == 0xFF ) {               
                  if(++consecutive_00 >= MARKER_COUNT) {
                     printf("state %d \r\n",state);
                     if(state == STATE_SENDING)

@@ -560,7 +560,7 @@ void button_event_handler(void * param)
                         printf("Start send data to SPP\r\n");
                         mode_switch = true;
                         recoder_stop();
-                        char PREPARE[16]="PREPARE:bFR:524";
+                        char PREPARE[16]="PREPARE:bFR:512";
                         spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
                                 ,&PREPARE, sizeof(PREPARE));
 #else
@@ -590,7 +590,7 @@ void button_event_handler(void * param)
                 }
                 else if (button_msg->button_index == BUTTON_MODE)
                 {
-                    char PREPARE[16]="PREPARE:bFR:524";
+                    char PREPARE[16]="PREPARE:bFR:512";
                     nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
                     spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
                             ,&PREPARE, sizeof(PREPARE));
