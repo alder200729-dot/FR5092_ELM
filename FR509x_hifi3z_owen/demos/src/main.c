@@ -15,11 +15,9 @@
 
 #include "NatureDSP_Signal_math.h"
 
-#include "mobvoi_shiding_pipeline.h"
-
 #undef configTOTAL_HEAP_SIZE
 #ifdef FR509C
-#define configTOTAL_HEAP_SIZE   (56*1024-256+512)
+#define configTOTAL_HEAP_SIZE   (56*1024-256)
 #else
 #define configTOTAL_HEAP_SIZE   (100*1024)
 #endif
@@ -40,6 +38,8 @@ void coremark_main(int argc, char *argv[]);
 void main_dsp(void);
 
 void main_tensorflow(void);
+
+int main_ns(void);
 
 #ifndef SIMULATION
 void outbyte (int c)
@@ -88,6 +88,7 @@ __RAM_CODE int main( void )
 //    coremark_main(0, NULL);
 //    main_webrtc();
 //    main_tensorflow();
+//    main_ns();
 
     return 0;
 }
@@ -155,10 +156,10 @@ volatile uint32_t ulSetToNonZeroInDebuggerToContinue = 0;
 }
 /*-----------------------------------------------------------*/
 
-void vPortSuppressTicksAndSleep( TickType_t xExpectedIdleTime )
-{
-    XT_WAITI(0);
-}
+//void vPortSuppressTicksAndSleep( TickType_t xExpectedIdleTime )
+//{
+//    XT_WAITI(0);
+//}
 
 void *malloc(size_t size)
 {
@@ -196,11 +197,18 @@ void vPortFree( void * pv )
     heap_mem_free(pv);
 }
 
+#include "mobvoi_shiding_pipeline.h"
 static int16_t *ns_in[2];
 static int16_t *ns_out;
+unsigned int mem_needed;
+void *mob_memory;
 void *ns_init(uint32_t sample_rate, uint8_t ns_level, uint32_t *samples_per_frame)
 {
-    void *handle = mobvoi_shiding_init(sample_rate, 3.75);
+    mem_needed = mobvoi_dsp_get_memory_needed();
+    mob_memory = pvPortMalloc(mem_needed);
+    mobvoi_set_memory_base(mob_memory, mem_needed);
+
+    void *handle = mobvoi_shiding_init(sample_rate,3.75,4,2);
     *samples_per_frame = 60;
     ns_in[0] = pvPortMalloc(60*sizeof(int16_t));
     ns_in[1] = pvPortMalloc(60*sizeof(int16_t));
@@ -213,6 +221,7 @@ void ns_destroy(void *handle)
     vPortFree(ns_in[1]);
     vPortFree(ns_out);
     mobvoi_shiding_cleanup(handle);
+    vPortFree(mob_memory);
 }
 
 void ns_execute(void *handle, const int16_t *in, int16_t **out)
@@ -225,7 +234,7 @@ void ns_execute(void *handle, const int16_t *in, int16_t **out)
     if (*out) {
         int16_t *tmp = *out;
         for (int i=0; i<60; i++) {
-            *tmp = ns_out[i];
+            *tmp++ = ns_out[i];
             *tmp++ = ns_out[i];
         }
     }
@@ -237,3 +246,4 @@ void ns_execute(void *handle, const int16_t *in, int16_t **out)
         *out = ns_out;
     }
 }
+

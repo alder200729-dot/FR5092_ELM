@@ -17,7 +17,7 @@ extern "C" {
 
 unsigned int mobvoi_dsp_get_memory_needed(void);
 void mobvoi_set_memory_base(void *base, unsigned int total);
-void *mobvoi_shiding_init(int sample_rate, int frame_len);
+void *mobvoi_shiding_init(int sample_rate, float frame_len,float agc_gain,int nr_level);
 int mobvoi_shiding_process(void *instance, short **in, short *out);
 void mobvoi_shiding_cleanup(void *instance);
 int test_mobvoidsp(void);

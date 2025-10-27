@@ -19,6 +19,7 @@ typedef struct {
     audio_hw_t *hw;
     audio_hw_output_t *hw_output;
     audio_encoder_t *encoder;
+    int16_t *encoder_input_buffer;
     
 #ifdef ENABLE_NS
     void *ns_handle;
@@ -141,7 +142,8 @@ static void init(audio_scene_t *scene)
 #endif
     env->hw_output = audio_hw_output_add(env->hw, hw_receive_pcm);
     /* create encoder */
-    env->encoder = audio_encoder_init(param->encoder_type, param->channels, param->sample_rate, FRAME_MAX_LENGTH_FIT_SINGLE, &param->encoder_param);
+    env->encoder = audio_encoder_init(param->encoder_type, AUDIO_CHANNELS_MONO, param->sample_rate, FRAME_MAX_LENGTH_FIT_SINGLE, &param->encoder_param);
+    env->encoder_input_buffer = pvPortMalloc(env->frame_samples * sizeof(int16_t));
 }
 
 static void destroy(audio_scene_t *scene)
@@ -150,6 +152,8 @@ static void destroy(audio_scene_t *scene)
     
     audio_hw_destroy(env->hw);
     audio_encoder_destroy(env->encoder);
+    
+    vPortFree(env->encoder_input_buffer);
     
 #ifdef ENABLE_NS
     ns_destroy(env->ns_handle);
@@ -204,7 +208,10 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                             }
                         }
 #endif
-                        audio_encoder_encode(env->encoder, (void *)out, env->frame_samples*sizeof(uint16_t)*param->channels, param->channels, param->sample_rate);
+                        for (uint32_t i=0; i<env->frame_samples; i++) {
+                            env->encoder_input_buffer[i] = out[2*i];
+                        }
+                        audio_encoder_encode(env->encoder, (void *)env->encoder_input_buffer, env->frame_samples*sizeof(uint16_t), AUDIO_CHANNELS_MONO, param->sample_rate);
                         env->store_offset = 0;
                         adc_new_samples -= last_space;
                     }
