@@ -240,7 +240,9 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                 while(encoded_frame_count--) {
                     audio_encoder_frame_t *frame;
                     frame = audio_encoder_frame_pop(env->encoder);
-                    array_save((uint8_t *)frame->data, &frame->length);
+#if BLE_AGREEMENT
+                    app_event_flash_write((uint8_t *)frame->data, &frame->length);
+#endif
                     if (param->report_cb) {
                         param->report_cb(param->report_param, frame->data, frame->length);
                     }

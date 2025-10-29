@@ -15,7 +15,7 @@
 #include "FreeRTOS.h"
 #include "app_hid_sdp.h"
 
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
 #include "app_event_ctl.h"
 #endif
 
@@ -1450,11 +1450,11 @@ void spp_callback(SppDev *locDev, SppCallbackParms *Info)
             for(uint8_t i = 0; i < Info->p.pkt->dataLen; i++)
             {
                 printf("%c",Info->p.pkt->data[i]);
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
                 //AppData->pkt_data[i] = Info->p.pkt->data[i];
 #endif
             }
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
             printf("\r\n");
             spp_communication_pack(Info->p.pkt->data,0,sizeof(Info->p.pkt->data));
             printf("buffer %d \r\n" ,sizeof(Info->p.pkt->data));

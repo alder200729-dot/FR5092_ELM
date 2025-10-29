@@ -9,7 +9,7 @@
 #include "app_rpmsg.h"
 #include "app_config.h"
 
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
 #include "app_event_ctl.h"
 #endif
 
@@ -66,16 +66,17 @@ static void app_task_event_handler(void)
             case APP_TASK_EVENT_AUDIO:
                 app_audio_event_handler(event);
                 break;
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
             case APP_TASK_SPP_SEND:
                 spp_communication_task();
                 break;
 #endif
-#ifdef KEY_CONTROL
+#if KEY_CONTROL
             case APP_TASK_EVENT_KEY:
                 //KEY_Processing_Task();
                 break;
-#endif
+
+
             case APP_TASK_EVENT_BTN_TOGGLE:
                 {
                     button_toggle_handler(*(struct button_toggle_param_t *)event->param);
@@ -87,6 +88,7 @@ static void app_task_event_handler(void)
                     button_event_handler(event->param);
                 }
                 break;	
+#endif
             default:
                 break;
         }

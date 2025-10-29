@@ -9,7 +9,7 @@
 #include "sbc_sample.h"
 #include "local_playback.h"
 #include "recorder.h"
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
 #include "app_event_ctl.h"
 #endif
 #define APP_AUDIO_DATA_READY_THD            6

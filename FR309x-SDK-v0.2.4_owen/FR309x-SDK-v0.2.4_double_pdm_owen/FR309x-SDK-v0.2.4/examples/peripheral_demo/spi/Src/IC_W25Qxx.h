@@ -20,7 +20,7 @@
 
 extern SPI_HandleTypeDef  SPI0_Handle;
 
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
 #if 1
 #define __SPI_CS_Release()                                                  gpio_write_pin(GPIOC, GPIO_PIN_9, GPIO_PIN_SET)
                                                                            
@@ -30,6 +30,10 @@ extern SPI_HandleTypeDef  SPI0_Handle;
                                                                            
 #define __SPI_CS_Select()                                                   gpio_write_pin(GPIOB, GPIO_PIN_15, GPIO_PIN_CLEAR)
 #endif
+#else
+#define __SPI_CS_Release()                                                  gpio_write_pin(GPIOB, GPIO_PIN_15, GPIO_PIN_SET)
+                                                                           
+#define __SPI_CS_Select()                                                   gpio_write_pin(GPIOB, GPIO_PIN_15, GPIO_PIN_CLEAR)
 #endif
 #define __SPI_Read_Data(__BUFFER__, __SIZE__)                               spi_master_receive_X1(&SPI0_Handle, __BUFFER__, __SIZE__)
                                                                             

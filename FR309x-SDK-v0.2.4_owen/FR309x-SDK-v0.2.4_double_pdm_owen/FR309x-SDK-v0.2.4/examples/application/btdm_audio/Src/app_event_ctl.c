@@ -11,11 +11,6 @@
 #include "app_bt.h"
 #include "app_at.h"
 #if BLE_AGREEMENT
-//#include "app_event_ble.h"
-//#include "timers.h"
-//#include "projdefs.h"
-//#include "portmacro.h"
-#endif
 
 #define MAX_DATA_LEN 120
 #define SPP_DEV      user_bt_env.dev[user_bt_env.last_active_index].spp_dev
@@ -36,28 +31,6 @@ typedef struct {
 #pragma pack(pop) 
 #endif
 
-uint8_t NOR_Flash_ReadData(uint8_t *buffer, uint8_t length) {
-
-    uint8_t bytesRead = 0;
-    
-    for (uint8_t i = 0; i < length; i++) {
-        buffer[i] = i;//SPI_ReadByte() 
-        bytesRead++;
-    }
-
-    return bytesRead;
-}
-
-void app_event_NORFlashReadData(void) {
-    uint8_t data[MAX_DATA_LEN];
-    uint8_t length;
-
-    length = NOR_Flash_ReadData(data, sizeof(data));
-    if (length > 0) {
-        printf("readnorflashdate111");
-        ble_send_data(BLE_GetLastCommand(), &data, length);
-    }
-}
 
 #pragma pack(push, 1)  // 设置1字节对齐
 typedef struct {
@@ -75,11 +48,6 @@ uint8_t BLE_GetLastCommand(void)
  
 
 #if BLE_AGREEMENT
-void ble_send_data(uint8_t p_msg_conn_idx ,uint8_t *val_date,uint8_t val_len)
-{
-
-}
-
 uint16_t swap_uint16(uint16_t val)
 {
     return (val << 8) | (val >> 8);
@@ -95,305 +63,6 @@ uint32_t swap_uint32(uint32_t val)
 
 
 #pragma pack(push, 1)
-
-
-/*BLE  protocol communication*/
-#if 0
-void handle_handshake(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
-{
-    ble_cmd_packet_t *cmd =  (ble_cmd_packet_t *)date;
-    cmd->cmd = swap_uint16(cmd->cmd);
-
-    printf("handle cmd 0x%02X \r\n" ,cmd->data_type);
-    printf("handle cmd 0x%04X \r\n" ,cmd->cmd);
-    if(cmd->cmd == CMD_HANDSHAKE_REQ) 
-    {
-        uint8_t app_type = cmd->payload[0];
-        uint8_t ble_ver = cmd->payload[1];
-        uint8_t app_verify = cmd->payload[2];
-        char *token = (char *)&cmd->payload[3];
-        
-        // 构造响应
-        uint8_t resp[64];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_HANDSHAKE_REQ);
-        
-        if(app_verify == 0) {
-            char device_ssn="112233445566778811111111111111111111112222222222222222233";
-            char fw_version_flag="T";
-            memcpy(resp_cmd->payload, device_ssn, 56);
-            resp_cmd->payload[56] = fw_version_flag;
-            // ...其他字段填充
-        } else {
-            // 校验token
-            // ...处理逻辑
-        }
-        
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_SSN)
-    {
-        uint32_t fw_version_value = 0x11223344;
-        char device_ssn="ELEME2025822";
-        char fw_version_flag="T";
-
-        uint8_t resp[63];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_SSN);
-        memcpy(resp_cmd->payload, device_ssn, 12);
-        resp_cmd->payload[12] = fw_version_flag;
-        memcpy(&resp_cmd->payload[13], &fw_version_value, 4);
-        resp_cmd->payload[17] = 1;//binded;
-
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_REAT_STATE)
-    {
-        uint8_t resp[12];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_REAT_STATE);
-        resp_cmd->payload[0] = 0x00;
-        resp_cmd->payload[1] = 0x11;
-        resp_cmd->payload[2] = 0x22;
-        resp_cmd->payload[3] = 0x33;
-        resp_cmd->payload[4] = 0;
-        resp_cmd->payload[5] = 0;
-        resp_cmd->payload[6] = 0;
-        resp_cmd->payload[7] = 0;
-        resp_cmd->payload[8] = 0;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if (0)//(cmd->cmd == CMD_TIME_LOCK)
-    {
-        uint8_t resp[16];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = CMD_TIME_LOCK;
-        
-        if(cmd->payload[0] == 1) { // 读取时间
-            get_rtc_time(resp_cmd->payload); // 填充6字节BCD时间
-            resp_cmd->payload[6] = 0; // 成功标志
-        } 
-        else if(cmd->payload[0] == 2) { // 设置时间
-            if(validate_time(cmd->payload + 1)) {
-                set_rtc_time(cmd->payload + 1);
-                memcpy(resp_cmd->payload, cmd->payload + 1, 6);
-                resp_cmd->payload[6] = 0;
-            } else {
-                resp_cmd->payload[6] = 0x01; // 无效时间错误
-            }
-        }
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_GET_RAMSIZE)
-    {
-        uint8_t resp[13];
-        uint32_t total_kb     = 0x0FF00000;
-        uint32_t free_kb      = 0xFFFFFFFF;
-        uint32_t rec_size_ps  = 0x00001F40;
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd       = swap_uint16(CMD_GET_RAMSIZE);
-        memcpy(resp_cmd->payload,total_kb,4);
-        memcpy(resp_cmd->payload[4],free_kb,4);
-        memcpy(resp_cmd->payload[8],rec_size_ps,4);
-        resp_cmd->payload[9] = 0;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_RESET_CODE)
-    {
-        uint8_t resp[6];
-        uint8_t default_pwd_h  = 0x11;
-        uint8_t default_pwd_m  = 0x22;
-        uint8_t default_pwd_l  = 0x33;
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd       = swap_uint16(CMD_RESET_CODE);
-        resp_cmd->payload[0] = default_pwd_h;
-        resp_cmd->payload[1] = default_pwd_m;
-        resp_cmd->payload[2] = default_pwd_l;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_GEN_SETTING)
-    {   
-        //APP notification
-        uint8_t action = cmd->payload[0];
-
-        //Device notification
-        uint8_t resp[8];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_GEN_SETTING);
-        if(action != 1)
-        {
-            uint8_t rec_secret = cmd->payload[1];
-            uint8_t rec_scene = cmd->payload[2];
-            uint8_t rec_mode = cmd->payload[3];
-            uint8_t mic_gain = cmd->payload[4];
-            uint8_t adc_gain = cmd->payload[5];
-            uint16_t *auto_shutdown = &cmd->payload[6];
-
-            resp_cmd->payload[0] = rec_secret;
-            resp_cmd->payload[1] = rec_scene;
-            resp_cmd->payload[2] = rec_mode;
-            resp_cmd->payload[3] = mic_gain;
-            resp_cmd->payload[4] = adc_gain;
-            resp_cmd->payload[5] = auto_shutdown;
-        }
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_BATTERY)
-{
-        //Device notification
-        uint8_t charging = 0;
-        uint8_t volume = 0;
-
-        uint8_t resp[8];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_SSN);
-        resp_cmd->payload[0] = charging;
-        resp_cmd->payload[1] = volume;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_RESET)
-    {
-        //clean zice
-
-        //disconnected bt
-    }
-    else if(cmd->cmd == CMD_APP_RECORD)
-    {
-        uint8_t rec_type = cmd->payload[0];
-        uint8_t scene = cmd->payload[1];
-        uint32_t session_id = (uint32_t)&cmd->payload[2];
-
-        uint8_t resp[13];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_APP_RECORD);
-        memcpy(resp_cmd->payload,session_id,4);
-        resp_cmd->payload[4] = scene;
-        resp_cmd->payload[5] = 0;
-        resp_cmd->payload[6] = 0;
-        resp_cmd->payload[7] = 0;
-        resp_cmd->payload[8] = 0;
-        resp_cmd->payload[9] = 0;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-
-        //xTimerChangePeriod(bt_linkloss_connect_timer, 10, portMAX_DELAY);
-        //vTimerSetTimerID(bt_linkloss_connect_timer,(void *)(uint32_t)user_bt_env.dev[dev_index].connect_profile);
-        //xTimerStart(bt_linkloss_connect_timer,portMAX_DELAY);
-    }
-    else if(0)
-    {
-        uint8_t rec_type = cmd->payload[0];
-        uint8_t scene = cmd->payload[1];
-        uint32_t session_id = (uint32_t)&cmd->payload[2];
-
-        uint8_t resp[13];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_APP_RECORD);
-        memcpy(resp_cmd->payload,session_id,4);
-        resp_cmd->payload[4] = scene;
-        resp_cmd->payload[5] = 0;
-        resp_cmd->payload[6] = 0;
-        resp_cmd->payload[7] = 0;
-        resp_cmd->payload[8] = 0;
-        resp_cmd->payload[9] = 0;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-    }
-    else if(cmd->cmd == CMD_APPSTOP_RECORD)
-    {
-        uint32_t session_id = (uint32_t)&cmd->payload[0];
-
-        uint8_t resp[13];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_APPSTOP_RECORD);
-        memcpy(resp_cmd->payload,session_id,4);
-        resp_cmd->payload[4] = 0;
-        resp_cmd->payload[5] = 0;
-        resp_cmd->payload[6] = 0;
-        resp_cmd->payload[7] = 0;
-        resp_cmd->payload[8] = 0;
-        resp_cmd->payload[9] = 0;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-        app_event_task_sppsend();
-        //xTimerStop(bt_linkloss_connect_timer, 0);
-    }
-    else if(cmd->cmd == CMD_APPRET_RECORD)
-    {
-        uint8_t rec_type = cmd->payload[0];
-        uint8_t scene = cmd->payload[1];
-        uint32_t session_id = (uint32_t)&cmd->payload[2];
-
-        uint8_t resp[13];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_APPRET_RECORD);
-        memcpy(resp_cmd->payload,session_id,4);
-        resp_cmd->payload[4] = scene;
-        resp_cmd->payload[5] = 0;
-        resp_cmd->payload[6] = 0;
-        resp_cmd->payload[7] = 0;
-        resp_cmd->payload[8] = 0;
-        resp_cmd->payload[9] = 0;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-
-        //app_ble_DmicTimer();
-    }
-    else if(cmd->cmd == CMD_APP_CLOSE)
-    {
-        uint32_t session_id = (uint32_t)&cmd->payload[0];
-
-        uint8_t resp[13];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_APP_CLOSE);
-        memcpy(resp_cmd->payload,session_id,4);
-        resp_cmd->payload[4] = 0;
-        resp_cmd->payload[5] = 0;
-        resp_cmd->payload[6] = 0;
-        resp_cmd->payload[7] = 0;
-        resp_cmd->payload[8] = 0;
-        resp_cmd->payload[9] = 0;
-        spp_send(SPP_DEV,&resp,sizeof(resp));
-
-//xTimerStop(bt_linkloss_connect_timer, 0);
-    }
-    else if(cmd->cmd == CMD_HIDE_RECORD_G)
-    {
-        uint8_t status = 0;//在此处获取当前灯效
-
-        uint8_t resp[4];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_GET_LED);
-        resp_cmd->payload[0] = status;
-    }
-    else if(cmd->cmd == CMD_HIDE_RECORD_A)
-    {
-        uint8_t status = cmd->payload[0];
-
-        uint8_t resp[4];
-        ble_cmd_packet_t *resp_cmd = (ble_cmd_packet_t *)resp;
-        resp_cmd->data_type = 0x01;
-        resp_cmd->cmd = swap_uint16(CMD_ALTER_LED);
-        resp_cmd->payload[0] = status;
-
-        //做灯效处理
-    }
-}
-#else
-#endif
 #endif
 
 /** 
@@ -406,6 +75,7 @@ void handle_handshake(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
  NorFlashOpMode nor_flash_addr = {
     .nor_flash_read  = 0x000100,
     .nor_flash_write = 0x000100,
+    .nor_flash_end = 0x000100,
     .nor_flash_RecordWrite = 0x000100,
 };//读写地址初始化;
 
@@ -420,12 +90,12 @@ typedef struct
 } RECORD_HDR;
 
 /**
-  * @brief  array_save
+  * @brief  app_event_flash_write
   * @param  xxx
   * @arg	xxx
   * @retval xxx
   */
-int array_save(const void *array, uint16_t *array_size_ptr)
+int app_event_flash_write(const void *array, uint16_t *array_size_ptr)
 {
 
         // 当前扇区边界计算
@@ -479,7 +149,7 @@ int array_save(const void *array, uint16_t *array_size_ptr)
     //IC_W25Qxx_PageProgram_Quad((uint8_t *)array, data_address, array_size);
     ///data_address += array_size;
     // printf("Written to %06x",nor_flash_addr.nor_flash_write);
-
+    nor_flash_addr.nor_flash_end = nor_flash_addr.nor_flash_write;
     // update Flash address
     if (nor_flash_addr.nor_flash_write >= FLASH_BASE_ADDR + FLASH_TOTAL_SIZE) {
         nor_flash_addr.nor_flash_write = FLASH_BASE_ADDR;  // Flash Address rollback
@@ -489,12 +159,12 @@ int array_save(const void *array, uint16_t *array_size_ptr)
 }
 
 /**
-  * @brief  array_load
+  * @brief  app_event_flash_read
   * @param  xxx
   * @arg	xxx
   * @retval xxx
   */
-int array_load(void *array, uint16_t max_size, uint16_t *real_size, uint16_t *counter)
+int app_event_flash_read(void *array, uint16_t max_size, uint16_t *real_size, uint16_t *counter)
 {
 
     IC_W25Qxx_Read_Quad_Output((uint8_t *)array, nor_flash_addr.nor_flash_read, max_size);
@@ -506,6 +176,47 @@ int array_load(void *array, uint16_t max_size, uint16_t *real_size, uint16_t *co
 
 
     return 0;
+}
+
+uint32_t app_event_flashaddr_difference(void)
+{
+    if(nor_flash_addr.nor_flash_RecordWrite >= nor_flash_addr.nor_flash_end)
+    {
+        return 0;
+    }
+
+    return nor_flash_addr.nor_flash_end - nor_flash_addr.nor_flash_RecordWrite;
+}
+
+uint32_t app_event_dataRound(uint32_t value)
+{
+    return ((value - 1) / 500 + 1) * 500;
+}
+
+int app_event_flash_read_end(void)
+{
+    if(nor_flash_addr.nor_flash_read >= nor_flash_addr.nor_flash_end)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+uint32_t get_digit_length(int num) {
+    if (num == 0) {
+        return 1;  
+    }
+
+    int length = 0;
+    while (num != 0) {
+        num /= 10; 
+        length++; 
+    }
+    
+    return 13+length;//13为FILESTART:bFR的长度，length是数据的长度；
 }
 
 uint16_t calc_crc16(const uint8_t *data, size_t len) {
@@ -613,10 +324,14 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                             spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                             recoder_stop();
                             vTaskDelay(100);
-                            char PREPARE[16]="PREPARE:bFR:512";
+
+                            uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                            char header[header_size];
+                            snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+                            
                             nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
                             spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
-                                    ,&PREPARE, sizeof(PREPARE));
+                                    ,&header, sizeof(header));
                         }
                         else
                         {
@@ -644,6 +359,8 @@ int spp_communication_task(void) {
     uint16_t consecutive_00 = 0;
     uint8_t data_end[7] = "FILEEND";
     memset(ExternAppData, 0, sizeof(ExternAppData));
+    printf("buffer size %d\r\n",app_event_flashaddr_difference());
+    printf("dataRound size %d\r\n",    app_event_dataRound(app_event_flashaddr_difference()));
 
     while(1) {
         vTaskDelay(1);
@@ -652,7 +369,7 @@ int spp_communication_task(void) {
                 printf("STATE_IDLE\r\n");
                 // 填充缓冲区
                 memset(buffer_t, 0xFF, sizeof(buffer_t));
-                uint8_t ret = array_load(buffer_t, sizeof(buffer_t), NULL, NULL);
+                uint8_t ret = app_event_flash_read(buffer_t, sizeof(buffer_t), NULL, NULL);
                 for (int i = 0; i < MAX_PACKET_SIZE_t; i++) {
                     buffer.data[write_pos] = buffer_t[i];
                     printf("%02x ",buffer.data[write_pos]);
@@ -731,10 +448,7 @@ int spp_communication_task(void) {
                 break;
         }
         
-        // 终止条件检测（原逻辑保留）
-        for (size_t i = 0; i < MAX_PACKET_SIZE_t; i++) {
-            if(buffer.data[write_pos - (MAX_PACKET_SIZE_t - i)] == 0xFF ) {               
-                 if(++consecutive_00 >= MARKER_COUNT) {
+            if(app_event_flash_read_end()) {               
                     printf("state %d \r\n",state);
                     if(state == STATE_SENDING)
                     {
@@ -743,7 +457,6 @@ int spp_communication_task(void) {
                     }
 
                     memcpy(buffer.header, "FDATA:", SPP_HEADER_SIZE);
-                    printf("66666666666666%02x\r\n ",buffer.data[i]);
                     buffer.seq_num = seq_num++;
                     buffer.seq_num = swap_uint32(buffer.seq_num);
                     buffer.crc = calc_crc16(buffer.data,MAX_PACKET_SIZE);
@@ -753,11 +466,35 @@ int spp_communication_task(void) {
                     spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
 
                     return 0;
-                }
-            } else {
-                consecutive_00 = 0;
             }
-        }
+
+        // 终止条件检测（原逻辑保留）
+        // for (size_t i = 0; i < MAX_PACKET_SIZE_t; i++) {
+        //     if(buffer.data[write_pos - (MAX_PACKET_SIZE_t - i)] == 0xFF ) {               
+        //          if(++consecutive_00 >= MARKER_COUNT) {
+        //             printf("state %d \r\n",state);
+        //             if(state == STATE_SENDING)
+        //             {
+        //                 spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
+        //                 return 0;
+        //             }
+
+        //             memcpy(buffer.header, "FDATA:", SPP_HEADER_SIZE);
+        //             printf("66666666666666%02x\r\n ",buffer.data[i]);
+        //             buffer.seq_num = seq_num++;
+        //             buffer.seq_num = swap_uint32(buffer.seq_num);
+        //             buffer.crc = calc_crc16(buffer.data,MAX_PACKET_SIZE);
+        //             printf("77777777777 %04x \r\n ",buffer.crc);
+        //             spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
+        //             vTaskDelay(100);
+        //             spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
+
+        //             return 0;
+        //         }
+        //     } else {
+        //         consecutive_00 = 0;
+        //     }
+        // }
     }
 }
 
@@ -773,5 +510,5 @@ void app_event_task_sppsend(void)
 }
 
 /******************* (C) COPYRIGHT 2011SDelectronics *****END OF FILE****/
-
+#endif
 

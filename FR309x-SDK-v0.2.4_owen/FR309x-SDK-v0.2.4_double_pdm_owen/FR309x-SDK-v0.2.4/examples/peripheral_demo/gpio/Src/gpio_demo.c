@@ -28,8 +28,8 @@ GPIO_InitTypeDef GPIO_Handle;
 void gpio_demo(enum_GPIO_Demo_t fe_Demo)
 {
     /* init GPIO CLOCK */  
-    //__SYSTEM_GPIOB_CLK_ENABLE();
-    //__SYSTEM_GPIO_CLK_SELECT_COREH();
+    __SYSTEM_GPIOB_CLK_ENABLE();
+    __SYSTEM_GPIO_CLK_SELECT_COREH();
     
     printf("gpio clock:%d\r\n", system_get_peripheral_clock( PER_CLK_GPIOx));
 
@@ -77,7 +77,7 @@ void gpio_demo(enum_GPIO_Demo_t fe_Demo)
         case GPIO_EXTI_INT:
         {
 			// EXTI interrupt
-			GPIO_Handle.Pin  = GPIO_PIN_14|GPIO_PIN_15;
+			GPIO_Handle.Pin  = GPIO_PIN_0|GPIO_PIN_1;
 			GPIO_Handle.Mode = GPIO_MODE_EXTI_IT_FALLING;
 			GPIO_Handle.Pull = GPIO_PULLUP;
 			gpio_init(GPIOB, &GPIO_Handle);
@@ -90,7 +90,7 @@ void gpio_demo(enum_GPIO_Demo_t fe_Demo)
 			
 			NVIC_EnableIRQ(GPIOB_IRQn);
 
-			//while (1);            
+			while (1);            
         }
         
         case GPIO_EXTI_SET_FILTER:

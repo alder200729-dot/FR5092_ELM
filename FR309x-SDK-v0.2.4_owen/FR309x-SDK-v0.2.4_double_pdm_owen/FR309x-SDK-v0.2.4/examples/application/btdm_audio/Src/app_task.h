@@ -13,14 +13,14 @@
 #define APP_TASK_EVENT_LVGL_INITED      0x03
 #define APP_TASK_EVENT_DELAY_CONNECT    0x04
 #define APP_TASK_EVENT_AUDIO            0x05
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
 #define APP_TASK_SPP_SEND               0x06
 #endif
 #ifdef KEY_CONTROL
 #define APP_TASK_EVENT_KEY              0x07
-#endif
 #define APP_TASK_EVENT_BTN_OUTPUT       0x08
 #define APP_TASK_EVENT_BTN_TOGGLE       0x09
+#endif
 struct app_task_event {
     struct co_list_hdr hdr;
     

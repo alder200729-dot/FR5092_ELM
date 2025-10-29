@@ -20,6 +20,8 @@
 
 #include "app_audio.h"
 
+#if BLE_AGREEMENT
+
 #define BUTTON_IDX_MAX              1
 
 #define BUTTON_SHORT_DURING             0x08        // x10ms
@@ -541,11 +543,17 @@ void button_event_handler(void * param)
                     {
 
 #if 1
-                        printf("Start record\r\n");
-                        mode_switch = false;
-                        recoder_start(AUDIO_TYPE_OPUS_V2,NULL,NULL);
-                        nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
-                        nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
+                        if(app_audio_getrecoder_state())
+                        {
+                            printf("Record NAK\r\n");
+                        }
+                        else
+                        {
+                            mode_switch = false;
+                            recoder_start(AUDIO_TYPE_OPUS_V2,NULL,NULL);
+                            nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
+                            nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
+                        }
 #else
                         printf("Start record\r\n");
                         mode_switch = false;
@@ -557,12 +565,26 @@ void button_event_handler(void * param)
                     else
                     {
 #if 1
-                        printf("Start send data to SPP\r\n");
-                        mode_switch = true;
-                        recoder_stop();
-                        char PREPARE[16]="PREPARE:bFR:512";
-                        spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
-                                ,&PREPARE, sizeof(PREPARE));
+
+                        if(app_audio_getrecoder_state())
+                        {
+
+                            printf("Start send data to SPP\r\n");
+                            mode_switch = true;
+                            recoder_stop();
+
+                            uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                            char header[header_size];
+                            snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+
+                            spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+                                    ,&header, sizeof(header));
+                        }
+                        else
+                        {
+                            printf("STOP Record NAK\r\n");
+                        }
+
 #else
                         printf("Start send data to SPP\r\n");
                         mode_switch = true;
@@ -586,15 +608,19 @@ void button_event_handler(void * param)
                 else if (button_msg->button_index == BUTTON_POWOFF)
                 {
                     btdm_host_send_vendor_cmd(0x36, 0, NULL);
-                    printf("1111111111111111111111\r\n");
+                    printf("BUTTON_MULTI_PRESSED  BUTTON_POWOFF\r\n");
                 }
                 else if (button_msg->button_index == BUTTON_MODE)
                 {
-                    char PREPARE[16]="PREPARE:bFR:512";
                     nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
+
+                    uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                    char header[header_size];
+                    snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+
                     spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
-                            ,&PREPARE, sizeof(PREPARE));
-                    printf("222222222222222222222222222222\r\n");
+                            ,&header, sizeof(header));
+                    printf("BUTTON_MULTI_PRESSED  BUTTON_MODE\r\n");
                 }
                 
                 
@@ -654,4 +680,4 @@ void button_init(uint32_t * enable_io)
     button_pressing_timer = xTimerCreate("button_pressing_timer", BUTTON_LONG_PRESSING_INTERVAL * 10, pdFALSE, NULL, button_pressing_timeout_handler);
     button_state_timer = xTimerCreate("button_state_timer",  10 , pdFALSE, NULL, button_timeout_handler);
 }
-
+#endif

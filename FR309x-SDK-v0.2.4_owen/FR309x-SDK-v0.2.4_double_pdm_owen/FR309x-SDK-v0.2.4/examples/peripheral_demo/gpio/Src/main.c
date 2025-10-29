@@ -90,7 +90,7 @@ int main(void)
     printf("System_SPLLCLK:%d\r\n", system_get_SPLLCLK());
     printf("System_AUPLLCLK:%d\r\n", system_get_AUPLLCLK());
     
-    gpio_demo(GPIO_EXTI_INT);
+    gpio_demo(GPIO_EXTI_SET_FILTER);
     
     while(1);
 }

@@ -24,6 +24,7 @@
 
 #include "fr_digital_io_button.h"
 
+#include "app_config.h"
 
 /* hardware handlers */
 static UART_HandleTypeDef Uart3_handle;
@@ -214,12 +215,12 @@ __RAM_CODE void hw_clock_init(void)
     sys_clk_cfg.AUPLL_CFG.PLL_N = 8;
     sys_clk_cfg.AUPLL_CFG.PLL_M = 15205;
     sys_clk_cfg.AUPLL_CFG.PowerEn = 1;
-    sys_clk_cfg.SPLL_CFG.PLL_N = 8;
+    sys_clk_cfg.SPLL_CFG.PLL_N = 6;
     sys_clk_cfg.SPLL_CFG.PLL_M = 0;
     sys_clk_cfg.SPLL_CFG.PowerEn = 1;
     sys_clk_cfg.MCU_Clock_Source = MCU_CLK_SEL_SPLL_CLK;
     sys_clk_cfg.SOC_DIV = 1;
-    sys_clk_cfg.MCU_DIV = 1;
+    sys_clk_cfg.MCU_DIV = 4;
     sys_clk_cfg.APB0_DIV = 1;
     sys_clk_cfg.APB1_DIV = 1;
     sys_clk_cfg.APB2_DIV = 1;
@@ -430,8 +431,10 @@ __RAM_CODE void user_entry_after_sleep(void)
 		fputc('W',NULL);
     app_rpmsg_recover();
 		fputc('w',NULL);
+    #if KEY_CONTROL                       
     hw_gpio_exti_init();
     sys_sleep = true;
+    #endif
     system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
     //user_bt_init();
     //app_ble_start_advertising(0);
@@ -579,7 +582,7 @@ int main( void )
 //    gpio_config.Alternate = GPIO_FUNCTION_A;
 //    gpio_init(GPIOB, &gpio_config);		
 
-#if 1
+#if 0
     //PC14 1C15 PDM2_SCK
     gpio_config.Pin = GPIO_PIN_14|GPIO_PIN_15;
     gpio_config.Mode = GPIO_MODE_AF_PP;
@@ -655,7 +658,7 @@ int main( void )
 
     printf("FR5090: BTDM test.\r\n");
 
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
     spim_demo();
     button_digital_io_init();
     //KEY_Init();

@@ -352,7 +352,7 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                                     output_data_sice--;
                                 }
    
-                                array_save((uint8_t *)pcm_audio_data, output_data_sice);
+                                app_event_flash_write((uint8_t *)pcm_audio_data, output_data_sice);
 
                                 //printf("1111111111111111111111\r\n");
                                 /*for (uint8_t i = 0; i < output_data_sice; i++)

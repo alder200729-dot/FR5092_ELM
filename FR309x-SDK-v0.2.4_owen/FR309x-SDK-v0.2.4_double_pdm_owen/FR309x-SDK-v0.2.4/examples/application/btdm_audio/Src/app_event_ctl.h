@@ -4,7 +4,7 @@
 #include "app_config.h"
 #include "fr30xx.h"
 
-#ifdef BLE_AGREEMENT
+#if BLE_AGREEMENT
 
 
 #define SPP_HEADER_SIZE 6      // "FDATA:"
@@ -61,11 +61,6 @@ typedef struct {
 typedef struct {
     uint8_t pkt_data[16]; 
 } spp_AppData_t;
-
-// typedef struct {
-//     char header_file[12] = "PREPARE:bFR:"; 
-//     uint16_t header_size;
-// } spp_header_t;
 typedef struct {
     char pkt_data_A[3]; 
     char pkt_data_F[13]; 
@@ -90,6 +85,7 @@ typedef enum {
 typedef struct {
     uint32_t nor_flash_read;
     uint32_t nor_flash_write;
+    uint32_t nor_flash_end;
     uint32_t nor_flash_RecordWrite;
 } NorFlashOpMode;
 typedef struct {
@@ -102,7 +98,5 @@ void ble_send_data(uint8_t p_msg_conn_idx ,uint8_t *val_date,uint8_t val_len);
 uint8_t BLE_GetLastCommand(void);
 //void app_ble_DmicTimer(void);
 #endif
-
-void app_event_NORFlashReadData(void);
 
 #endif  // _APP_EVENT_CTL_H

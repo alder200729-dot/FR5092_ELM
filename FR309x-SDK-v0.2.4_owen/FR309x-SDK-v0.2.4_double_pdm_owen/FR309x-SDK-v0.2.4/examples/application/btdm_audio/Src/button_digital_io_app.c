@@ -9,6 +9,7 @@
 
 #define GPIO_ALL_HIGH           0xffffffff
 
+#if BLE_AGREEMENT
 static uint32_t gpio_level_high[GPIO_PORTABCD_NUM] = {0xffffffff,0xffffffff};
 static uint32_t button_gpio_sel[GPIO_PORTABCD_NUM] = {0x00000000,0x00000000};
 
@@ -125,5 +126,5 @@ void button_digital_io_init(void)
     NVIC_EnableIRQ(PMU_IRQn);
 }
 
-
+#endif
 
