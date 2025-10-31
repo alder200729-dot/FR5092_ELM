@@ -291,6 +291,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     current_stat_pack = STATE_WAITING_ACK_READY;
                     memcpy(DeviceData.pkt_data_A, "ACK", 3);
                     memcpy(DeviceData.pkt_data_F, "FILESTART:bFR", 13);
+                    vTaskDelay(50);
                     spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                     vTaskDelay(50);
                     spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_F, 13);
@@ -321,15 +322,16 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         {
                             printf("recoder stop %d %C \r\n",AppData[4],AppData[2]);
                             memcpy(DeviceData.pkt_data_A, "ACK", 3);
+                            vTaskDelay(50);
                             spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                             recoder_stop();
-                            vTaskDelay(100);
-
+                            vTaskDelay(130);
                             uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
                             char header[header_size];
                             snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
                             
                             nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
+                            vTaskDelay(50);
                             spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
                                     ,&header, sizeof(header));
                         }
@@ -341,6 +343,16 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                 }
             }
         break;
+        case CMD_CFG:
+            //printf("CFG:");
+            for (size_t i = 0; i < len; i++)
+            {
+                /* code */
+                printf("%2x ",AppData[i]);
+            }
+            printf("11111");
+            printf("\r\n");
+            break;
         default:
             break;
     }
@@ -440,9 +452,14 @@ int spp_communication_task(void) {
             case STATE_ERROR:
                 printf("\r\nSTATE_ERROR\r\n");
                 // 错误处理逻辑
-                nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;//回到开始发送的位置
-                char PREPARE[16]="PREPARE:bFR:512";
-                spp_send(SPP_DEV,&PREPARE, sizeof(PREPARE));
+                uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                char header[header_size];
+                snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+                
+                nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
+                vTaskDelay(50);
+                spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+                        ,&header, sizeof(header));
 
                 //state = STATE_IDLE;
                 break;
@@ -468,33 +485,6 @@ int spp_communication_task(void) {
                     return 0;
             }
 
-        // 终止条件检测（原逻辑保留）
-        // for (size_t i = 0; i < MAX_PACKET_SIZE_t; i++) {
-        //     if(buffer.data[write_pos - (MAX_PACKET_SIZE_t - i)] == 0xFF ) {               
-        //          if(++consecutive_00 >= MARKER_COUNT) {
-        //             printf("state %d \r\n",state);
-        //             if(state == STATE_SENDING)
-        //             {
-        //                 spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
-        //                 return 0;
-        //             }
-
-        //             memcpy(buffer.header, "FDATA:", SPP_HEADER_SIZE);
-        //             printf("66666666666666%02x\r\n ",buffer.data[i]);
-        //             buffer.seq_num = seq_num++;
-        //             buffer.seq_num = swap_uint32(buffer.seq_num);
-        //             buffer.crc = calc_crc16(buffer.data,MAX_PACKET_SIZE);
-        //             printf("77777777777 %04x \r\n ",buffer.crc);
-        //             spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
-        //             vTaskDelay(100);
-        //             spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
-
-        //             return 0;
-        //         }
-        //     } else {
-        //         consecutive_00 = 0;
-        //     }
-        // }
     }
 }
 
