@@ -1443,6 +1443,13 @@ void spp_callback(SppDev *locDev, SppCallbackParms *Info)
             break;
         case SPP_EVENT_REMDEV_DISCONNECTED:
             bt_update_conn_status(BT_PROFILE_SPP_DISCONN, locDev, Info);
+#if BLE_AGREEMENT
+            if(app_audio_getrecoder_state())
+            {
+                printf("stop recorder\r\n");
+                recoder_stop();
+            }
+#endif
             printf("spp disconnected\r\n");
             break;
         case SPP_EVENT_DATA_IND:
