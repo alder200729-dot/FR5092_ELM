@@ -297,6 +297,7 @@ void app_ble_init(void)
     hid_gatt_add_service();
 #endif
 
+    ota_gatt_add_service();
 //    gaf_cfg();
 }
 
