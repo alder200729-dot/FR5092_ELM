@@ -7,6 +7,8 @@
 #include "fr_digital_io_button.h"
 #include "button_digital_io_app.h"
 
+#include "app_config.h"
+
 #define GPIO_ALL_HIGH           0xffffffff
 
 #if BLE_AGREEMENT

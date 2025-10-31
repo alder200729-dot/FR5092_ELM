@@ -23,13 +23,18 @@ extern "C"
 {
 #endif
 
+#include "app_config.h"
+
 //#define CHIP_SEL_FR3066D
 //#define CHIP_SEL_FR3068E
 //#define CHIP_SEL_FR3068E_V2
 //#define CHIP_SEL_FR3092E
 //#define CHIP_SEL_FR3092E_V4
+#if BOARD
 #define CHIP_SEL_FR5092E
-//#define CHIP_SEL_FR5098E
+#else
+#define CHIP_SEL_FR5098E
+#endif
 //#define CHIP_SEL_FR5099E
 
 #if ((defined(CHIP_SEL_FR3066D) \

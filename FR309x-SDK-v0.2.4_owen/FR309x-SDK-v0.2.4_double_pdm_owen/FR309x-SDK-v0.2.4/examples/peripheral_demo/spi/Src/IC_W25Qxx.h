@@ -21,7 +21,7 @@
 extern SPI_HandleTypeDef  SPI0_Handle;
 
 #if BLE_AGREEMENT
-#if 1
+#if BOARD
 #define __SPI_CS_Release()                                                  gpio_write_pin(GPIOC, GPIO_PIN_9, GPIO_PIN_SET)
                                                                            
 #define __SPI_CS_Select()                                                   gpio_write_pin(GPIOC, GPIO_PIN_9, GPIO_PIN_CLEAR)

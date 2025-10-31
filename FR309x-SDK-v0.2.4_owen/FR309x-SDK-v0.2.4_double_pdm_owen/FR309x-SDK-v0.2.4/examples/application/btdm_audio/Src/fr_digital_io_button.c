@@ -605,12 +605,12 @@ void button_event_handler(void * param)
                 if(button_msg->button_index == BUTTON_PIN_NUM)
                 {
                 }
+                // else if (button_msg->button_index == BUTTON_POWOFF)
+                // {
+                //     btdm_host_send_vendor_cmd(0x36, 0, NULL);
+                //     printf("BUTTON_MULTI_PRESSED  BUTTON_POWOFF\r\n");
+                // }
                 else if (button_msg->button_index == BUTTON_POWOFF)
-                {
-                    btdm_host_send_vendor_cmd(0x36, 0, NULL);
-                    printf("BUTTON_MULTI_PRESSED  BUTTON_POWOFF\r\n");
-                }
-                else if (button_msg->button_index == BUTTON_MODE)
                 {
                     nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
 

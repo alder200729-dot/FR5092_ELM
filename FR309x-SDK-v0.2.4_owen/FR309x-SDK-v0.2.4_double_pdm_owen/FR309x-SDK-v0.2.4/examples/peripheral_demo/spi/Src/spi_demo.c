@@ -63,7 +63,7 @@ void spim_demo(void)
     GPIO_Handle.Mode      = GPIO_MODE_OUTPUT_PP;
     gpio_init(GPIOC, &GPIO_Handle);
 #else
-#if 1 // SDDZ hardware and FR hardware
+#if BOARD // SDDZ hardware and FR hardware
 /* SPI IO Init */
 	/* PB14 --- CLK */
 	/* PB15 --- CS  */

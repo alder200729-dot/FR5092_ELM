@@ -579,7 +579,11 @@ void recoder_start(audio_type_t audio_type, audio_sco_report_encoded_frame repor
 
     param.encoder_type 			    = AUDIO_TYPE_OPUS_V3;//audio_type;
     param.hw_type 					= AUDIO_HW_TYPE_PDM;	//AUDIO_HW_TYPE_PDM;	//AUDIO_HW_TYPE_CODEC;
+    #if BOARD
     param.base_addr 				= PDM2_BASE;					//I2S0_BASE;
+    #else
+    param.base_addr 				= PDM0_BASE;					//I2S0_BASE;
+    #endif
     param.sample_rate 		    	= 16000;//16000;
     param.report_cb 				= report_enc_cb;
     param.channels					= AUDIO_CHANNELS_STEREO;//AUDIO_CHANNELS_MONO;;//AUDIO_CHANNELS_STEREO;
