@@ -1456,14 +1456,15 @@ void spp_callback(SppDev *locDev, SppCallbackParms *Info)
             printf("spp recv: ");
             for(uint8_t i = 0; i < Info->p.pkt->dataLen; i++)
             {
-                printf("%c",Info->p.pkt->data[i]);
+                //  printf("%c ",Info->p.pkt->data[i]);
+                 printf("%4x ",Info->p.pkt->data[i]);
 #if BLE_AGREEMENT
                 //AppData->pkt_data[i] = Info->p.pkt->data[i];
 #endif
             }
 #if BLE_AGREEMENT
             printf("\r\n");
-            spp_communication_pack(Info->p.pkt->data,0,sizeof(Info->p.pkt->data));
+            spp_communication_pack(Info->p.pkt->data,0,Info->p.pkt->dataLen/*sizeof(Info->p.pkt->data)*/);
             printf("buffer %d \r\n" ,sizeof(Info->p.pkt->data));
 #endif
             printf("\r\n");

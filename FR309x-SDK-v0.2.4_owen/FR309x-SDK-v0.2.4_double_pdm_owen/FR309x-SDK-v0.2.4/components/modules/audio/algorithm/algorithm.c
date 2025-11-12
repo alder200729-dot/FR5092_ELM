@@ -3,6 +3,9 @@
 #include "FreeRTOS.h"
 #include "dsp.h"
 
+#if BLE_AGREEMENT
+#include "app_event_ctl.h"
+#endif
 void *algorithm_init(uint8_t algo_sel, uint32_t sample_rate, uint8_t ns_level, uint16_t agc_mode, uint32_t *frame_size)
 {
     struct rpmsg_sync_msg_algorithm_init *sync_msg;
@@ -83,7 +86,9 @@ void *ns_init(uint32_t sample_rate, uint8_t ns_level, uint32_t *frame_size)
     sync_msg->sample_rate = sample_rate;
     sync_msg->ns_level = ns_level;
     sync_msg->frame_size = frame_size;
-    
+#if BLE_AGREEMENT
+     event_flash_libm_read((uint8_t*)&sync_msg->libm_state[0],5);
+#endif
     rpmsg_sync_invoke(rpmsg_get_remote_instance(), RPMSG_SYNC_FUNC_AUDIO_NS_INIT, sync_msg, (uint32_t *)&result);
 
     vPortFree(sync_msg);

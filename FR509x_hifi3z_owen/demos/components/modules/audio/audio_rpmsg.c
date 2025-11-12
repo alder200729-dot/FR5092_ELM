@@ -121,7 +121,7 @@ void audio_rpmsg_handler(struct rpmsg_lite_instance *rpmsg, struct rpmsg_msg_t *
 //    }
     else if(msg->p.sync_func.func_id == RPMSG_SYNC_FUNC_AUDIO_NS_INIT) {
         struct rpmsg_sync_msg_audio_ns_init *param = msg->p.sync_func.param;
-        void *handle = ns_init(param->sample_rate, param->ns_level, param->frame_size);
+        void *handle = ns_init(param->sample_rate, param->ns_level, param->frame_size,(uint8_t *)param->libm_state);
         rpmsg_send_sync_ret(rpmsg, 0, (uint32_t)handle);
     }
     else if(msg->p.sync_func.func_id == RPMSG_SYNC_FUNC_AUDIO_NS_EXEC) {

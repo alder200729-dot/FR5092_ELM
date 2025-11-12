@@ -58,13 +58,16 @@ typedef struct {
     uint8_t data[MAX_DATA_SIZE];     // 有效数据
 } spp_packet_t;
 #pragma pack(pop) 
-typedef struct {
-    uint8_t pkt_data[16]; 
-} spp_AppData_t;
+
 typedef struct {
     char pkt_data_A[3]; 
     char pkt_data_F[13]; 
 } spp_DeviceData_t;
+
+// SN号查询（QIF）
+typedef struct {
+    uint8_t QIF_data[22]; 
+} spp_SnData_t;
 
 // 协议命令类型定义
 typedef enum {
@@ -72,7 +75,8 @@ typedef enum {
     CMD_NAK       = 'N',
     CMD_READY_REC = 'R',
     CMD_CFG       = 'C',
-    CMD_OTA       = 'O'
+    CMD_OTA       = 'O',
+    CMD_QIF       = 'Q'
 } SppCommand;
 
 typedef enum {
@@ -96,6 +100,9 @@ extern Individual_struct shared_flags;
 extern NorFlashOpMode nor_flash_addr;
 void ble_send_data(uint8_t p_msg_conn_idx ,uint8_t *val_date,uint8_t val_len);
 uint8_t BLE_GetLastCommand(void);
+void event_flash_libm_write(uint8_t* value,uint16_t len);
+void event_flash_libm_read(uint8_t* value,uint16_t len);
+void event_flash_libm_delete(void);
 //void app_ble_DmicTimer(void);
 #endif
 

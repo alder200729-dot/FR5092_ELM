@@ -19,9 +19,8 @@ typedef struct {
     audio_hw_t *hw;
     audio_hw_output_t *hw_output;
     audio_encoder_t *encoder;
-    int16_t *encoder_input_buffer;
-    
 #ifdef ENABLE_NS
+    int16_t *encoder_input_buffer;
     void *ns_handle;
 #endif
     
@@ -142,8 +141,12 @@ static void init(audio_scene_t *scene)
 #endif
     env->hw_output = audio_hw_output_add(env->hw, hw_receive_pcm);
     /* create encoder */
+#ifdef ENABLE_NS
     env->encoder = audio_encoder_init(param->encoder_type, AUDIO_CHANNELS_MONO, param->sample_rate, FRAME_MAX_LENGTH_FIT_SINGLE, &param->encoder_param);
     env->encoder_input_buffer = pvPortMalloc(env->frame_samples * sizeof(int16_t));
+#else
+    env->encoder = audio_encoder_init(param->encoder_type, param->channels, param->sample_rate, FRAME_MAX_LENGTH_FIT_SINGLE, &param->encoder_param);
+#endif
 }
 
 static void destroy(audio_scene_t *scene)
@@ -152,10 +155,8 @@ static void destroy(audio_scene_t *scene)
     
     audio_hw_destroy(env->hw);
     audio_encoder_destroy(env->encoder);
-    
-    vPortFree(env->encoder_input_buffer);
-    
 #ifdef ENABLE_NS
+    vPortFree(env->encoder_input_buffer);
     ns_destroy(env->ns_handle);
 #endif
 #ifdef ENABLE_LOOP
@@ -186,6 +187,13 @@ static void event_handler(audio_scene_t *scene, audio_scene_evt_t *evt)
                     if (adc_new_samples >= last_space) {
                         int16_t *out = NULL;
                         audio_hw_read_pcm(env->hw_output, &env->buffer[env->store_offset*param->channels], last_space, param->channels);
+                        // for (uint32_t i=0; i< env->frame_samples; i++)
+                        // {
+                        //     fputc(hex2char1[(env->buffer[i] >> 12)&0xf],    	0);
+                        //     fputc(hex2char1[(env->buffer[i] >> 8)&0xf], 		0); 
+                        //     fputc(hex2char1[(env->buffer[i] >> 4)&0xf], 		0);
+                        //     fputc(hex2char1[(env->buffer[i] >> 0)&0xf], 		0);  
+                        // }
                         ns_exec(env->ns_handle, (const int16_t *)&env->buffer[0], &out);
 #ifdef ENABLE_LOOP
                         {

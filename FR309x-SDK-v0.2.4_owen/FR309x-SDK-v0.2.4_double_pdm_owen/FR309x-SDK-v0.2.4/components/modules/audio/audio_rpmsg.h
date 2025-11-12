@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #include "rpmsg.h"
+#include "app_config.h"
 
 #define RPMSG_SYNC_FUNC_DEC_INIT                    RPMSG_SYNC_FUNC_MSG(RPMSG_SYNC_FUNC_TYPE_AUDIO, 0x0001)
 #define RPMSG_SYNC_FUNC_DEC_DESTROY                 RPMSG_SYNC_FUNC_MSG(RPMSG_SYNC_FUNC_TYPE_AUDIO, 0x0002)
@@ -104,6 +105,9 @@ struct rpmsg_sync_msg_algorithm_init {
     uint8_t ns_level;
     uint16_t agc_mode;
     uint32_t *frame_size;
+#if BLE_AGREEMENT
+    uint8_t libm_state[5];
+#endif
 };
 
 struct rpmsg_sync_msg_algorithm_launch {
@@ -126,6 +130,9 @@ struct rpmsg_sync_msg_audio_ns_init {
     uint32_t sample_rate;
     uint8_t ns_level;
     uint32_t *frame_size;
+#if BLE_AGREEMENT
+    uint8_t libm_state[5];
+#endif
 };
 
 struct rpmsg_sync_msg_audio_ns_exec {

@@ -10,10 +10,12 @@
 #include "app_task.h"
 #include "app_bt.h"
 #include "app_at.h"
-#if BLE_AGREEMENT
+#include "fdb_app.h"
 
-#define MAX_DATA_LEN 120
+#if BLE_AGREEMENT
 #define SPP_DEV      user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+
+ SppState current_stat_pack = STATE_WAITING_IDLE;
 
 void app_event_task_sppsend(void);
 
@@ -79,6 +81,10 @@ uint32_t swap_uint32(uint32_t val)
     .nor_flash_RecordWrite = 0x000100,
 };//读写地址初始化;
 
+
+spp_SnData_t SN_DATA = {
+    .QIF_data = {'Q','I','F',':','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'}
+};
 /** 
   * @brief  GUN CMD BASE ADDR
   */
@@ -235,16 +241,40 @@ uint16_t calc_crc16(const uint8_t *data, size_t len) {
     return crc;
 }
 
- SppState current_stat_pack = STATE_WAITING_IDLE;
+
+void event_flash_libm_write(uint8_t* value,uint16_t len)
+{
+    fdb_err_t err;
+    err = flashdb_set(FDB_KEY_LIBMO_BASE,value,len);
+    printf("flash write state %d\r\n",err);
+
+}
+
+void event_flash_libm_read(uint8_t* value,uint16_t len)
+{
+    fdb_err_t err;
+    err = flashdb_get(FDB_KEY_LIBMO_BASE,value,len);
+    printf("flash read state %d\r\n",err);
+}
+
+void event_flash_libm_delete(void)
+{
+    fdb_err_t err;
+    err = flashdb_del(FDB_KEY_LIBMO_BASE);
+    printf("flash delete state %d\r\n",err);
+}
+
 int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len) 
 {
-     char AppData[len+1];
-     spp_DeviceData_t DeviceData;
+    BtStatus status;
+    char AppData[len+1];
+    spp_DeviceData_t DeviceData;
     for (size_t i = 0; i < sizeof(AppData); i++)
     {
         AppData[i] = (char*)date[i];
     }
 
+    printf("Received len %d\r\n",len);
     printf("Received: %.*s\r\n", (int)len, AppData);
     switch (AppData[0])
     {
@@ -304,6 +334,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     if(app_audio_getrecoder_state())
                     {
                         memcpy(DeviceData.pkt_data_A, "NAK", 3);
+                        vTaskDelay(100);
                         spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                     }
                     else
@@ -311,6 +342,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         printf("recoder start %d %C \r\n",AppData[4],AppData[2]);
                         recoder_start(0, NULL, NULL);
                         memcpy(DeviceData.pkt_data_A, "ACK", 3);
+                        vTaskDelay(100);
                         spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                         nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
                         nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
@@ -318,6 +350,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                 }
                 else
                 {
+                        //The APP controls the stop and start of the recording
                         if(app_audio_getrecoder_state())
                         {
                             printf("recoder stop %d %C \r\n",AppData[4],AppData[2]);
@@ -337,6 +370,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         }
                         else
                         {
+                            vTaskDelay(50);
                             memcpy(DeviceData.pkt_data_A, "NAK", 3);
                             spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                         }
@@ -344,14 +378,53 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
             }
         break;
         case CMD_CFG:
-            //printf("CFG:");
-            for (size_t i = 0; i < len; i++)
+            if(app_audio_getrecoder_state())
             {
-                /* code */
-                printf("%2x ",AppData[i]);
+                memcpy(DeviceData.pkt_data_A, "NAK", 3);
+                vTaskDelay(50);
+                status = spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
+                printf("spp status %d\r\n",status);
             }
-            printf("11111");
-            printf("\r\n");
+            else
+            {
+                if (len >= 5) {
+                    event_flash_libm_write((uint8_t*)&AppData[len-5], 5);
+                }
+
+                memcpy(DeviceData.pkt_data_A, "ACK", 3);
+                vTaskDelay(50);
+                status = spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
+                printf("spp status %d\r\n",status);
+
+                printf("CFG:\r\n");
+                for (size_t i = 4; i < len; i++)
+                {
+                    printf("%d ",AppData[i]);
+                }
+                printf("\r\n");
+            }
+            break;
+        case CMD_QIF:
+            {
+                uint8_t value[16];
+                flash_read(QSPI0,0x00100000, 16,(void *)&value[0]);
+                printf("QIF:\r\n");
+                for (size_t i = 0; i < 16; i++)
+                {
+                    printf("%d ",value[i]);
+                    SN_DATA.QIF_data[4+i] = value[i];
+                }
+                printf("\r\n");
+                printf("SN_DATA:\r\n");
+                for (size_t i = 0; i < 20; i++)
+                {
+                    printf("%d ",SN_DATA.QIF_data[i]);
+                }
+                printf("\r\n");
+                vTaskDelay(100);
+                spp_send(SPP_DEV, (uint8_t *)&SN_DATA.QIF_data, sizeof(SN_DATA.QIF_data));
+                
+            }
             break;
         default:
             break;
@@ -394,7 +467,7 @@ int spp_communication_task(void) {
                     buffer.seq_num = seq_num++;
                     buffer.seq_num = swap_uint32(buffer.seq_num);
                     buffer.crc = calc_crc16(buffer.data,MAX_PACKET_SIZE);
-                    printf("8888888888888888 %04x \r\n ",buffer.crc);
+                    printf("STATE_IDLE data tail  crc check %04x \r\n ",buffer.crc);
                     TickType_t send_tick = xTaskGetTickCount();
                     state = STATE_SENDING;
                 }
@@ -477,7 +550,7 @@ int spp_communication_task(void) {
                     buffer.seq_num = seq_num++;
                     buffer.seq_num = swap_uint32(buffer.seq_num);
                     buffer.crc = calc_crc16(buffer.data,MAX_PACKET_SIZE);
-                    printf("77777777777 %04x \r\n ",buffer.crc);
+                    printf("data tail  crc check %04x \r\n ",buffer.crc);
                     spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
                     vTaskDelay(100);
                     spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));

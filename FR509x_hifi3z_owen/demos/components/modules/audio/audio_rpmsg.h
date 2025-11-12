@@ -133,6 +133,7 @@ struct rpmsg_sync_msg_audio_ns_init {
     uint32_t sample_rate;
     uint8_t ns_level;
     uint32_t *frame_size;
+    uint8_t libm_state[5];
 };
 
 struct rpmsg_sync_msg_audio_ns_exec {
