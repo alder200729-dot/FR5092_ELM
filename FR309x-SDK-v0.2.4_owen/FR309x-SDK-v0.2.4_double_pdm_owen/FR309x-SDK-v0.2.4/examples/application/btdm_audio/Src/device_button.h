@@ -1,17 +1,7 @@
-#ifndef _BUTTON_H
-#define _BUTTON_H
+#ifndef _DEVICE_BUTTON_H
+#define _DEVICE_BUTTON_H
 
 #include <stdint.h>
-
-#define GPIO_PORTABCD_NUM       2 // (4*16/32)
-#define BUTTON_PIN_NUM          PMU_PIN_4
-#define BUTTON_POWOFF           0x40000000
-#define BUTTON_MODE             0x80000000
-
-typedef enum{
-    GPIO_PORTAB,
-    GPIO_PORTCD,
-}GPIO_PORT_SEL;
 
 enum button_event_t
 {
@@ -70,26 +60,22 @@ struct button_toggle_param_t
 {
     uint32_t curr_button;
     uint32_t timestamp;
-    uint8_t  gpio_port_sel;
 };
 
 struct button_msg_t
 {
     uint32_t button_index;
-    uint8_t gpio_port_sel;
     uint8_t button_type;
     uint8_t button_cnt; // only for multi click
 };
 
-void button_toggle_detected(GPIO_PORT_SEL gpio_sel,uint32_t curr_button);
+void button_toggle_detected(uint32_t curr_button);
 
-void button_int_isr(GPIO_PORT_SEL gpio_sel,uint32_t changed_button);
+void button_int_isr(uint32_t changed_button);
 
-void button_init(uint32_t * enable_io);
+void button_init(uint32_t enable_io);
 
-int button_toggle_handler(struct button_toggle_param_t curr_button_param);
-
+int button_toggle_handler(uint32_t curr_button);
 void button_event_handler(void *param);
 
- extern bool sys_sleep;
 #endif //_BUTTON_H

@@ -17,7 +17,11 @@
 
 
 static TimerHandle_t ble_sec_req_timer = NULL;
+#if DEVICE_SLEEP 
+void app_ble_start_advertising(uint8_t adv_chn);
+#else
 static void app_ble_start_advertising(uint8_t adv_chn);
+#endif
 
 char local_device_name[] = "30xx_ble";
 static adv_handle adv[APP_BLE_ADV_CHN_MAX];

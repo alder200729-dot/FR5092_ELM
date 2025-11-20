@@ -13,13 +13,18 @@
 #include "fdb_app.h"
 
 #if BLE_AGREEMENT
-#define SPP_DEV      user_bt_env.dev[user_bt_env.last_active_index].spp_dev
 
+#if DEVICE_SLEEP
+// timer
+xTimerHandle sleed_state_timer;
+xTimerHandle standby_state_timer;
+#endif
+
+#define SPP_DEV      user_bt_env.dev[user_bt_env.last_active_index].spp_dev
  SppState current_stat_pack = STATE_WAITING_IDLE;
 
 void app_event_task_sppsend(void);
 
-#if BLE_AGREEMENT
 Individual_struct shared_flags; 
 
 //static TimerHandle_t bt_linkloss_connect_timer = NULL;
@@ -31,8 +36,6 @@ typedef struct {
     uint32_t session_id;
 } ble_receive_app_date;
 #pragma pack(pop) 
-#endif
-
 
 #pragma pack(push, 1)  // 设置1字节对齐
 typedef struct {
@@ -331,21 +334,44 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
             {
                 if(AppData[4] == 1)
                 {
+
+#if DEVICE_SLEEP
+                    printf("system_prevent_sleep_get %8X \r\n",system_prevent_sleep_get());
+#endif
                     if(app_audio_getrecoder_state())
                     {
                         memcpy(DeviceData.pkt_data_A, "NAK", 3);
                         vTaskDelay(100);
                         spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
+#if DEVICE_SLEEP
+                        if(system_prevent_sleep_get() == 0)
+                        {
+                            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+                            vTaskDelay(100);
+                            printf("NAK sleep Wakeup \r\n");
+                        }
+#endif
                     }
                     else
                     {
                         printf("recoder start %d %C \r\n",AppData[4],AppData[2]);
-                        recoder_start(0, NULL, NULL);
                         memcpy(DeviceData.pkt_data_A, "ACK", 3);
                         vTaskDelay(100);
                         spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                         nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
                         nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
+
+#if DEVICE_SLEEP
+                        // Before starting the recording, check if it is in sleep mode. If so, wake it up
+                        if(system_prevent_sleep_get() == 0)
+                        {
+                            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+                            vTaskDelay(100);
+                            printf("ACK sleep Wakeup \r\n");
+                        }
+                        sleed_stop_countdown();
+#endif
+                        recoder_start(0, NULL, NULL);
                     }
                 }
                 else
@@ -418,7 +444,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                 printf("SN_DATA:\r\n");
                 for (size_t i = 0; i < 20; i++)
                 {
-                    printf("%d ",SN_DATA.QIF_data[i]);
+                    printf("%2x ",SN_DATA.QIF_data[i]);
                 }
                 printf("\r\n");
                 vTaskDelay(100);
@@ -554,7 +580,9 @@ int spp_communication_task(void) {
                     spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
                     vTaskDelay(100);
                     spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
-
+#if DEVICE_SLEEP
+                    standby_start_countdown();
+#endif
                     return 0;
             }
 
@@ -573,5 +601,67 @@ void app_event_task_sppsend(void)
 }
 
 /******************* (C) COPYRIGHT 2011SDelectronics *****END OF FILE****/
-#endif
 
+#if DEVICE_SLEEP
+/// @brief 
+/// @param xTimer 
+// Sleep Timer Handler
+static void app_event_sleed_timer_handler( TimerHandle_t xTimer)
+{
+    printf("sleed_start\r\n");
+    app_ble_stop_advertising(0);
+    bt_exit_pairing();
+}
+
+void sleed_start_countdown(void)
+{
+    printf("sleed_start_countdown\r\n");
+    xTimerChangePeriod(sleed_state_timer, 500000,0);
+    xTimerStart(sleed_state_timer,0);
+}
+
+void sleed_stop_countdown(void)
+{
+    printf("sleed_stop_countdown\r\n");
+    xTimerStop(sleed_state_timer,0);
+}
+
+// Standby Timer Handler
+static void app_event_standby_timer_handler( TimerHandle_t xTimer)
+{
+    system_prevent_sleep_clear(app_event_standby_timer_handler);
+    printf("standby_start\r\n");
+}
+
+void standby_start_countdown(void)
+{
+    printf("standby_start_countdown\r\n");
+    xTimerChangePeriod(standby_state_timer, 10000,0);
+    xTimerStart(standby_state_timer,0);
+}
+
+void standby_stop_countdown(void)
+{
+    printf("standby_stop_countdown\r\n");
+    xTimerStop(standby_state_timer,0);
+}
+
+void bt_pairing(void)
+{
+        BtAccessModeInfo access_mode_nc = {
+        .inqInterval = 0x800,
+        .inqWindow = 0x12,
+        .pageInterval = 0x800,
+        .pageWindow = 0x12,
+    };
+    bt_enter_pairing(BAM_GENERAL_ACCESSIBLE, &access_mode_nc);
+}
+
+
+void app_event_init(void)
+{
+    sleed_state_timer = xTimerCreate("sleed_state_timer",  10000 , pdFALSE, NULL, app_event_sleed_timer_handler);
+    standby_state_timer = xTimerCreate("standby_state_timer",  1000 , pdFALSE, NULL, app_event_standby_timer_handler);
+}
+#endif
+#endif

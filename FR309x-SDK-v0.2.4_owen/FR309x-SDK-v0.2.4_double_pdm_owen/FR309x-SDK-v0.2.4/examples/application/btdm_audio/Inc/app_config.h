@@ -255,5 +255,7 @@
 
 /*BLE protocol for APP communication*/
 #define BLE_AGREEMENT                     1
-#define KEY_CONTROL                       1
+#define BOARD                             1
+#define DEVICE_SLEEP                      1
+#define KEY_CONTROL_PMU                   1
 #endif  // _APP_CONFIG_H

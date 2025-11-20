@@ -158,24 +158,24 @@ void spim_demo(void)
 
 	IC_W25Qxx_QuadConfig(true);
 	
-    for (i = 0; i < TEST_LENGTH; i++)
-	{
-	    RxBufferSPI[i] = 0;
-	}
-	/* write read X4 mode */
-    IC_W25Qxx_EraseSector(0x000100);
-	IC_W25Qxx_PageProgram_Quad(TxBufferSPI, 0x000100, TEST_LENGTH);
-	IC_W25Qxx_Read_Quad_Output(RxBufferSPI, 0x000100, TEST_LENGTH);
+    // for (i = 0; i < TEST_LENGTH; i++)
+	// {
+	//     RxBufferSPI[i] = 0;
+	// }
+	// /* write read X4 mode */
+    // IC_W25Qxx_EraseSector(0x000100);
+	// IC_W25Qxx_PageProgram_Quad(TxBufferSPI, 0x000100, TEST_LENGTH);
+	// IC_W25Qxx_Read_Quad_Output(RxBufferSPI, 0x000100, TEST_LENGTH);
 
-    printf("write read X4 mode.\r\n");
-	for (i = 0; i < TEST_LENGTH; i++)
-	{
-		if (RxBufferSPI[i] != TxBufferSPI[i])
-		{
-            printf("4E: %02x R: %02X\r\n", TxBufferSPI[i], RxBufferSPI[i]);
-		}
-	}
-    IC_W25Qxx_EraseSector(0x000100);
+    // printf("write read X4 mode.\r\n");
+	// for (i = 0; i < TEST_LENGTH; i++)
+	// {
+	// 	if (RxBufferSPI[i] != TxBufferSPI[i])
+	// 	{
+    //         printf("4E: %02x R: %02X\r\n", TxBufferSPI[i], RxBufferSPI[i]);
+	// 	}
+	// }
+    // IC_W25Qxx_EraseSector(0x000100);
 //    for (i = 0; i < TEST_LENGTH; i++)
 //	{
 //	    RxBufferSPI[i] = 0;

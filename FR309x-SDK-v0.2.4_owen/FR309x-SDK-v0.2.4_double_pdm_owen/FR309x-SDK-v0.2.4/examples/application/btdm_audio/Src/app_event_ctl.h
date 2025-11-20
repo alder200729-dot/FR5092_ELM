@@ -66,7 +66,7 @@ typedef struct {
 
 // SN号查询（QIF）
 typedef struct {
-    uint8_t QIF_data[22]; 
+    uint8_t QIF_data[20]; 
 } spp_SnData_t;
 
 // 协议命令类型定义
@@ -103,6 +103,14 @@ uint8_t BLE_GetLastCommand(void);
 void event_flash_libm_write(uint8_t* value,uint16_t len);
 void event_flash_libm_read(uint8_t* value,uint16_t len);
 void event_flash_libm_delete(void);
+#if DEVICE_SLEEP
+void app_event_init(void);
+void sleed_start_countdown(void);
+void sleed_stop_countdown(void);
+void standby_start_countdown(void);
+void standby_stop_countdown(void);
+void bt_pairing(void);
+#endif
 //void app_ble_DmicTimer(void);
 #endif
 

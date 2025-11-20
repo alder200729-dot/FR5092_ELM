@@ -16,10 +16,9 @@
 #if BLE_AGREEMENT
 #define APP_TASK_SPP_SEND               0x06
 #endif
-#ifdef KEY_CONTROL
-#define APP_TASK_EVENT_KEY              0x07
-#define APP_TASK_EVENT_BTN_OUTPUT       0x08
-#define APP_TASK_EVENT_BTN_TOGGLE       0x09
+#ifdef KEY_CONTROL_PMU
+#define APP_TASK_EVENT_BTN_OUTPUT       0x07
+#define APP_TASK_EVENT_BTN_TOGGLE       0x08
 #endif
 struct app_task_event {
     struct co_list_hdr hdr;

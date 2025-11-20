@@ -21,10 +21,12 @@
 #include "audio_scene.h"
 #include "app_rpmsg.h"
 #include "app_ble.h"
-
-#include "fr_digital_io_button.h"
-
 #include "app_config.h"
+
+#if KEY_CONTROL_PMU
+#include "device_button.h"
+#include "device_pmu_io.h"
+#endif
 
 /* hardware handlers */
 static UART_HandleTypeDef Uart3_handle;
@@ -219,8 +221,8 @@ __RAM_CODE void hw_clock_init(void)
     sys_clk_cfg.SPLL_CFG.PLL_M = 0;
     sys_clk_cfg.SPLL_CFG.PowerEn = 1;
     sys_clk_cfg.MCU_Clock_Source = MCU_CLK_SEL_SPLL_CLK;
-    sys_clk_cfg.SOC_DIV = 1;
-    sys_clk_cfg.MCU_DIV = 4;
+    sys_clk_cfg.SOC_DIV = 3;
+    sys_clk_cfg.MCU_DIV = 2;
     sys_clk_cfg.APB0_DIV = 1;
     sys_clk_cfg.APB1_DIV = 1;
     sys_clk_cfg.APB2_DIV = 1;
@@ -283,7 +285,7 @@ __RAM_CODE void hw_dsp_xip_flash_init(bool wake_up)
 }
 #endif
 
-#if 0
+#if 1
 __RAM_CODE bool user_deep_sleep_check(void)
 {
     ///check gpio status first
@@ -317,8 +319,7 @@ __RAM_CODE void user_entry_before_sleep(void)
     ool_write16(PMU_REG_PIN_PULL_SEL, 0x3fff);
     
     /* gpio_PD Wakeup Init */
-    // SYSTEM->PortD_InputCutoffDisable = 0x0000ffff;
-    SYSTEM->PortB_InputCutoffDisable |= 0x0000C000;
+    SYSTEM->PortD_InputCutoffDisable = 0x0000ffff;
 
     ool_write(PMU_REG_PMU_GATE_M, ool_read(PMU_REG_PMU_GATE_M) | 0x40);
 }
@@ -373,7 +374,46 @@ __RAM_CODE void user_entry_after_sleep(void)
     NVIC_EnableIRQ(UART0_IRQn);
     NVIC_SetPriority(PMU_IRQn, 4);
     NVIC_EnableIRQ(PMU_IRQn);
-    
+
+#if DEVICE_SLEEP     
+    UART_HandleTypeDef dsp_uart_handle;
+    gpio_config.Pin = GPIO_PIN_4 | GPIO_PIN_5;
+    gpio_config.Mode = GPIO_MODE_AF_PP;
+    gpio_config.Pull = GPIO_PULLUP;
+    gpio_config.Alternate = GPIO_FUNCTION_1;
+    gpio_init(GPIOA, &gpio_config);
+
+    /* UART1: used for DSP Log  */
+    __SYSTEM_UART1_CLK_ENABLE();
+    dsp_uart_handle.UARTx = UART1;
+    dsp_uart_handle.Init.BaudRate   = 115200;
+    dsp_uart_handle.Init.DataLength = UART_DATA_LENGTH_8BIT;
+    dsp_uart_handle.Init.StopBits   = UART_STOPBITS_1;
+    dsp_uart_handle.Init.Parity     = UART_PARITY_NONE;
+    dsp_uart_handle.Init.FIFO_Mode  = UART_FIFO_ENABLE;
+    dsp_uart_handle.Init.AUTO_FLOW  = UART_AUTO_FLOW_DISABLE;
+    dsp_uart_handle.TxCpltCallback  = NULL;
+    dsp_uart_handle.RxCpltCallback  = NULL;
+    uart_init(&dsp_uart_handle);    
+    NVIC_EnableIRQ(UART1_IRQn);
+    NVIC_SetPriority(UART1_IRQn, 4);
+
+#if BOARD
+    //PC14 1C15 PDM2_SCK
+    gpio_config.Pin = GPIO_PIN_14|GPIO_PIN_15;
+    gpio_config.Mode = GPIO_MODE_AF_PP;
+    gpio_config.Pull = GPIO_PULLUP;
+    gpio_config.Alternate = GPIO_FUNCTION_A;
+    gpio_init(GPIOC, &gpio_config);
+#else
+    //PA6 PDM0_SCK
+    gpio_config.Pin = GPIO_PIN_6|GPIO_PIN_7;
+    gpio_config.Mode = GPIO_MODE_AF_PP;
+    gpio_config.Pull = GPIO_PULLUP;
+    gpio_config.Alternate = GPIO_FUNCTION_A;
+    gpio_init(GPIOA, &gpio_config);
+#endif
+#endif
     /* configure PB4 and PB5 to UART3 function */
     __SYSTEM_GPIOA_CLK_ENABLE();
     gpio_config.Pin = GPIO_PIN_4 | GPIO_PIN_5;
@@ -385,7 +425,7 @@ __RAM_CODE void user_entry_after_sleep(void)
     /* UART0: used for Log and AT command */
     __SYSTEM_UART3_CLK_ENABLE();
     Uart3_handle.UARTx = UART3;
-    Uart3_handle.Init.BaudRate   = 921600;
+    Uart3_handle.Init.BaudRate   = 2000000;//921600;
     Uart3_handle.Init.DataLength = UART_DATA_LENGTH_8BIT;
     Uart3_handle.Init.StopBits   = UART_STOPBITS_1;
     Uart3_handle.Init.Parity     = UART_PARITY_NONE;
@@ -428,17 +468,13 @@ __RAM_CODE void user_entry_after_sleep(void)
             NVIC_EnableIRQ(CALI_IRQn);
         }
     }
-		fputc('W',NULL);
+    fputc('W',NULL);
     app_rpmsg_recover();
-		fputc('w',NULL);
-    #if KEY_CONTROL                       
+#if 0                       
     hw_gpio_exti_init();
     sys_sleep = true;
-    #endif
-    system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
-    //user_bt_init();
-    //app_ble_start_advertising(0);
-    //spim_demo();
+#endif
+    spim_demo();
 }
 
 __RAM_CODE void user_entry_after_sleep_user(void)
@@ -479,7 +515,7 @@ int main( void )
     /* Power Keep: 32KB PRAM, 128KB SRAM */
 //    ool_write16(PMU_REG_PKSRAM_GATE, ~0x0063);
     /* IO33 always on, IO1V8 off in sleep mode */
-    ool_write(PMU_REG_PMU_MASK_L, 0x18);
+    ool_write(PMU_REG_PMU_MASK_L, 0x08);
 
     hw_clock_init();
     hw_xip_flash_init(false);
@@ -582,7 +618,7 @@ int main( void )
 //    gpio_config.Alternate = GPIO_FUNCTION_A;
 //    gpio_init(GPIOB, &gpio_config);		
 
-#if 0
+#if BOARD
     //PC14 1C15 PDM2_SCK
     gpio_config.Pin = GPIO_PIN_14|GPIO_PIN_15;
     gpio_config.Mode = GPIO_MODE_AF_PP;
@@ -660,9 +696,11 @@ int main( void )
 
 #if BLE_AGREEMENT
     spim_demo();
-    button_digital_io_init();
-    //KEY_Init();
-    //gpio_demo(GPIO_EXTI_INT);
+#if DEVICE_SLEEP
+    app_event_init();
+    standby_start_countdown();
+    sleed_start_countdown();
+#endif
 #endif
     /* Start the scheduler itself. */
 	vTaskStartScheduler();
@@ -691,6 +729,13 @@ void PMU_GPIO_PMU_IRQHandler(void)
     else {
         system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_HCI_RX);
     }
+
+#if KEY_CONTROL_PMU
+    if (result & (BUTTON_PIN_NUM | KEY1_PIN_NUM)) {
+        button_toggle_detected(data);
+    }
+#endif
+
 }
 
 void cali_irq(void)

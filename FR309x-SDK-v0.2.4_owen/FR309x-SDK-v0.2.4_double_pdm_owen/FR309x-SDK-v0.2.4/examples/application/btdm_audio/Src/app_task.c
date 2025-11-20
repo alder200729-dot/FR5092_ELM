@@ -13,9 +13,9 @@
 #include "app_event_ctl.h"
 #endif
 
-#ifdef KEY_CONTROL
-#include "key.h"
-#include "fr_digital_io_button.h"
+#if KEY_CONTROL_PMU
+#include "device_button.h"
+#include "device_pmu_io.h"
 #endif
 
 static struct co_list event_list;
@@ -71,23 +71,19 @@ static void app_task_event_handler(void)
                 spp_communication_task();
                 break;
 #endif
-#if KEY_CONTROL
-            case APP_TASK_EVENT_KEY:
-                //KEY_Processing_Task();
-                break;
-
-
+#if KEY_CONTROL_PMU
             case APP_TASK_EVENT_BTN_TOGGLE:
                 {
-                    button_toggle_handler(*(struct button_toggle_param_t *)event->param);
+                    button_toggle_handler(*(uint32_t *)event->param);
+                    printf("APP_TASK_EVENT_BTN_TOGGLE\r\n");
                 }
                 break;
-
             case APP_TASK_EVENT_BTN_OUTPUT:
                 {
                     button_event_handler(event->param);
+                    printf("APP_TASK_EVENT_BTN_OUTPUT\r\n");
                 }
-                break;	
+                break;  
 #endif
             default:
                 break;
@@ -154,7 +150,11 @@ static void app_task(void *arg)
     co_list_init(&event_list);
 
     app_rpmsg_init();
-
+    
+#if KEY_CONTROL_PMU
+    button_init(BUTTON_PIN_NUM|KEY1_PIN_NUM);
+    device_pmu_io_init();
+#endif
     /*
      //wake up demo init
      app_gpio_wakeup_demo_init();

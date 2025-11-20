@@ -1377,6 +1377,9 @@ void bt_update_conn_status(uint8_t event, void *chan, const void *param)
             if(true == bt_check_conn(dev_index)){
                 bt_connect_act_cmp(BT_EVENT_PROFILE_CONNECT,0,rm_dev);
             }
+#if defined(DEVICE_SLEEP) && defined(BLE_AGREEMENT)
+            sleed_stop_countdown();
+#endif
         }    
         break;
         
@@ -1384,6 +1387,10 @@ void bt_update_conn_status(uint8_t event, void *chan, const void *param)
         {
             user_bt_env.dev[dev_index].spp_dev = NULL;
             user_bt_env.dev[dev_index].conFlags &= ~LINK_STATUS_SPP_CONNECTED;
+
+#if defined(DEVICE_SLEEP) && defined(BLE_AGREEMENT)
+            sleed_start_countdown();
+#endif
         }    
         break;
         #endif
