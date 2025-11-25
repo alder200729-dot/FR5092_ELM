@@ -28,6 +28,10 @@
 #include "device_pmu_io.h"
 #endif
 
+#if LED_CONTROL
+#include "app_event_led.h"
+#endif
+
 /* hardware handlers */
 static UART_HandleTypeDef Uart3_handle;
 SD_HandleTypeDef sdio_handle;
@@ -475,6 +479,9 @@ __RAM_CODE void user_entry_after_sleep(void)
     sys_sleep = true;
 #endif
     spim_demo();
+#if LED_CONTROL
+    app_event_led_init();
+#endif
 }
 
 __RAM_CODE void user_entry_after_sleep_user(void)
@@ -702,6 +709,12 @@ int main( void )
     sleed_start_countdown();
 #endif
 #endif
+
+#if LED_CONTROL
+    app_event_led_init();
+    led_timer_start();
+#endif
+
     /* Start the scheduler itself. */
 	vTaskStartScheduler();
 

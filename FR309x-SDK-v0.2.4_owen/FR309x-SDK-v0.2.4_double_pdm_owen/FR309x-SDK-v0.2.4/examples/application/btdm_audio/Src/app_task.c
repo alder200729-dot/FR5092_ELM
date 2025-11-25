@@ -21,6 +21,9 @@
 static struct co_list event_list;
 
 extern TaskHandle_t app_task_handle;
+#if LED_CONTROL
+TaskHandle_t app_task_handle_led;
+#endif
 
 void hci_controller_read(void);
 void hci_host_read(void);
@@ -93,6 +96,62 @@ static void app_task_event_handler(void)
     }
 }
 
+#if LED_CONTROL
+static void app_task_event_handler_led(void)
+{
+    struct app_task_event *event = NULL;
+
+    taskENTER_CRITICAL();
+    event = (struct app_task_event *)co_list_pop_front(&event_list);
+    taskEXIT_CRITICAL();
+    
+    if(event) {
+        switch(event->event_type) {
+            case APP_TASK_EVENT_LED:
+                {
+                    app_event_task_led_callback();
+                }
+                break;  
+
+            default:
+                break;
+        }
+        
+        vPortFree((void *)event);
+    }
+}
+
+void app_task_event_post_led(struct app_task_event *event, bool high)
+{
+    uint32_t old_basepri;
+    
+    if(xPortIsInsideInterrupt()) {
+        BaseType_t pxHigherPriorityTaskWoken = pdFALSE;
+        old_basepri = taskENTER_CRITICAL_FROM_ISR();
+        if(high) {
+            co_list_push_front(&event_list, &event->hdr);
+        }
+        else {
+            co_list_push_back(&event_list, &event->hdr);
+        }
+        taskEXIT_CRITICAL_FROM_ISR(old_basepri);
+        vTaskNotifyGiveFromISR(app_task_handle_led, &pxHigherPriorityTaskWoken);
+        portYIELD_FROM_ISR(pxHigherPriorityTaskWoken);
+    }
+    else {
+        taskENTER_CRITICAL();
+        if(high) {
+            co_list_push_front(&event_list, &event->hdr);
+        }
+        else {
+            co_list_push_back(&event_list, &event->hdr);
+        }
+        taskEXIT_CRITICAL();
+        xTaskNotifyGive(app_task_handle_led);
+    }
+}
+#endif
+
 void app_task_event_post(struct app_task_event *event, bool high)
 {
     uint32_t old_basepri;
@@ -152,7 +211,7 @@ static void app_task(void *arg)
     app_rpmsg_init();
     
 #if KEY_CONTROL_PMU
-    button_init(BUTTON_PIN_NUM|KEY1_PIN_NUM);
+    button_init(BUTTON_PIN_NUM);
     device_pmu_io_init();
 #endif
     /*
@@ -166,7 +225,20 @@ static void app_task(void *arg)
     }
 }
 
+#if LED_CONTROL
+static void app_task_led(void *arg)
+{
+    while(1) {
+        ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
+        app_task_event_handler_led();
+    }
+}
+#endif
+
 void app_task_init(void)
 {
     xTaskCreate(app_task, "app", APP_TASK_STACK_SIZE, NULL, APP_TASK_PRIORITY, &app_task_handle);
+#if LED_CONTROL
+    xTaskCreate(app_task_led, "app_led", APP_TASK_STACK_SIZE, NULL, APP_TASK_PRIORITY, &app_task_handle_led);
+#endif
 }

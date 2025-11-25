@@ -11,7 +11,9 @@
 #include "app_bt.h"
 #include "app_at.h"
 #include "fdb_app.h"
-
+#if LED_CONTROL
+#include "app_event_led.h"
+#endif
 #if BLE_AGREEMENT
 
 #if DEVICE_SLEEP
@@ -20,11 +22,13 @@ xTimerHandle sleed_state_timer;
 xTimerHandle standby_state_timer;
 #endif
 
-#define SPP_DEV      user_bt_env.dev[user_bt_env.last_active_index].spp_dev
- SppState current_stat_pack = STATE_WAITING_IDLE;
+#if LED_CONTROL
+extern xTimerFlag;
+#endif
 
+#define SPP_DEV user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+SppState current_stat_pack = STATE_WAITING_IDLE;
 void app_event_task_sppsend(void);
-
 Individual_struct shared_flags; 
 
 //static TimerHandle_t bt_linkloss_connect_timer = NULL;
@@ -330,7 +334,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_F, 13);
                 }
             }
-            else //RECODER
+            else //RECORDER
             {
                 if(AppData[4] == 1)
                 {
@@ -369,9 +373,19 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                             vTaskDelay(100);
                             printf("ACK sleep Wakeup \r\n");
                         }
-                        sleed_stop_countdown();
+                        standby_stop_countdown();
+#endif
+#if LED_CONTROL
+                        // Notify LED task to start LED indication
+                        if(xTimerFlag)
+                        {
+                            led_timer_start();
+                        }
+                        LED_Set_Parameters(LED_RECORDER_ON);
 #endif
                         recoder_start(0, NULL, NULL);
+
+
                     }
                 }
                 else
@@ -569,6 +583,12 @@ int spp_communication_task(void) {
                     if(state == STATE_SENDING)
                     {
                         spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
+#if DEVICE_SLEEP
+                        standby_start_countdown();
+#if LED_CONTROL
+                        LED_Set_Parameters(LED_RECORDER_OFF);
+#endif                  
+#endif
                         return 0;
                     }
 
@@ -582,6 +602,9 @@ int spp_communication_task(void) {
                     spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
 #if DEVICE_SLEEP
                     standby_start_countdown();
+#if LED_CONTROL
+                    LED_Set_Parameters(LED_RECORDER_OFF);
+#endif                  
 #endif
                     return 0;
             }
@@ -629,14 +652,18 @@ void sleed_stop_countdown(void)
 // Standby Timer Handler
 static void app_event_standby_timer_handler( TimerHandle_t xTimer)
 {
-    system_prevent_sleep_clear(app_event_standby_timer_handler);
+#if LED_CONTROL
+    app_event_task_led();
+#else
+    system_prevent_sleep_clear(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+#endif
     printf("standby_start\r\n");
 }
 
 void standby_start_countdown(void)
 {
     printf("standby_start_countdown\r\n");
-    xTimerChangePeriod(standby_state_timer, 10000,0);
+    xTimerChangePeriod(standby_state_timer, 20000,0);
     xTimerStart(standby_state_timer,0);
 }
 

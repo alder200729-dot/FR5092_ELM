@@ -20,6 +20,9 @@
 #define APP_TASK_EVENT_BTN_OUTPUT       0x07
 #define APP_TASK_EVENT_BTN_TOGGLE       0x08
 #endif
+#if LED_CONTROL
+#define APP_TASK_EVENT_LED              0x09
+#endif
 struct app_task_event {
     struct co_list_hdr hdr;
     

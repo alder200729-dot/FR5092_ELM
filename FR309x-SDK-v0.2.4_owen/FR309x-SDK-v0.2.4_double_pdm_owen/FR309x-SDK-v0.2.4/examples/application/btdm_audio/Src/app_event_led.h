@@ -1,0 +1,33 @@
+#ifndef _APP_EVENT_LED_H_
+#define _APP_EVENT_LED_H_
+
+typedef enum {
+    LED_STATE_OFF,
+    LED_STATE_ON,
+    LED_STATE_BLINK,
+    LED_RECORD_ON,
+    LED_RECORD_OFF
+} LED_State_t;
+
+typedef enum {
+    LED_CONFIG_OFF = 0,      // 关闭状态
+    LED_CONFIG_ON,              // 常亮状态
+    LED_RECORDER_ON,       // 慢速闪烁
+    LED_RECORDER_OFF   // 正常呼吸
+} LED_Preset_t;
+
+typedef struct {
+    LED_State_t state;           // 当前状态：关、常亮、闪烁
+    uint32_t red_on_time;        // 亮灯时间（毫秒）
+    uint32_t red_off_time;       // 灭灯时间（毫秒）
+    uint32_t blue_on_time;        // 亮灯时间（毫秒）
+    uint32_t blue_off_time;       // 灭灯时间（毫秒）
+    uint32_t timer_counter;  // 内部计时器
+    uint16_t pin;            // GPIO引脚
+} LED_Effect_t;
+
+void app_event_led_init(void);
+void LED_Set_Parameters(LED_Preset_t preset);
+void led_timer_stop(void);
+void led_timer_start(void);
+#endif  // _APP_EVENT_CTL_H
