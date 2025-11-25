@@ -21,5 +21,5 @@
 
 /* charge_demo */
 void charge_demo(void);
-
+uint8_t PMU_Battery_get_charge_state(void);
 #endif

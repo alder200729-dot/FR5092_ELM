@@ -27,8 +27,9 @@ static const LED_Effect_t g_led_configs[] = {
     {LED_STATE_OFF,   0,0,0,0,0, GPIO_PIN_13},
     {LED_STATE_ON,    5,5,5,0,0, GPIO_PIN_13},
     {LED_RECORD_ON,   5,5,5,0,0, GPIO_PIN_13},
-    {LED_RECORD_OFF,  1,1,5,0,0, GPIO_PIN_13},
-    {LED_STATE_BLINK, 1,1,5,0,0, GPIO_PIN_12},
+    {LED_RECORD_OFF,  5,5,5,0,0, GPIO_PIN_13},
+    {LED_BLINK_ON,    5,5,5,0,0, GPIO_PIN_12},
+    {LED_BLINK_OFF,   5,5,0,0,0, GPIO_PIN_12},
 };
 
 void LED_Set_Parameters(LED_Preset_t preset) {
@@ -36,8 +37,9 @@ void LED_Set_Parameters(LED_Preset_t preset) {
 }
 
 void LED_Effect_Update(LED_Effect_t* led) {
-    printf("LED State: %d LED red_on_time: %d\r\n", led->state,led->red_on_time);
-    switch(led->state) {
+    printf("LED State: %d LED red_on_time: %d charge_state %d\r\n", led->state,led->red_on_time,PMU_Battery_get_charge_state());
+    switch(led->state) 
+    {
         case LED_STATE_OFF:
             gpio_write_pin(GPIOD, GPIO_PIN_12, GPIO_PIN_SET);
             gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
@@ -59,27 +61,56 @@ void LED_Effect_Update(LED_Effect_t* led) {
                 gpio_write_pin(GPIOD, GPIO_PIN_12, GPIO_PIN_SET);
             }
             break;
-        case LED_STATE_BLINK:
+        case LED_BLINK_ON:
 
                 led->timer_counter++;
-                if (gpio_read_pin(GPIOD, GPIO_PIN_13) == GPIO_PIN_SET || gpio_read_pin(GPIOD, GPIO_PIN_12) == GPIO_PIN_SET) {
-                    // The current illuminated status
-                    if (led->timer_counter <= led->red_on_time) {
-                        gpio_write_pin(GPIOD, led->pin, GPIO_PIN_SET);
+                gpio_write_pin(GPIOD, GPIO_PIN_12, GPIO_PIN_CLEAR);
+                if (gpio_read_pin(GPIOD, GPIO_PIN_13) == GPIO_PIN_SET) 
+                {
+                    if (led->timer_counter <= led->red_off_time) {
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
                     }
                     else
                     {
-                        gpio_write_pin(GPIOD, led->pin, GPIO_PIN_CLEAR);
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_CLEAR);
                         led->timer_counter = 0;
                     }
-                } else {
-                    // The current light-off status
-                    if (led->timer_counter <= led->red_off_time) {
-                        gpio_write_pin(GPIOD, led->pin, GPIO_PIN_CLEAR);
+                }
+                else 
+                {
+                    if (led->timer_counter <= led->red_on_time) {
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_CLEAR);
                     }
                     else
                     {
-                        gpio_write_pin(GPIOD, led->pin, GPIO_PIN_SET);
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
+                        led->timer_counter = 0;
+                    }
+                }
+            break;
+        case LED_BLINK_OFF:
+
+                led->timer_counter++;
+                gpio_write_pin(GPIOD, GPIO_PIN_12, GPIO_PIN_SET);
+                if (gpio_read_pin(GPIOD, GPIO_PIN_13) == GPIO_PIN_SET) 
+                {
+                    if (led->timer_counter <= led->red_off_time) {
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
+                    }
+                    else
+                    {
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_CLEAR);
+                        led->timer_counter = 0;
+                    }
+                }
+                else 
+                {
+                    if (led->timer_counter <= led->red_on_time) {
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_CLEAR);
+                    }
+                    else
+                    {
+                        gpio_write_pin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
                         led->timer_counter = 0;
                     }
                 }

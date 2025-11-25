@@ -259,4 +259,5 @@
 #define DEVICE_SLEEP                      1
 #define KEY_CONTROL_PMU                   1
 #define LED_CONTROL                       1
+#define GHARGE_CONTROL                    1
 #endif  // _APP_CONFIG_H

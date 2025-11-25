@@ -381,7 +381,18 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         {
                             led_timer_start();
                         }
+#if GHARGE_CONTROL
+                        if(PMU_Battery_get_charge_state())
+                        {
+                            LED_Set_Parameters(LED_RECO_BLINK_ON);
+                        }
+                        else
+                        {
+                            LED_Set_Parameters(LED_RECORDER_ON);
+                        }
+#else
                         LED_Set_Parameters(LED_RECORDER_ON);
+#endif
 #endif
                         recoder_start(0, NULL, NULL);
 
@@ -586,7 +597,18 @@ int spp_communication_task(void) {
 #if DEVICE_SLEEP
                         standby_start_countdown();
 #if LED_CONTROL
-                        LED_Set_Parameters(LED_RECORDER_OFF);
+#if GHARGE_CONTROL
+                        if(PMU_Battery_get_charge_state())
+                        {
+                            LED_Set_Parameters(LED_RECO_BLINK_OFF);
+                        }
+                        else
+                        {
+                            LED_Set_Parameters(LED_RECORDER_OFF);
+                        }
+#else
+                            LED_Set_Parameters(LED_RECORDER_OFF);
+#endif
 #endif                  
 #endif
                         return 0;
@@ -603,7 +625,18 @@ int spp_communication_task(void) {
 #if DEVICE_SLEEP
                     standby_start_countdown();
 #if LED_CONTROL
+#if GHARGE_CONTROL
+                    if(PMU_Battery_get_charge_state())
+                    {
+                        LED_Set_Parameters(LED_RECO_BLINK_OFF);
+                    }
+                    else
+                    {
+                        LED_Set_Parameters(LED_RECORDER_OFF);
+                    }
+#else
                     LED_Set_Parameters(LED_RECORDER_OFF);
+#endif
 #endif                  
 #endif
                     return 0;
@@ -638,6 +671,13 @@ static void app_event_sleed_timer_handler( TimerHandle_t xTimer)
 
 void sleed_start_countdown(void)
 {
+#if GHARGE_CONTROL
+    if(PMU_Battery_get_charge_state())
+    {
+        printf("charge state ,not enter sleep countdown\r\n");
+        return;
+    }
+#endif
     printf("sleed_start_countdown\r\n");
     xTimerChangePeriod(sleed_state_timer, 500000,0);
     xTimerStart(sleed_state_timer,0);
@@ -662,6 +702,13 @@ static void app_event_standby_timer_handler( TimerHandle_t xTimer)
 
 void standby_start_countdown(void)
 {
+#if GHARGE_CONTROL
+    if(PMU_Battery_get_charge_state())
+    {
+        printf("charge state ,not enter standby countdown\r\n");
+        return;
+    }
+#endif
     printf("standby_start_countdown\r\n");
     xTimerChangePeriod(standby_state_timer, 20000,0);
     xTimerStart(standby_state_timer,0);

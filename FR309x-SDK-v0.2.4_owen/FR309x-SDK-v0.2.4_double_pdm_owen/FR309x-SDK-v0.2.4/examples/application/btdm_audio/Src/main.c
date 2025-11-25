@@ -32,6 +32,10 @@
 #include "app_event_led.h"
 #endif
 
+#if GHARGE_CONTROL
+#include "charge_demo.h"
+#endif
+
 /* hardware handlers */
 static UART_HandleTypeDef Uart3_handle;
 SD_HandleTypeDef sdio_handle;
@@ -713,6 +717,10 @@ int main( void )
 #if LED_CONTROL
     app_event_led_init();
     led_timer_start();
+#endif
+
+#if GHARGE_CONTROL
+    charge_demo();
 #endif
 
     /* Start the scheduler itself. */

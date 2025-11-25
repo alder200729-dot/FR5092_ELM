@@ -4,16 +4,19 @@
 typedef enum {
     LED_STATE_OFF,
     LED_STATE_ON,
-    LED_STATE_BLINK,
+    LED_BLINK_ON,
+    LED_BLINK_OFF,
     LED_RECORD_ON,
     LED_RECORD_OFF
 } LED_State_t;
 
 typedef enum {
-    LED_CONFIG_OFF = 0,      // 关闭状态
-    LED_CONFIG_ON,              // 常亮状态
-    LED_RECORDER_ON,       // 慢速闪烁
-    LED_RECORDER_OFF   // 正常呼吸
+    LED_CONFIG_OFF = 0,
+    LED_CONFIG_ON,
+    LED_RECORDER_ON,
+    LED_RECORDER_OFF,
+    LED_RECO_BLINK_ON,
+    LED_RECO_BLINK_OFF,   
 } LED_Preset_t;
 
 typedef struct {

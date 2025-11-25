@@ -14,6 +14,10 @@
 */
 #include "charge_demo.h"
 
+#if GHARGE_CONTROL
+#include "app_event_led.h"
+#endif
+
 #define read_analog_status()    ool_read(PMU_REG_ANA_STATUS)
 
 /************************************************************************************
@@ -21,12 +25,17 @@
  *
  * @brief   charge demo
  */
+
+#if GHARGE_CONTROL
+bool charge_detection = false;
+#endif
+
 void charge_demo(void)
 {
     uint32_t timeout_count = 1000;
     
     /* enable charge function, and set charge current & voltage. */
-    pmu_charge_enable(PMU_CHG_CUR_103mA, PMU_CHG_END_VOL_4_1);
+    pmu_charge_enable(PMU_CHG_CUR_204mA, PMU_CHG_END_VOL_4_3);
     
     while(timeout_count)
     {
@@ -62,7 +71,7 @@ void charge_demo(void)
 
     NVIC_EnableIRQ(PMU_IRQn);
     
-    while(1);
+    // while(1);
 }
 
 void PMU_Charge_Monitor_IRQHandler(void)
@@ -76,6 +85,28 @@ void PMU_Charge_Monitor_IRQHandler(void)
         
         /* Check that the battery is full */
         pmu_battery_full_monitor_en(PMU_BATTERY_FULL);
+
+#if GHARGE_CONTROL
+        charge_detection = true;
+
+        if(system_prevent_sleep_get() == 0)
+        {
+            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+            printf("sleep Wakeup \r\n");
+        }
+        if(app_audio_getrecoder_state())
+        {
+            LED_Set_Parameters(LED_RECO_BLINK_ON);
+        }
+        else
+        {
+            LED_Set_Parameters(LED_RECO_BLINK_OFF);
+        }
+
+        standby_stop_countdown();
+        sleed_stop_countdown();
+        led_timer_start();
+#endif
     }
     else
     {
@@ -83,8 +114,39 @@ void PMU_Charge_Monitor_IRQHandler(void)
         
         /* The charger not connected. Check in action */
         pmu_charge_monitor_en(PMU_CHARGING_IN);
+
+#if GHARGE_CONTROL
+        charge_detection = false;
+
+        if(system_prevent_sleep_get() != 0)
+        {
+            if(user_bt_get_state(0))
+            {
+                sleed_start_countdown();
+                printf("spp at connect cancel Sleep %d\r\n",user_bt_get_state(0));
+            }
+            standby_start_countdown();
+            printf("start standby and sleep countdown\r\n");
+        }
+
+        if(app_audio_getrecoder_state())
+        {
+            LED_Set_Parameters(LED_RECORDER_ON);
+        }
+        else
+        {
+            LED_Set_Parameters(LED_RECORDER_OFF);
+        }
+#endif
     }
 }
+
+#if GHARGE_CONTROL
+uint8_t PMU_Battery_get_charge_state(void)
+{
+    return charge_detection;
+}
+#endif
 
 void PMU_Battery_Full_IRQHandler(void)
 {
