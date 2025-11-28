@@ -113,5 +113,5 @@ void bt_pairing(void);
 #endif
 //void app_ble_DmicTimer(void);
 #endif
-
+int app_event_get_record_state(void);
 #endif  // _APP_EVENT_CTL_H

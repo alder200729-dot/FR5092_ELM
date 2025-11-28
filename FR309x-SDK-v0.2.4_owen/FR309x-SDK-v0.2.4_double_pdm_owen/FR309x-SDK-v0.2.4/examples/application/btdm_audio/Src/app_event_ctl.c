@@ -30,6 +30,7 @@ extern xTimerFlag;
 SppState current_stat_pack = STATE_WAITING_IDLE;
 void app_event_task_sppsend(void);
 Individual_struct shared_flags; 
+bool recorder_flag = true;
 
 //static TimerHandle_t bt_linkloss_connect_timer = NULL;
 uint8_t conn_idx_t;
@@ -90,7 +91,7 @@ uint32_t swap_uint32(uint32_t val)
 
 
 spp_SnData_t SN_DATA = {
-    .QIF_data = {'Q','I','F',':','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'}
+    .QIF_data = {'Q','I','F',':','0','0','0','0','0','0','0','0','0','0','0','0','1','1','1','1'}
 };
 /** 
   * @brief  GUN CMD BASE ADDR
@@ -358,6 +359,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     }
                     else
                     {
+                        recorder_flag = false;
                         printf("recoder start %d %C \r\n",AppData[4],AppData[2]);
                         memcpy(DeviceData.pkt_data_A, "ACK", 3);
                         vTaskDelay(100);
@@ -445,7 +447,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
         case CMD_QIF:
             {
                 uint8_t value[16];
-                flash_read(QSPI0,0x00100000, 16,(void *)&value[0]);
+                flash_read(QSPI0,0x100000, 16,value);
                 printf("QIF:\r\n");
                 for (size_t i = 0; i < 16; i++)
                 {
@@ -580,6 +582,7 @@ int spp_communication_task(void) {
                     printf("state %d \r\n",state);
                     if(state == STATE_SENDING)
                     {
+                        recorder_flag = true;
                         spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
 #if DEVICE_SLEEP
                         standby_start_countdown();
@@ -600,7 +603,7 @@ int spp_communication_task(void) {
 #endif
                         return 0;
                     }
-
+                    recorder_flag = true;
                     memcpy(buffer.header, "FDATA:", SPP_HEADER_SIZE);
                     buffer.seq_num = seq_num++;
                     buffer.seq_num = swap_uint32(buffer.seq_num);
@@ -630,6 +633,11 @@ int spp_communication_task(void) {
             }
 
     }
+}
+
+int app_event_get_record_state(void)
+{
+    return recorder_flag;
 }
 
 void app_event_task_sppsend(void)

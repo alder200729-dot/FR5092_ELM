@@ -15,6 +15,8 @@
 
 #include "user_bt.h"
 
+#include"app_event_ctl.h"
+
 #define BUTTON_DEBUG(fmt,arg...)   printf("[BUTTON]"fmt,##arg)
 
 #define BUTTON_IDX_MAX              1
@@ -523,7 +525,20 @@ void button_event_handler(void * param)
                 printf("BUTTON SHORT PRESSED\r\n");
                 break;
             case BUTTON_MULTI_PRESSED:
-                printf("BUTTON MULTI PRESSED\r\n");
+                {
+                    if(app_event_get_record_state())
+                    {
+                        nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
+
+                        uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                        char header[header_size];
+                        snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+
+                        spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+                                ,&header, sizeof(header));
+                        printf("BUTTON MULTI PRESSED\r\n");
+                    }
+                }
                 break;
             case BUTTON_LONG_PRESSED:
                 printf("BUTTON LONG PRESSED\r\n");
@@ -552,6 +567,7 @@ void button_event_handler(void * param)
                     app_ble_start_advertising(0);
                     sleed_start_countdown();
                     led_timer_start();
+                    pmu_set_pin_value(PMU_PIN_5, 0); 
                     printf("power on\r\n");
                 }
                 printf("BUTTON LONG LONG PRESSED\r\n");

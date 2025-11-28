@@ -728,6 +728,7 @@ int main( void )
     adc_event_init();
     adc_timer_start();
 #endif
+    flash_demo();
 
     /* Start the scheduler itself. */
 	vTaskStartScheduler();
