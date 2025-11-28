@@ -3,7 +3,7 @@
 MEMORY
 {
   sram_seg :                            org = 0x60080000, len = 0x40000
-  dram0_0_seg :                       	org = 0x78200000, len = 0x1F800
+  dram0_0_seg :                       	org = 0x781e0000, len = 0x3F800
   iram0_1_seg :                       	org = 0x78400400, len = 0x178
   iram0_2_seg :                       	org = 0x78400578, len = 0x4
   iram0_3_seg :                       	org = 0x7840057C, len = 0x1C
