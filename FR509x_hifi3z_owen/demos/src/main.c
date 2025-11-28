@@ -218,11 +218,14 @@ void *ns_init(uint32_t sample_rate, uint8_t ns_level, uint32_t *samples_per_fram
     }
 
     libm_switch_flag = libm_state[0];
-    
-    co_printf("BEFORE AVAILABLE MEM: %d.\r\n", heap_get_mem_available(HEAP_TYPE_DRAM_BLOCK));
+
+    if(libm_state[4] > 5)
+    {
+        libm_state[4] = 5;
+    }
 
     co_printf("BEFORE AVAILABLE MEM: %d.\r\n", heap_get_mem_available(HEAP_TYPE_DRAM_BLOCK));
-    void *handle = mobvoi_shiding_init(sample_rate, FRAME_SIZE/frame_dur,1,2,2);//1 2 2
+    void *handle = mobvoi_shiding_init(sample_rate, FRAME_SIZE/frame_dur,1,2,libm_state[4]);//1 2 2
     co_printf("AFTER AVAILABLE MEM: %d.\r\n", heap_get_mem_available(HEAP_TYPE_DRAM_BLOCK));
     *samples_per_frame = FRAME_SIZE;
     ns_in[0] = pvPortMalloc(FRAME_SIZE*sizeof(int16_t));

@@ -1,3 +1,8 @@
+/generate_bin_fr509c_sram.py
+/generate_bin_fr5090_flash.py
+/generate_bin_fr5090_local.py
+/generate_bin_fr5090_sram.py
+/Makefile
 /ram_code.data
 /ro_rw.data
 /rom
@@ -10,8 +15,4 @@
 /demos.bin
 /generate_bin_fr509c_flash.py
 /generate_bin_fr509c_local.py
-/generate_bin_fr509c_sram.py
-/generate_bin_fr5090_flash.py
-/generate_bin_fr5090_local.py
-/generate_bin_fr5090_sram.py
-/Makefile
+/bin
