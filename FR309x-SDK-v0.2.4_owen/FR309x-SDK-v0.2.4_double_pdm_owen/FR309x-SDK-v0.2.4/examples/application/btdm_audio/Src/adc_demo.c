@@ -261,7 +261,7 @@ void adc_state_update_handler( TimerHandle_t xTimer )
 void adc_timer_start(void)
 {
     // adc_convert_stop();
-    xTimerChangePeriod(adc_state_timer, 15000,0);
+    xTimerChangePeriod(adc_state_timer, 120000,0);
     xTimerStart(adc_state_timer,0);
 }
 
@@ -273,5 +273,5 @@ void adc_timer_stop(void)
 
 void adc_event_init(void)
 {
-     adc_state_timer = xTimerCreate("adc_state_timer", 15000, pdTRUE, NULL, adc_state_update_handler);
+     adc_state_timer = xTimerCreate("adc_state_timer", 120000, pdTRUE, NULL, adc_state_update_handler);
 }
