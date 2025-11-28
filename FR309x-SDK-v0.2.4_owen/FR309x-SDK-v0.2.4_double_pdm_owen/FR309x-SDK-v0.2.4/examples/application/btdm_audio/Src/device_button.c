@@ -39,6 +39,7 @@ uint32_t last_saved_button = 0;
 uint32_t button_to_be_send = 0;     //for multi click
 uint8_t pressed_cnt = 0;           //for multi click
 
+extern xTimerFlag;
 void button_toggle_detected(uint32_t curr_button)
 {
     if(button_io_mask != 0) {
@@ -479,7 +480,7 @@ static void button_anti_shake_timeout_handler( TimerHandle_t xTimer )
 }
 
 void button_event_handler(void * param)
-{
+{                static bool flg = true;
 	struct button_msg_t *button_msg;
 	const char *button_type_str[] = {
 										"BUTTON_PRESSED",
@@ -534,11 +535,15 @@ void button_event_handler(void * param)
                 printf("BUTTON LONG RELEASED\r\n");
                 break;
             case BUTTON_LONG_LONG_PRESSED:
-                if(user_bt_env.access_state != 0)
+                if(!xTimerFlag)
                 {
                     app_ble_stop_advertising(0);
                     spp_disconnect(user_bt_env.dev[user_bt_env.last_active_index].spp_dev);
                     bt_exit_pairing();
+                    led_timer_stop();
+#if ADC_BATTERY_CONVERSION
+                    adc_timer_stop();
+#endif
                     printf("power off\r\n");
                 }
                 else
@@ -546,6 +551,7 @@ void button_event_handler(void * param)
                     bt_pairing();
                     app_ble_start_advertising(0);
                     sleed_start_countdown();
+                    led_timer_start();
                     printf("power on\r\n");
                 }
                 printf("BUTTON LONG LONG PRESSED\r\n");

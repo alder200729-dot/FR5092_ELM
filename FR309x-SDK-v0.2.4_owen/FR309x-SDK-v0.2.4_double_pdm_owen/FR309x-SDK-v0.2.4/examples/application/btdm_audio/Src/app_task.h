@@ -23,6 +23,9 @@
 #if LED_CONTROL
 #define APP_TASK_EVENT_LED              0x09
 #endif
+#if ADC_BATTERY_CONVERSION
+#define APP_TASK_EVENT_BATTERY          0x0A
+#endif
 struct app_task_event {
     struct co_list_hdr hdr;
     

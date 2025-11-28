@@ -96,16 +96,16 @@ void PMU_Charge_Monitor_IRQHandler(void)
         }
         if(app_audio_getrecoder_state())
         {
-            LED_Set_Parameters(LED_RECO_BLINK_ON);
+            LED_Set_Parameters(LED_RECORDER_ON);
         }
         else
         {
-            LED_Set_Parameters(LED_RECO_BLINK_OFF);
+            LED_Set_Parameters(LED_CHARGE_ONN);
         }
 
         standby_stop_countdown();
         sleed_stop_countdown();
-        led_timer_start();
+        //led_timer_start();
 #endif
     }
     else
@@ -120,7 +120,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
 
         if(system_prevent_sleep_get() != 0)
         {
-            if(user_bt_get_state(0))
+            if(user_bt_get_state(0) == 0)
             {
                 sleed_start_countdown();
                 printf("spp at connect cancel Sleep %d\r\n",user_bt_get_state(0));

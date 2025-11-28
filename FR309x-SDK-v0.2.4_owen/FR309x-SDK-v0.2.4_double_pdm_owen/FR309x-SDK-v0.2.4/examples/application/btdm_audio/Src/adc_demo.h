@@ -30,5 +30,7 @@ typedef enum
 
 /* adc_demo */
 void adc_demo(enum_ADC_Demo_t fe_demo);
-
+void adc_timer_start(void);
+void adc_event_init(void);
+int adc_get_current_battery(void);
 #endif

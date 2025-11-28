@@ -21,6 +21,7 @@ extern "C" {
     #define BUTTON_PIN_NUM			PMU_PIN_6
     #define SOS_KEY_PIN_NUM			PMU_PIN_7
     #define KEY1_PIN_NUM			PMU_PIN_4
+    #define KEY1_PIN_NUMM			PMU_PIN_5
     #define ENCONDED_A_PIN_NUM 		PMU_PIN_2
     #define ENCONDED_B_PIN_NUM 		PMU_PIN_3
 

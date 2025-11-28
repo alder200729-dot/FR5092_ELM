@@ -7,7 +7,8 @@ typedef enum {
     LED_BLINK_ON,
     LED_BLINK_OFF,
     LED_RECORD_ON,
-    LED_RECORD_OFF
+    LED_RECORD_OFF,
+    LED_CHARGE_ON
 } LED_State_t;
 
 typedef enum {
@@ -16,7 +17,8 @@ typedef enum {
     LED_RECORDER_ON,
     LED_RECORDER_OFF,
     LED_RECO_BLINK_ON,
-    LED_RECO_BLINK_OFF,   
+    LED_RECO_BLINK_OFF,
+    LED_CHARGE_ONN,   
 } LED_Preset_t;
 
 typedef struct {

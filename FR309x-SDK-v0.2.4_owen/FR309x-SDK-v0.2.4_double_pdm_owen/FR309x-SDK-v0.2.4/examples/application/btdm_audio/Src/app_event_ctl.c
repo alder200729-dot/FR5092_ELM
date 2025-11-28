@@ -381,22 +381,9 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         {
                             led_timer_start();
                         }
-#if GHARGE_CONTROL
-                        if(PMU_Battery_get_charge_state())
-                        {
-                            LED_Set_Parameters(LED_RECO_BLINK_ON);
-                        }
-                        else
-                        {
-                            LED_Set_Parameters(LED_RECORDER_ON);
-                        }
-#else
                         LED_Set_Parameters(LED_RECORDER_ON);
 #endif
-#endif
                         recoder_start(0, NULL, NULL);
-
-
                     }
                 }
                 else
@@ -600,7 +587,7 @@ int spp_communication_task(void) {
 #if GHARGE_CONTROL
                         if(PMU_Battery_get_charge_state())
                         {
-                            LED_Set_Parameters(LED_RECO_BLINK_OFF);
+                            LED_Set_Parameters(LED_CHARGE_ONN);
                         }
                         else
                         {
@@ -628,7 +615,7 @@ int spp_communication_task(void) {
 #if GHARGE_CONTROL
                     if(PMU_Battery_get_charge_state())
                     {
-                        LED_Set_Parameters(LED_RECO_BLINK_OFF);
+                        LED_Set_Parameters(LED_CHARGE_ONN);
                     }
                     else
                     {
@@ -667,6 +654,11 @@ static void app_event_sleed_timer_handler( TimerHandle_t xTimer)
     printf("sleed_start\r\n");
     app_ble_stop_advertising(0);
     bt_exit_pairing();
+    led_timer_stop();
+
+#if ADC_BATTERY_CONVERSION
+    adc_timer_stop();
+#endif
 }
 
 void sleed_start_countdown(void)
@@ -679,7 +671,7 @@ void sleed_start_countdown(void)
     }
 #endif
     printf("sleed_start_countdown\r\n");
-    xTimerChangePeriod(sleed_state_timer, 500000,0);
+    xTimerChangePeriod(sleed_state_timer, 300000,0);
     xTimerStart(sleed_state_timer,0);
 }
 
@@ -692,11 +684,7 @@ void sleed_stop_countdown(void)
 // Standby Timer Handler
 static void app_event_standby_timer_handler( TimerHandle_t xTimer)
 {
-#if LED_CONTROL
-    app_event_task_led();
-#else
     system_prevent_sleep_clear(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
-#endif
     printf("standby_start\r\n");
 }
 

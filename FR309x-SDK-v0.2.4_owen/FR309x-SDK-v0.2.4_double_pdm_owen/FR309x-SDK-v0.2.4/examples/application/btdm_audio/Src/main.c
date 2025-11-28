@@ -247,7 +247,7 @@ __RAM_CODE void hw_xip_flash_init(bool wake_up)
 {
     System_XIPConfig_t xip_config;
     xip_config.CLK_SRC_SEL = XIP_CLK_SEL_SPLL;
-    xip_config.DIV_SEL = QSPI_BAUDRATE_DIV_4;
+    xip_config.DIV_SEL = QSPI_BAUDRATE_DIV_8;//QSPI_BAUDRATE_DIV_4;
     xip_config.RD_TYPE = FLASH_RD_TYPE_QUAD;
     xip_config.WR_TYPE = FLASH_WR_TYPE_SINGLE;
     system_xip_flash_init(&xip_config, wake_up);
@@ -443,7 +443,8 @@ __RAM_CODE void user_entry_after_sleep(void)
     uart_init(&Uart3_handle);
     NVIC_SetPriority(UART3_IRQn, 4);
     NVIC_EnableIRQ(UART3_IRQn);
-    
+    app_at_init(&Uart3_handle);
+
     {
         static bool first_wakeup = true;
         bool do_calib = false;
@@ -484,7 +485,7 @@ __RAM_CODE void user_entry_after_sleep(void)
 #endif
     spim_demo();
 #if LED_CONTROL
-    app_event_led_init();
+    // app_event_led_init();
 #endif
 }
 
@@ -723,9 +724,13 @@ int main( void )
     charge_demo();
 #endif
 
+#if ADC_BATTERY_CONVERSION
+    adc_event_init();
+    adc_timer_start();
+#endif
+
     /* Start the scheduler itself. */
 	vTaskStartScheduler();
-
 	return 0;
 }
 
@@ -752,7 +757,7 @@ void PMU_GPIO_PMU_IRQHandler(void)
     }
 
 #if KEY_CONTROL_PMU
-    if (result & (BUTTON_PIN_NUM | KEY1_PIN_NUM)) {
+    if (result & BUTTON_PIN_NUM ) {
         button_toggle_detected(data);
     }
 #endif
