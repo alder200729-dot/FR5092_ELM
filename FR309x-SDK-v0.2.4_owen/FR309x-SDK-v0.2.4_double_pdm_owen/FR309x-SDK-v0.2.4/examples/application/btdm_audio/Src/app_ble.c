@@ -13,6 +13,10 @@
 #include "ANCS_AMS_client.h"
 #include "AMS_client.h"
 
+#if OTA_CONTROL
+#include "fr30xx.h"
+#endif
+
 #define APP_BLE_ADV_CHN_MAX     2
 
 
@@ -173,6 +177,19 @@ static uint16_t gap_callback(struct gap_event *event)
     
     case GAP_EVT_SMP_BOND_SUCCESS:
         printf("gap_callback: conidx: %d, GAP_EVT_SMP_BOND_SUCCESS\r\n", event->param.mtu_ind.conidx);
+
+#if OTA_CONTROL
+        if(system_prevent_sleep_get() == 0)
+        {
+            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+        }
+        else
+        {
+            standby_stop_countdown();
+            sleed_stop_countdown();
+        }
+#endif
+
 #if BLE_PROFILE_ENABLE_ANCS
         gatt_discovery_all_peer_svc(ANCS_AMS_client_id,event->param.connect.conidx);
 #endif
@@ -301,7 +318,9 @@ void app_ble_init(void)
     hid_gatt_add_service();
 #endif
 
+#if OTA_CONTROL
     ota_gatt_add_service();
+#endif
 //    gaf_cfg();
 }
 

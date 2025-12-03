@@ -373,6 +373,8 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         {
                             system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
                             vTaskDelay(100);
+                            spim_demo();//spi init
+                            vTaskDelay(100);
                             printf("ACK sleep Wakeup \r\n");
                         }
                         standby_stop_countdown();

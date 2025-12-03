@@ -49,7 +49,7 @@ void flash_demo(void)
     flash_write(QSPI0, 0x100000, 16, WBuffer);
     flash_read(QSPI0, 0x100000, 16,  RBuffer);
 
-    for(int i = 0; i < 256; i++)
+    for(int i = 0; i < 16; i++)
     {
         if (RBuffer[i] != WBuffer[i])
             printf("SINGLE mode err \r\n");

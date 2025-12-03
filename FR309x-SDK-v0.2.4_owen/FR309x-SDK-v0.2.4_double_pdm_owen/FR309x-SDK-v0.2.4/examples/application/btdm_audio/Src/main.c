@@ -316,7 +316,7 @@ __RAM_CODE bool user_entry_before_sleep_check(void)
 
 __RAM_CODE void user_entry_before_sleep(void)
 {
-		fputc('S',NULL);
+    fputc('S',NULL);
     while(!(Uart3_handle.UARTx->USR.TFE));
     system_delay_us(100);
 #if defined(CHIP_SEL_FR3068E)
@@ -483,7 +483,7 @@ __RAM_CODE void user_entry_after_sleep(void)
     hw_gpio_exti_init();
     sys_sleep = true;
 #endif
-    spim_demo();
+      //spim_demo();
 #if LED_CONTROL
     // app_event_led_init();
 #endif

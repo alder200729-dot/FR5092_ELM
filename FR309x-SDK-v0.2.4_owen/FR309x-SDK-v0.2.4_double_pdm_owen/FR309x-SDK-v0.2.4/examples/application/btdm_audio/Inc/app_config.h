@@ -261,4 +261,5 @@
 #define LED_CONTROL                       1
 #define GHARGE_CONTROL                    1
 #define ADC_BATTERY_CONVERSION            1
+#define OTA_CONTROL                       1
 #endif  // _APP_CONFIG_H
