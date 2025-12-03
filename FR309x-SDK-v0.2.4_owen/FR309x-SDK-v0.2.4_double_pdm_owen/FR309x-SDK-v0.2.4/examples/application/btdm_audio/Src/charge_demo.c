@@ -94,6 +94,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
             system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
             printf("sleep Wakeup \r\n");
         }
+#if LED_CONTROL
         if(app_audio_getrecoder_state())
         {
             LED_Set_Parameters(LED_RECORDER_ON);
@@ -102,7 +103,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
         {
             LED_Set_Parameters(LED_CHARGE_ONN);
         }
-
+#endif
         standby_stop_countdown();
         sleed_stop_countdown();
         //led_timer_start();
@@ -129,6 +130,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
             printf("start standby and sleep countdown\r\n");
         }
 
+#if LED_CONTROL
         if(app_audio_getrecoder_state())
         {
             LED_Set_Parameters(LED_RECORDER_ON);
@@ -137,6 +139,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
         {
             LED_Set_Parameters(LED_RECORDER_OFF);
         }
+#endif
 #endif
     }
 }

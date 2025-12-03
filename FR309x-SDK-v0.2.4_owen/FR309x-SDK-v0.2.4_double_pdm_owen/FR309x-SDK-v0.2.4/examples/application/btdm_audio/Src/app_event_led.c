@@ -6,9 +6,10 @@
 #include "timers.h"
 #include "adc_demo.h"
 
+volatile BaseType_t xTimerFlag = pdFALSE;
+#if LED_CONTROL
 void LED_Effect_Update(LED_Effect_t* led);
 xTimerHandle led_state_timer;
-volatile BaseType_t xTimerFlag = pdFALSE;
 bool charger_detected = false;
 
 LED_Effect_t led = {
@@ -135,3 +136,4 @@ void app_event_led_init(void)
      led_state_timer = xTimerCreate("led_state_timer", 4000, pdTRUE, NULL, led_state_update_handler);
     
 }
+#endif

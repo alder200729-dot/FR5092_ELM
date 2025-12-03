@@ -555,7 +555,9 @@ void button_event_handler(void * param)
                     app_ble_stop_advertising(0);
                     spp_disconnect(user_bt_env.dev[user_bt_env.last_active_index].spp_dev);
                     bt_exit_pairing();
+#if LED_CONTROL
                     led_timer_stop();
+#endif
 #if ADC_BATTERY_CONVERSION
                     adc_timer_stop();
 #endif
@@ -566,7 +568,9 @@ void button_event_handler(void * param)
                     bt_pairing();
                     app_ble_start_advertising(0);
                     sleed_start_countdown();
+#if LED_CONTROL
                     led_timer_start();
+#endif
                     pmu_set_pin_value(PMU_PIN_5, 0); 
                     printf("power on\r\n");
                 }

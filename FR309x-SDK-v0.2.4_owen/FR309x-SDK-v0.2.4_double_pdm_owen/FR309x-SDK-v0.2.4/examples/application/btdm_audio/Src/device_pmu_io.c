@@ -61,8 +61,10 @@ void device_pmu_io_init(void)
 #ifndef LED_CONTROL
     pmu_gpio_int_init(KEY1_PIN_NUM, PMU_GPIO_PULL_UP, 1);
 #endif
+#if LED_CONTROL
     pmu_set_pin_dir(PMU_PIN_4, PMU_GPIO_MODE_OUTPUT);
     pmu_set_pin_dir(PMU_PIN_5, PMU_GPIO_MODE_OUTPUT);
+#endif
     pmu_gpio_int_init(ENCONDED_A_PIN_NUM, PMU_GPIO_PULL_UP, 1);
     pmu_gpio_int_init(ENCONDED_B_PIN_NUM, PMU_GPIO_PULL_UP, 1);
 
