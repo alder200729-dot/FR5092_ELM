@@ -39,26 +39,19 @@ void LED_Set_Parameters(LED_Preset_t preset) {
 }
 
 void LED_Effect_Update(LED_Effect_t* led) {
-    // printf("LED State: %d LED red_on_time: %d charge_state %d\r\n", led->state,led->red_on_time,PMU_Battery_get_charge_state());
-    // printf("current battery %d\r\n",adc_get_current_battery());
-    if(adc_get_current_battery() <= 20 && PMU_Battery_get_charge_state() == false)
-    {
-        pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
-        pmu_set_pin_value(PMU_PIN_5, 0);    // 关闭红灯
-        vTaskDelay(1500);
-        pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
-        vTaskDelay(2500);
-        return;
-    }
+    printf("LED State: %d LED red_on_time: %d charge_state %d\r\n", led->state,led->red_on_time,PMU_Battery_get_charge_state());
+    printf("current battery %d\r\n",adc_get_current_battery());
     switch(led->state) 
     {
         case LED_STATE_OFF:
-                pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
-                pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
-            break;
-        case LED_RECORD_ON:
-
+        {
             pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+            pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
+            break;
+        }
+        case LED_RECORD_ON:
+        {
+            pmu_set_pin_value(PMU_PIN_5, 1);  // 关闭红灯
             pmu_set_pin_value(PMU_PIN_4, 0);  // 打开蓝灯
             vTaskDelay(100);
             pmu_set_pin_value(PMU_PIN_4, 1);  // 打开蓝灯
@@ -68,27 +61,60 @@ void LED_Effect_Update(LED_Effect_t* led) {
             pmu_set_pin_value(PMU_PIN_4, 1);  // 打开蓝灯
             vTaskDelay(400);
             break;
+        }
         case LED_RECORD_OFF:
+        {
             led->timer_counter++;
-                pmu_set_pin_value(PMU_PIN_4, 1);  // 关闭蓝灯
+            pmu_set_pin_value(PMU_PIN_4, 1);  // 关闭蓝灯
             if(led->timer_counter % 2 != 0)
             {
-                pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
-                vTaskDelay(100);
-                pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
-                vTaskDelay(400);
-                pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
-                vTaskDelay(100);
-                pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
-                vTaskDelay(400);
+                if(adc_get_current_battery() <= 20)
+                {
+                    pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+                    vTaskDelay(100);
+                    pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+                    vTaskDelay(400);
+                    pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+                    vTaskDelay(100);
+                    pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+                    vTaskDelay(400);
+                }
+                else
+                {
+                    pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+                    vTaskDelay(100);
+                    pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+                    vTaskDelay(900);
+                }
+
             }
             break;
+        }
         case LED_CHARGE_ON:
-            pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
-            pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
-            vTaskDelay(1000);
-            pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+        {
+            if(adc_get_current_battery() < 100)
+            {
+                pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
+                pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+                vTaskDelay(100);
+                pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+                vTaskDelay(200);
+                pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+                vTaskDelay(100);
+                pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+                vTaskDelay(200);
+                pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+                vTaskDelay(100);
+                pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+                vTaskDelay(300);
+            }
+            else
+            {
+                pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
+                pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+            }
             break;
+        }
         default:
             break;
 }
@@ -118,7 +144,7 @@ static void led_state_update_handler( TimerHandle_t xTimer )
 
 void led_timer_start(void)
 {
-    xTimerChangePeriod(led_state_timer, 4000,0);
+    xTimerChangePeriod(led_state_timer, 5000,0);
     xTimerStart(led_state_timer,0);
     xTimerFlag = pdFALSE;
 }

@@ -727,6 +727,7 @@ int main( void )
 #if ADC_BATTERY_CONVERSION
     adc_event_init();
     adc_timer_start();
+    app_event_task_battery_callback();
 #endif
     flash_demo();
 
