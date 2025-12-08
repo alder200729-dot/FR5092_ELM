@@ -13,7 +13,7 @@
   ******************************************************************************
 */
 #include "iwdt_demo.h"
-    
+#include "app_task.h"
 /************************************************************************************
  * @fn      iwdt_demo
  *
@@ -65,7 +65,7 @@ void iwdt_demo(enum_IWDT_Demo_t fe_Demo)
     while(1)
     {
         printf("this is runing\r\n");
-        system_delay_us(1000*1000);
+        vTaskDelay(3000);
     }
 }
 
@@ -74,4 +74,13 @@ void PMU_IWDT_IRQhandler(void)
     iwdt_Refresh();
 
     printf("this is PMU_IWDT_IRQhandler\r\n");
+}
+
+void prvWatchdogTask(void *pvParameters) {
+    iwdt_demo(IWDT_WITH_INTERRUPT);
+}
+
+void iwdt_demo_int(void)
+{
+    xTaskCreate(prvWatchdogTask, "WatchdogTask", MONITOR_TASK_STACK_SIZE, NULL, MONITOR_TASK_PRIORITY, NULL);
 }

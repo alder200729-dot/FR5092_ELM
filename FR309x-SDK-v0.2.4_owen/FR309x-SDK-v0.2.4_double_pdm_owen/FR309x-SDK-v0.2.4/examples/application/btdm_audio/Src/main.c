@@ -35,7 +35,7 @@
 #if GHARGE_CONTROL
 #include "charge_demo.h"
 #endif
-
+#include "iwdt_demo.h"
 /* hardware handlers */
 static UART_HandleTypeDef Uart3_handle;
 SD_HandleTypeDef sdio_handle;
@@ -730,6 +730,8 @@ int main( void )
     app_event_task_battery_callback();
 #endif
     flash_demo();
+
+    iwdt_demo_int();
 
     /* Start the scheduler itself. */
 	vTaskStartScheduler();
