@@ -457,13 +457,13 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     SN_DATA.QIF_data[4+i] = value[i];
                 }
                 printf("\r\n");
-                printf("SN_DATA:\r\n");
-                for (size_t i = 0; i < 20; i++)
-                {
-                    printf("%2x ",SN_DATA.QIF_data[i]);
-                }
-                printf("\r\n");
-                vTaskDelay(100);
+                // printf("SN_DATA:\r\n");
+                // for (size_t i = 0; i < 20; i++)
+                // {
+                //     printf("%2x ",SN_DATA.QIF_data[i]);
+                // }
+                // printf("\r\n");
+                vTaskDelay(50);
                 spp_send(SPP_DEV, (uint8_t *)&SN_DATA.QIF_data, sizeof(SN_DATA.QIF_data));
                 
             }
@@ -545,18 +545,13 @@ int spp_communication_task(void) {
                     }
                     else
                     {
-                        vTaskDelay(100);
                         retry_count++;
-                        if(retry_count > 8)
-                        {
-                            retry_count =0;
-                            state = STATE_ERROR;
-                        }
+                        vTaskDelay(50);
+                        state = STATE_WAITING_ACK;
                     }
-                } else if(retry_count > 8) {
-                    printf("\r\nretry_count > 8\r\n");
+                } else if(retry_count >= 8) {
+                    printf("retry_count > 8\r\n");
                     // 2000ms超时检测
-                    vTaskDelay(2000);
                     state = STATE_ERROR;
                     retry_count =0;
                     
@@ -565,18 +560,39 @@ int spp_communication_task(void) {
             }
                 
             case STATE_ERROR:
-                printf("\r\nSTATE_ERROR\r\n");
-                // 错误处理逻辑
-                uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
-                char header[header_size];
-                snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
-                
-                nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
-                vTaskDelay(50);
-                spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
-                        ,&header, sizeof(header));
+                if((retry_count < 8) && (user_bt_get_state(0) == 3))
+                {
+                    // 发送失败重发机制
+                    printf("\r\nSTATE_ERROR\r\n");
+                    retry_count++;
+                    uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                    char header[header_size];
+                    snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+                    
+                    nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
+                    vTaskDelay(50);
+                    spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+                            ,&header, sizeof(header));
 
-                //state = STATE_IDLE;
+                }
+                else
+                {
+
+#if DEVICE_SLEEP
+                    standby_start_countdown();
+#if LED_CONTROL
+                    if(PMU_Battery_get_charge_state())
+                    {
+                        LED_Set_Parameters(LED_CHARGE_ONN);
+                    }
+                    else
+                    {
+                        LED_Set_Parameters(LED_RECORDER_OFF);
+                    }
+#endif
+#endif
+                        return 0;
+                }
                 break;
         }
         
