@@ -46,9 +46,9 @@ static uint8_t adv_data[] = {
 	#endif
 	
     /* local device name information */
-    0x0C,                                                                           //length of this AD
+    0x09,                                                                           //length of this AD
     GAP_ADVTYPE_LOCAL_NAME_COMPLETE,                                                //complete name AD type
-    'S','m','a','r','t',' ','W','a','t','c','h',    //value.local device name 
+    'E','L','E','A','i','R','e','c',    //value.local device name 
 	
     0x09,                                           // addr mac 
     GAP_ADVTYPE_MANUFACTURER_SPECIFIC,

@@ -48,7 +48,7 @@ static BtHandler securityHandler;
 static BtHandler globalHandler;
 static BtSecurityParms secParms;
 
-uint8_t default_name[] = "FR30xx_0000";
+uint8_t default_name[] = "ELEAiRec_0000";
 
 #if BTDM_STACK_ENABLE_HF
 static char hf_codec[2];
@@ -1706,10 +1706,10 @@ void app_bt_init(void)
                                         ((BLP_MASTER_SLAVE_SWITCH|BLP_SNIFF_MODE)&(~BLP_MASK)));
 #if BT_ADDR_RANDOM_ENABLE                                        
     if(flashdb_get(FDB_KEY_RANDOM_SEED, (void *)&rand_num[0], 4) != 0){
-        default_name[7] = hex_2_char[(rand_num[1]&0xf0) >> 4];
-        default_name[8] = hex_2_char[(rand_num[1]&0x0f)];
-        default_name[9] = hex_2_char[(rand_num[0]&0xf0) >> 4];
-        default_name[10] = hex_2_char[(rand_num[0]&0x0f)];
+        default_name[9] = hex_2_char[(rand_num[1]&0xf0) >> 4];
+        default_name[10] = hex_2_char[(rand_num[1]&0x0f)];
+        default_name[11] = hex_2_char[(rand_num[0]&0xf0) >> 4];
+        default_name[12] = hex_2_char[(rand_num[0]&0x0f)];
     }
 #endif
 
