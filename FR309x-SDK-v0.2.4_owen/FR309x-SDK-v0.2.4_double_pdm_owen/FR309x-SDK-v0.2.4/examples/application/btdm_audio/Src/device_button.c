@@ -16,6 +16,9 @@
 #include "user_bt.h"
 
 #include"app_event_ctl.h"
+#if LED_CONTROL
+#include"app_event_led.h"
+#endif
 
 #define BUTTON_DEBUG(fmt,arg...)   printf("[BUTTON]"fmt,##arg)
 
@@ -163,7 +166,7 @@ static void button_pressed(uint8_t event)
         current_state = BUTTON_WORKING_STATE_LONG_PRESSED;
         xTimerChangePeriod(button_state_timer, ((BUTTON_LONG_LONG_DURING-BUTTON_LONG_DURING)*10)*10,0);
         xTimerStart(button_state_timer,0);
-        xTimerChangePeriod(button_pressing_timer, BUTTON_LONG_PRESSING_INTERVAL*10,0);
+        xTimerChangePeriod(button_pressing_timer, BUTTON_LONG_PRESSING_INTERVAL*300,0);
         xTimerStart(button_pressing_timer,0);
         button_send_event(BUTTON_LONG_PRESSED, current_pressed_button, pressed_cnt);
     }
@@ -482,7 +485,8 @@ static void button_anti_shake_timeout_handler( TimerHandle_t xTimer )
 }
 
 void button_event_handler(void * param)
-{                static bool flg = true;
+{             
+    static bool recorder_flg = true;
 	struct button_msg_t *button_msg;
 	const char *button_type_str[] = {
 										"BUTTON_PRESSED",
@@ -520,14 +524,137 @@ void button_event_handler(void * param)
                 printf("BUTTON RELEASED\r\n");
                 break;
             case BUTTON_SHORT_PRESSED:
-                // system_prevent_sleep_clear(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
-                // system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+                if(xTimerFlag)// Check the shutdown status of the equipment
+                {
+                    bt_pairing();
+                    app_ble_start_advertising(0);
+                    sleed_start_countdown();
+#if LED_CONTROL
+                    led_timer_start();
+#endif
+                    pmu_set_pin_value(PMU_PIN_5, 0); 
+                    printf("power on\r\n");
+
+                    break;
+                }
+
+                if(recorder_flg)
+                {
+
+#if 1
+                    if(app_audio_getrecoder_state())
+                    {
+                        printf("Record NAK\r\n");
+                    }
+                    else
+                    {
+                        recorder_flg = false;
+#if DEVICE_SLEEP
+                        // Before starting the recording, check if it is in sleep mode. If so, wake it up
+                        if(system_prevent_sleep_get() == 0)
+                        {
+                            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+                            vTaskDelay(100);
+                            spim_demo();//spi init
+                            vTaskDelay(100);
+                            printf("ACK sleep Wakeup \r\n");
+                        }
+                        standby_stop_countdown();
+#endif
+#if LED_CONTROL
+                        // Notify LED task to start LED indication
+                        if(xTimerFlag)
+                        {
+                            led_timer_start();
+                        }
+                        LED_Set_Parameters(LED_RECORDER_ON);
+#endif
+                        recoder_start(0,NULL,NULL);
+                        nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
+                        nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
+                    }
+#else
+                    printf("Start record\r\n");
+                    mode_switch = false;
+                    app_audio_sco_start(AUDIO_TYPE_MSBC, NULL, NULL);
+                    nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
+                    nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
+#endif
+                }
+                else
+                {
+
+                    if(user_bt_get_state(0) == 3) // 获取SPP状态，连接情况则打开APP传输
+                    {
+                        if(app_audio_getrecoder_state())
+                        {
+
+                            printf("Start send data to SPP\r\n");
+                            recorder_flg = true;
+                            recoder_stop();
+
+                            uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                            char header[header_size];
+                            snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+
+                            spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+                                    ,&header, sizeof(header));
+                        }
+                        else
+                        {
+#if DEVICE_SLEEP
+                            standby_start_countdown();
+                            sleed_start_countdown();
+#if LED_CONTROL
+                            if(PMU_Battery_get_charge_state())
+                            {
+                                LED_Set_Parameters(LED_CHARGE_ONN);
+                            }
+                            else
+                            {
+                                LED_Set_Parameters(LED_RECORDER_OFF);
+                            }
+#endif                  
+#endif
+                            printf("STOP Record NAK\r\n");
+                        }
+                    }
+                    else
+                    {
+                            recorder_flg = true;
+                            recoder_stop();
+#if DEVICE_SLEEP
+                            standby_start_countdown();
+                            sleed_start_countdown();
+#if LED_CONTROL
+                            if(PMU_Battery_get_charge_state())
+                            {
+                                LED_Set_Parameters(LED_CHARGE_ONN);
+                            }
+                            else
+                            {
+                                LED_Set_Parameters(LED_RECORDER_OFF);
+                            }
+#endif                  
+#endif
+                        printf("SPP disconnected\r\n");
+                    }
+                }
                 printf("BUTTON SHORT PRESSED\r\n");
                 break;
             case BUTTON_MULTI_PRESSED:
                 {
                     if(app_event_get_record_state())
                     {
+                        if(system_prevent_sleep_get() == 0)
+                        {
+                            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+                            vTaskDelay(100);
+                            spim_demo();//spi init
+                            vTaskDelay(100);
+                            printf("sleep Wakeup \r\n");
+                        }
+
                         nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
 
                         uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
@@ -544,6 +671,7 @@ void button_event_handler(void * param)
                 printf("BUTTON LONG PRESSED\r\n");
                 break;
             case BUTTON_LONG_PRESSING:
+                chip_reset();
                 printf("BUTTON LONG PRESSING\r\n");
                 break;
             case BUTTON_LONG_RELEASED:
@@ -563,17 +691,7 @@ void button_event_handler(void * param)
 #endif
                     printf("power off\r\n");
                 }
-                else
-                {
-                    bt_pairing();
-                    app_ble_start_advertising(0);
-                    sleed_start_countdown();
-#if LED_CONTROL
-                    led_timer_start();
-#endif
-                    pmu_set_pin_value(PMU_PIN_5, 0); 
-                    printf("power on\r\n");
-                }
+
                 printf("BUTTON LONG LONG PRESSED\r\n");
                 break;
             case BUTTON_LONG_LONG_RELEASED:
