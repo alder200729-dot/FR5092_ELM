@@ -51,7 +51,7 @@ void iwdt_demo(enum_IWDT_Demo_t fe_Demo)
             */
             iwdt_handle.iwdt_int_Enable = WDT_INT_ENABLE;
             iwdt_handle.iwdt_Timeout    = 0xFFF;
-            iwdt_handle.iwdt_Count      = system_get_LPRCCLK() * 3;     // 32K, timeout 3s
+            iwdt_handle.iwdt_Count      = system_get_LPRCCLK() * 10;     // 32K, timeout 10s
             iwdt_init(iwdt_handle);
             
             iwdt_Enable();
@@ -64,8 +64,8 @@ void iwdt_demo(enum_IWDT_Demo_t fe_Demo)
 
     while(1)
     {
-        printf("this is runing\r\n");
-        vTaskDelay(3000);
+        // printf("this is runing\r\n");
+        vTaskDelay(10000);
     }
 }
 
@@ -73,7 +73,7 @@ void PMU_IWDT_IRQhandler(void)
 {
     iwdt_Refresh();
 
-    printf("this is PMU_IWDT_IRQhandler\r\n");
+    // printf("this is PMU_IWDT_IRQhandler\r\n");
 }
 
 void prvWatchdogTask(void *pvParameters) {
