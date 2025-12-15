@@ -39,12 +39,27 @@ void LED_Set_Parameters(LED_Preset_t preset) {
 }
 
 void LED_Effect_Update(LED_Effect_t* led) {
-    printf("LED State: %d LED red_on_time: %d charge_state %d\r\n", led->state,led->red_on_time,PMU_Battery_get_charge_state());
-    printf("current battery %d\r\n",adc_get_current_battery());
+    // printf("LED State: %d LED red_on_time: %d charge_state %d\r\n", led->state,led->red_on_time,PMU_Battery_get_charge_state());
+    // printf("current battery %d\r\n",adc_get_current_battery());
     switch(led->state) 
     {
         case LED_STATE_OFF:
-        {
+        { 
+            pmu_set_pin_value(PMU_PIN_5, 0);    // 关闭红灯
+            pmu_set_pin_value(PMU_PIN_4, 0);    // 关闭蓝灯
+            vTaskDelay(100);
+            pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+            pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
+            vTaskDelay(100);
+            pmu_set_pin_value(PMU_PIN_5, 0);    // 关闭红灯
+            pmu_set_pin_value(PMU_PIN_4, 0);    // 关闭蓝灯
+            vTaskDelay(100);
+            pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
+            pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
+            vTaskDelay(100);
+            pmu_set_pin_value(PMU_PIN_5, 0);    // 关闭红灯
+            pmu_set_pin_value(PMU_PIN_4, 0);    // 关闭蓝灯
+            vTaskDelay(100);
             pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
             pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
             break;
