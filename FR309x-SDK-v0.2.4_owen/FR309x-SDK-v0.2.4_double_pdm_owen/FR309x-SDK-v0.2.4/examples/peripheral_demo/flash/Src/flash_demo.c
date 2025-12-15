@@ -14,9 +14,11 @@
 */
 #include "flash_demo.h"
 
-uint8_t WBuffer[16] = {'0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','1'};
+uint8_t WBuffer[16] = {0};
 uint8_t RBuffer[16];
-
+uint8_t patch = '4';
+uint8_t minor = '1';
+uint8_t major = '2';
  /************************************************************************************
  * @fn      flash_demo
  *
@@ -25,6 +27,12 @@ uint8_t RBuffer[16];
  */
 void flash_demo(void)
 {
+    memcpy(&WBuffer[0],&major, 1);
+    WBuffer[1] = '.';
+    memcpy(&WBuffer[2],&minor, 1);
+    WBuffer[3] = '.';
+    memcpy(&WBuffer[4],&patch, 1);
+
     /* init QSPI0 CLOCK */ 
     flash_set_baudrate(QSPI0, QSPI_BAUDRATE_DIV_16);
     __SYSTEM_QSPI0_CLK_SELECT_SPLL();
@@ -55,6 +63,10 @@ void flash_demo(void)
             printf("SINGLE mode err \r\n");
         RBuffer[i] = 0;
     }
+
+    // printf("WBuffer %8x%2x%8x%2x%8x\r\n", WBuffer[0],WBuffer[4],WBuffer[5],WBuffer[9],WBuffer[10]);
+    // printf("WBuffer %d\r\n",WBuffer);
+    // printf("RBuffer %8x%2x%8x%2x%8x\r\n",  RBuffer[0],RBuffer[4],RBuffer[5],RBuffer[9],RBuffer[10]);
     printf("SINGLE mode END\r\n");
     
 }
