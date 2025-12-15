@@ -18,7 +18,7 @@
 #endif
 
 #define APP_BLE_ADV_CHN_MAX     2
-
+bool BLE_Conn_state = false;
 
 static TimerHandle_t ble_sec_req_timer = NULL;
 #if DEVICE_SLEEP 
@@ -46,20 +46,23 @@ static uint8_t adv_data[] = {
 	#endif
 	
     /* local device name information */
-    0x09,                                                                           //length of this AD
+    0x12,                                                                           //length of this AD
     GAP_ADVTYPE_LOCAL_NAME_COMPLETE,                                                //complete name AD type
-    'E','L','E','A','i','R','e','c',    //value.local device name 
-	
-    0x09,                                           // addr mac 
-    GAP_ADVTYPE_MANUFACTURER_SPECIFIC,
-    LO_UINT16(0x1671),
-    HI_UINT16(0x1671),
-    0xc2,0x12,0x12,0x12,0x00,0x13,
+    'E','L','E','A','i','R','e','c','_','0','0','0','0','_','b','l','e',    //value.local device name 
 
-    0x03,   // length of this data
-    GAP_ADVTYPE_APPEARANCE,
-    LO_UINT16(0x03c0),
-    HI_UINT16(0x03c0),	
+
+
+
+    // 0x09,                                           // addr mac 
+    // GAP_ADVTYPE_MANUFACTURER_SPECIFIC,
+    // LO_UINT16(0x1671),
+    // HI_UINT16(0x1671),
+    // 0xc2,0x12,0x12,0x12,0x00,0x13,
+
+    // 0x03,   // length of this data
+    // GAP_ADVTYPE_APPEARANCE,
+    // LO_UINT16(0x03c0),
+    // HI_UINT16(0x03c0),	
 
 
 	#if 0
@@ -163,6 +166,11 @@ static uint16_t gap_callback(struct gap_event *event)
             printf("gap_callback: GAP_EVT_DISCONNECT, conidx:%d, reason:0x%02X\r\n", event->param.disconnect.conidx,
                                                                                     event->param.disconnect.reason);
             app_ble_start_advertising(0);
+#if OTA_CONTROL
+            BLE_Conn_state = false;
+            standby_start_countdown();
+            sleed_start_countdown();
+#endif
         }
         break;
 	
@@ -173,12 +181,24 @@ static uint16_t gap_callback(struct gap_event *event)
         break;
     case GAP_EVT_SMP_ENCRYPT_SUCCESS:
         printf("gap_callback: conidx: %d, GAP_EVT_SMP_ENCRYPT_SUCCESS\r\n", event->param.mtu_ind.conidx);
+        BLE_Conn_state = true;
+#if OTA_CONTROL
+        if(system_prevent_sleep_get() == 0)
+        {
+            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+        }
+        else
+        {
+            standby_stop_countdown();
+            sleed_stop_countdown();
+        }
+#endif
         break;
     
     case GAP_EVT_SMP_BOND_SUCCESS:
         printf("gap_callback: conidx: %d, GAP_EVT_SMP_BOND_SUCCESS\r\n", event->param.mtu_ind.conidx);
-
 #if OTA_CONTROL
+        BLE_Conn_state = true;
         if(system_prevent_sleep_get() == 0)
         {
             system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
@@ -326,6 +346,12 @@ void app_ble_init(void)
 
 void app_ble_start_advertising(uint8_t adv_chn)
 {
+
+uint8_t bt_addr[] = {0x32, 0x32, 0x32, 0x32, 0x32, 0x32};
+uint8_t id_length = 5;
+uint8_t rand_num[4];
+uint8_t hex_2_char[] = {'0', '1', '2','3', '4', '5','6', '7', '8','9', 'a', 'b','c', 'd', 'e', 'f'};
+
     if (adv_chn < APP_BLE_ADV_CHN_MAX) {
         if (adv[adv_chn] == NULL) {
             struct gap_adv_param adv_param;
@@ -348,6 +374,17 @@ void app_ble_start_advertising(uint8_t adv_chn)
 //            adv_data[20] = ble_static_addr[2];
 //            adv_data[21] = ble_static_addr[1];
 //            adv_data[22] = ble_static_addr[0];
+
+            system_get_unique_ID(bt_addr, &id_length);
+            rand_num[0] = hex_2_char[(bt_addr[1]&0xf0) >> 4];
+            rand_num[1] = hex_2_char[(bt_addr[1]&0x0f)];
+            rand_num[2] = hex_2_char[(bt_addr[0]&0xf0) >> 4];
+            rand_num[3] = hex_2_char[(bt_addr[0]&0x0f)];
+
+            adv_data[11] = rand_num[0];
+            adv_data[12] = rand_num[1];
+            adv_data[13] = rand_num[2];
+            adv_data[14] = rand_num[3];
 
             gap_adv_set_adv_data(adv[adv_chn], adv_data, sizeof(adv_data));
             gap_adv_set_scan_rsp(adv[adv_chn], adv_scan_rsp_data, sizeof(adv_scan_rsp_data));
@@ -412,3 +449,9 @@ void app_ble_conn_stop(void)
 {
     gap_conn_stop();
 }
+#if OTA_CONTROL
+int app_ble_conn_state(void)
+{
+    return gap_get_connect_num();
+}
+#endif

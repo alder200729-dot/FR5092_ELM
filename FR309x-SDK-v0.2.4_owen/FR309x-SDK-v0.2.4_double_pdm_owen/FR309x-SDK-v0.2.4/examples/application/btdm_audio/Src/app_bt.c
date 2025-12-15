@@ -1669,7 +1669,9 @@ void app_bt_init(void)
     uint8_t index = 0;
     uint8_t rand_num[4];
     uint8_t hex_2_char[] = {'0', '1', '2','3', '4', '5','6', '7', '8','9', 'a', 'b','c', 'd', 'e', 'f'};
-
+    uint8_t bt_addr[] = {0x32, 0x32, 0x32, 0x32, 0x32, 0x32};
+    uint8_t id_length = 5;
+    
 #if BTDM_STACK_ENABLE_HF
     hf_channel = btdm_malloc(sizeof(HfChannel) * NUM_BT_DEVICES);
 #endif
@@ -1706,10 +1708,15 @@ void app_bt_init(void)
                                         ((BLP_MASTER_SLAVE_SWITCH|BLP_SNIFF_MODE)&(~BLP_MASK)));
 #if BT_ADDR_RANDOM_ENABLE                                        
     if(flashdb_get(FDB_KEY_RANDOM_SEED, (void *)&rand_num[0], 4) != 0){
-        default_name[9] = hex_2_char[(rand_num[1]&0xf0) >> 4];
-        default_name[10] = hex_2_char[(rand_num[1]&0x0f)];
-        default_name[11] = hex_2_char[(rand_num[0]&0xf0) >> 4];
-        default_name[12] = hex_2_char[(rand_num[0]&0x0f)];
+        system_get_unique_ID(bt_addr, &id_length);
+        default_name[9] = hex_2_char[(bt_addr[1]&0xf0) >> 4];
+        default_name[10] = hex_2_char[(bt_addr[1]&0x0f)];
+        default_name[11] = hex_2_char[(bt_addr[0]&0xf0) >> 4];
+        default_name[12] = hex_2_char[(bt_addr[0]&0x0f)];
+        // default_name[9] = (rand_num[1]&0xf0) >> 4;
+        // default_name[10] = (rand_num[1]&0x0f);
+        // default_name[11] = (rand_num[0]&0xf0) >> 4;
+        // default_name[12] = (rand_num[0]&0x0f);
     }
 #endif
 
