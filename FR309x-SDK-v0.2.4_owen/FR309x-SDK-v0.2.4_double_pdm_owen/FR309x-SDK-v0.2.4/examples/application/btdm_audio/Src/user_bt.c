@@ -21,6 +21,7 @@ uint8_t enable_audio_transfer = 0;
 uint8_t voice_phone_data[120];
 uint8_t voice_headset_data[120];
 
+extern recorder_flag;
 struct sco_data_t {
     struct co_list_hdr hdr;
     void *arg;
@@ -1389,6 +1390,7 @@ void bt_update_conn_status(uint8_t event, void *chan, const void *param)
             user_bt_env.dev[dev_index].conFlags &= ~LINK_STATUS_SPP_CONNECTED;
 
 #if defined(DEVICE_SLEEP) && defined(BLE_AGREEMENT)
+            recorder_flag = true;
             sleed_start_countdown();
 #endif
         }    

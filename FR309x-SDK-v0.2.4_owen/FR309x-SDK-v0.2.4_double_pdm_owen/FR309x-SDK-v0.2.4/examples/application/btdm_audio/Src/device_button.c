@@ -19,6 +19,7 @@
 #if LED_CONTROL
 #include"app_event_led.h"
 #endif
+extern recorder_flag;
 
 #define BUTTON_DEBUG(fmt,arg...)   printf("[BUTTON]"fmt,##arg)
 
@@ -486,7 +487,7 @@ static void button_anti_shake_timeout_handler( TimerHandle_t xTimer )
 
 void button_event_handler(void * param)
 {             
-    static bool recorder_flg = true;
+    static bool recorder_flag_t = true;
 	struct button_msg_t *button_msg;
 	const char *button_type_str[] = {
 										"BUTTON_PRESSED",
@@ -526,29 +527,43 @@ void button_event_handler(void * param)
             case BUTTON_SHORT_PRESSED:
                 if(xTimerFlag)// Check the shutdown status of the equipment
                 {
+                    recorder_flag = true;// recorder flag reset
                     bt_pairing();
                     app_ble_start_advertising(0);
                     sleed_start_countdown();
 #if LED_CONTROL
                     led_timer_start();
 #endif
+#if ADC_BATTERY_CONVERSION
+                    adc_timer_start();
+#endif
                     pmu_set_pin_value(PMU_PIN_5, 0); 
                     printf("power on\r\n");
+
+                    if(PMU_Battery_get_charge_state())
+                    {
+                        LED_Set_Parameters(LED_CHARGE_ON);
+                    }
+                    else
+                    {
+                        LED_Set_Parameters(LED_RECORDER_OFF);
+                    }
 
                     break;
                 }
 
-                if(recorder_flg)
+                if(recorder_flag_t)
                 {
 
 #if 1
-                    if(app_audio_getrecoder_state())
+                    if(app_audio_getrecoder_state() || !app_event_get_record_state() || app_ble_conn_state())
                     {
                         printf("Record NAK\r\n");
                     }
                     else
                     {
-                        recorder_flg = false;
+                        recorder_flag_t = false;
+                        recorder_flag = false;// recorder flag reset
 #if DEVICE_SLEEP
                         // Before starting the recording, check if it is in sleep mode. If so, wake it up
                         if(system_prevent_sleep_get() == 0)
@@ -560,6 +575,7 @@ void button_event_handler(void * param)
                             printf("ACK sleep Wakeup \r\n");
                         }
                         standby_stop_countdown();
+                        sleed_stop_countdown();
 #endif
 #if LED_CONTROL
                         // Notify LED task to start LED indication
@@ -590,7 +606,7 @@ void button_event_handler(void * param)
                         {
 
                             printf("Start send data to SPP\r\n");
-                            recorder_flg = true;
+                            recorder_flag_t = true;
                             recoder_stop();
 
                             uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
@@ -602,6 +618,8 @@ void button_event_handler(void * param)
                         }
                         else
                         {
+                            recorder_flag_t = true;
+                            recorder_flag = true;// recorder flag reset
 #if DEVICE_SLEEP
                             standby_start_countdown();
                             sleed_start_countdown();
@@ -621,7 +639,8 @@ void button_event_handler(void * param)
                     }
                     else
                     {
-                            recorder_flg = true;
+                            recorder_flag_t = true;
+                            recorder_flag = true;// recorder flag reset
                             recoder_stop();
 #if DEVICE_SLEEP
                             standby_start_countdown();
@@ -644,7 +663,13 @@ void button_event_handler(void * param)
                 break;
             case BUTTON_MULTI_PRESSED:
                 {
-                    if(app_event_get_record_state())
+                    if(app_ble_conn_state())
+                    {
+                        printf("BLE to connect state\r\n");
+                        break;
+                    }
+
+                    if(app_event_get_record_state() && user_bt_get_state(0) == 3)
                     {
                         if(system_prevent_sleep_get() == 0)
                         {
@@ -654,7 +679,12 @@ void button_event_handler(void * param)
                             vTaskDelay(100);
                             printf("sleep Wakeup \r\n");
                         }
+                        else
+                        {
+                            standby_stop_countdown();
+                        }
 
+                        recorder_flag = false;// recorder flag reset
                         nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
 
                         uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
@@ -664,6 +694,10 @@ void button_event_handler(void * param)
                         spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
                                 ,&header, sizeof(header));
                         printf("BUTTON MULTI PRESSED\r\n");
+                    }
+                    else
+                    {
+                        printf("SPP no connected\r\n");
                     }
                 }
                 break;
@@ -680,15 +714,29 @@ void button_event_handler(void * param)
             case BUTTON_LONG_LONG_PRESSED:
                 if(!xTimerFlag)
                 {
-                    app_ble_stop_advertising(0);
-                    spp_disconnect(user_bt_env.dev[user_bt_env.last_active_index].spp_dev);
-                    bt_exit_pairing();
 #if LED_CONTROL
                     led_timer_stop();
+                    LED_Set_Parameters(LED_STATE_OFF);
+                    app_event_task_led();
 #endif
+
 #if ADC_BATTERY_CONVERSION
                     adc_timer_stop();
 #endif
+
+                    app_ble_stop_advertising(0);
+                    if(user_bt_get_state(0) == 3)
+                    {
+                        spp_disconnect(user_bt_env.dev[user_bt_env.last_active_index].spp_dev);
+                    }
+
+                    if(app_audio_getrecoder_state())
+                    {
+                        recoder_stop();
+                    }
+
+                    bt_exit_pairing();
+
                     printf("power off\r\n");
                 }
 

@@ -34,6 +34,7 @@ uint16_t CH_Data[10];
 #define BATTERY_MIN_VOLTAGE 3.0
 xTimerHandle adc_state_timer;
 float current_battery = 0.0;
+#define read_analog_status()    ool_read(PMU_REG_ANA_STATUS)
 
 float get_battery_percentage(float battery_voltage) {
     // 限制电压在最大最小电压范围内
@@ -212,7 +213,19 @@ void adc_demo(enum_ADC_Demo_t fe_demo)
             // printf("444444 VBAT = %f \r\n", get_battery_voltage(adc_get_channel_data(0)));
 
             printf("valid_status = %d \r\n",  adc_get_channel_valid_status(0));
-            current_battery = get_battery_percentage(get_battery_voltage(adc_get_channel_data(0)));
+            if (read_analog_status() & PMU_BATFULL_STATUS_BIT)
+            {
+               current_battery = 100;
+            //    if(user_bt_get_state(0) == 0 && app_event_get_record_state() && PMU_Battery_get_charge_state())
+            //    {
+            //       sleed_start_countdown();
+            //    }
+
+            }
+            else
+            {
+                current_battery = get_battery_percentage(get_battery_voltage(adc_get_channel_data(0)));
+            }
             printf("VBAT = %f \r\n", current_battery);
         }break;        
     }

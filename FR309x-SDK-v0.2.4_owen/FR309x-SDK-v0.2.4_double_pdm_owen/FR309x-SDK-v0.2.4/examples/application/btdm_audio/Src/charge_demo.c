@@ -17,6 +17,9 @@
 #if GHARGE_CONTROL
 #include "app_event_led.h"
 #endif
+#include "app_task.h"
+extern xTimerFlag;
+extern recorder_flag;
 
 #define read_analog_status()    ool_read(PMU_REG_ANA_STATUS)
 
@@ -35,7 +38,7 @@ void charge_demo(void)
     uint32_t timeout_count = 1000;
     
     /* enable charge function, and set charge current & voltage. */
-    pmu_charge_enable(PMU_CHG_CUR_204mA, PMU_CHG_END_VOL_4_3);
+    pmu_charge_enable(PMU_CHG_CUR_204mA, PMU_CHG_END_VOL_4_1);
     
     while(timeout_count)
     {
@@ -74,6 +77,17 @@ void charge_demo(void)
     // while(1);
 }
 
+void app_event_task_bt(void)
+{
+    struct app_task_event *event;
+
+    event = app_task_event_alloc(APP_TASK_BT_PAIRING, 0, false);
+    if ( event )
+    {
+        app_task_event_post( event, false );
+    }
+}
+
 void PMU_Charge_Monitor_IRQHandler(void)
 {
     if (read_analog_status() & PMU_CHG_ACOK_STATUS_BIT)
@@ -86,6 +100,22 @@ void PMU_Charge_Monitor_IRQHandler(void)
         /* Check that the battery is full */
         pmu_battery_full_monitor_en(PMU_BATTERY_FULL);
 
+        if(xTimerFlag)// Check the shutdown status of the equipment
+        {
+            recorder_flag = true;// recorder flag reset
+            app_event_task_bt();
+            app_ble_start_advertising(0);
+#if LED_CONTROL
+            led_timer_start();
+#endif
+#if ADC_BATTERY_CONVERSION
+            adc_timer_start();
+#endif
+            pmu_set_pin_value(PMU_PIN_5, 0); 
+            printf("power on\r\n");
+            
+        }
+
 #if GHARGE_CONTROL
         charge_detection = true;
 
@@ -95,7 +125,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
             printf("sleep Wakeup \r\n");
         }
 #if LED_CONTROL
-        if(app_audio_getrecoder_state())
+        if(!app_event_get_record_state())
         {
             LED_Set_Parameters(LED_RECORDER_ON);
         }
@@ -108,6 +138,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
         sleed_stop_countdown();
         //led_timer_start();
 #endif
+
     }
     else
     {
@@ -119,19 +150,19 @@ void PMU_Charge_Monitor_IRQHandler(void)
 #if GHARGE_CONTROL
         charge_detection = false;
 
-        if(system_prevent_sleep_get() != 0)
+        if(system_prevent_sleep_get() != 0 && app_event_get_record_state())
         {
             if(user_bt_get_state(0) == 0)
             {
                 sleed_start_countdown();
-                printf("spp at connect cancel Sleep %d\r\n",user_bt_get_state(0));
+                printf("spp disconnect start Sleep %d\r\n",user_bt_get_state(0));
             }
             standby_start_countdown();
             printf("start standby and sleep countdown\r\n");
         }
 
 #if LED_CONTROL
-        if(app_audio_getrecoder_state())
+        if(!app_event_get_record_state())
         {
             LED_Set_Parameters(LED_RECORDER_ON);
         }

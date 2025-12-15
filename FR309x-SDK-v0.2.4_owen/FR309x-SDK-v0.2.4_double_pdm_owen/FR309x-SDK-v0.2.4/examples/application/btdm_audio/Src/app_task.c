@@ -91,6 +91,11 @@ static void app_task_event_handler(void)
                 }
                 break;  
 #endif
+            case APP_TASK_BT_PAIRING:
+                {
+                    bt_pairing();
+                }
+                break;
             default:
                 break;
         }

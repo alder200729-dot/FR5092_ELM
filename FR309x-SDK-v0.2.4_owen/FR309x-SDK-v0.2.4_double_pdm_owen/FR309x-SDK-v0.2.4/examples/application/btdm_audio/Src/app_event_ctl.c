@@ -690,7 +690,7 @@ static void app_event_sleed_timer_handler( TimerHandle_t xTimer)
 void sleed_start_countdown(void)
 {
 #if GHARGE_CONTROL
-    if(PMU_Battery_get_charge_state())
+    if(PMU_Battery_get_charge_state() && adc_get_current_battery() < 100 || app_ble_conn_state())
     {
         printf("charge state ,not enter sleep countdown\r\n");
         return;
@@ -717,7 +717,7 @@ static void app_event_standby_timer_handler( TimerHandle_t xTimer)
 void standby_start_countdown(void)
 {
 #if GHARGE_CONTROL
-    if(PMU_Battery_get_charge_state())
+    if(PMU_Battery_get_charge_state() || adc_get_current_battery() < 100 || app_ble_conn_state())
     {
         printf("charge state ,not enter standby countdown\r\n");
         return;

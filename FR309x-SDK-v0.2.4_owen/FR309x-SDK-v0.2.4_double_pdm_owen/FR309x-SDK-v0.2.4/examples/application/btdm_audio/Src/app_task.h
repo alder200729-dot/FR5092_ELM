@@ -26,6 +26,7 @@
 #if ADC_BATTERY_CONVERSION
 #define APP_TASK_EVENT_BATTERY          0x0A
 #endif
+#define APP_TASK_BT_PAIRING             0x0B
 struct app_task_event {
     struct co_list_hdr hdr;
     
