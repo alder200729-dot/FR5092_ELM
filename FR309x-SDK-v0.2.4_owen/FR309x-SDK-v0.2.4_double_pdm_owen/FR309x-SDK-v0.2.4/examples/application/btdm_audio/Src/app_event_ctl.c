@@ -79,8 +79,10 @@ uint32_t swap_uint32(uint32_t val)
   * @brief  FLASH_PAGE_SIZE
   */
 #define FLASH_PAGE_SIZE   0x1000
- uint32_t data_address = 0x000100;//读取开始地址;
- char ExternAppData[3];
+uint32_t data_address = 0x000100;//读取开始地址;
+char ExternAppData[3];
+#define MAX_RECORDINGS 5
+#define ADDR_SIZE 10
 
  NorFlashOpMode nor_flash_addr = {
     .nor_flash_read  = 0x000100,
@@ -89,6 +91,18 @@ uint32_t swap_uint32(uint32_t val)
     .nor_flash_RecordWrite = 0x000100,
 };//读写地址初始化;
 
+ NorFlashOpMode nor_flash_addr1[5] = {0};
+
+void init_addresses() 
+{
+    for (size_t i = 0; i < MAX_RECORDINGS; i++) 
+    {
+        nor_flash_addr1[i].nor_flash_read = 0;
+        nor_flash_addr1[i].nor_flash_write = 0;
+        nor_flash_addr1[i].nor_flash_end = 0;
+        nor_flash_addr1[i].nor_flash_RecordWrite = 0;
+    }
+}
 
 spp_SnData_t SN_DATA = {
     .QIF_data = {'Q','I','F',':','0','0','0','0','0','0','0','0','0','0','0','0','1','1','1','1'}
@@ -182,7 +196,7 @@ int app_event_flash_read(void *array, uint16_t max_size, uint16_t *real_size, ui
 {
 
     IC_W25Qxx_Read_Quad_Output((uint8_t *)array, nor_flash_addr.nor_flash_read, max_size);
-    printf("\r\naddress %06x \r\n",nor_flash_addr.nor_flash_read);
+    // printf("\r\naddress %06x \r\n",nor_flash_addr.nor_flash_read);
     nor_flash_addr.nor_flash_read += max_size;
     if (nor_flash_addr.nor_flash_read >= FLASH_TOTAL_SIZE) {
         nor_flash_addr.nor_flash_read = FLASH_BASE_ADDR;  // Flash Address rollback
@@ -194,12 +208,27 @@ int app_event_flash_read(void *array, uint16_t max_size, uint16_t *real_size, ui
 
 uint32_t app_event_flashaddr_difference(void)
 {
-    if(nor_flash_addr.nor_flash_RecordWrite >= nor_flash_addr.nor_flash_end)
+    for (size_t i = 0; i < MAX_RECORDINGS; i++)
     {
-        return 0;
-    }
+        if(nor_flash_addr1[i].nor_flash_RecordWrite != 0)
+        {
+            if(nor_flash_addr1[i].nor_flash_RecordWrite >= nor_flash_addr1[i].nor_flash_end)
+            {
+                return 0;
+            }
+            nor_flash_addr.nor_flash_read = nor_flash_addr1[i].nor_flash_RecordWrite;
+            nor_flash_addr.nor_flash_end = nor_flash_addr1[i].nor_flash_end;
+            return nor_flash_addr1[i].nor_flash_end - nor_flash_addr1[i].nor_flash_RecordWrite;
+        }
 
-    return nor_flash_addr.nor_flash_end - nor_flash_addr.nor_flash_RecordWrite;
+    };
+
+    // if(nor_flash_addr.nor_flash_RecordWrite >= nor_flash_addr.nor_flash_end)
+    // {
+    //     return 0;
+    // }
+
+    // return nor_flash_addr.nor_flash_end - nor_flash_addr.nor_flash_RecordWrite;
 }
 
 uint32_t app_event_dataRound(uint32_t value)
@@ -270,6 +299,27 @@ void event_flash_libm_delete(void)
     fdb_err_t err;
     err = flashdb_del(FDB_KEY_LIBMO_BASE);
     printf("flash delete state %d\r\n",err);
+}
+
+void event_send_recoder_Stopped(void)
+{
+    uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+    char header[header_size];
+    snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+    
+    vTaskDelay(50);
+    spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+            ,&header, sizeof(header));
+}
+
+void remove_address_by_index(size_t index) {
+    if (index < MAX_RECORDINGS) 
+    {
+        nor_flash_addr1[index].nor_flash_read = 0;
+        nor_flash_addr1[index].nor_flash_write = 0;
+        nor_flash_addr1[index].nor_flash_end = 0;
+        nor_flash_addr1[index].nor_flash_RecordWrite = 0;
+    }
 }
 
 int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len) 
@@ -364,8 +414,6 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         memcpy(DeviceData.pkt_data_A, "ACK", 3);
                         vTaskDelay(100);
                         spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
-                        nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
-                        nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
 
 #if DEVICE_SLEEP
                         // Before starting the recording, check if it is in sleep mode. If so, wake it up
@@ -388,6 +436,8 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         LED_Set_Parameters(LED_RECORDER_ON);
 #endif
                         recoder_start(0, NULL, NULL);
+                        nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
+                        nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
                     }
                 }
                 else
@@ -396,20 +446,37 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         if(app_audio_getrecoder_state())
                         {
                             printf("recoder stop %d %C \r\n",AppData[4],AppData[2]);
+
+                            if(nor_flash_addr1[4].nor_flash_RecordWrite != 0)
+                            {
+                                remove_address_by_index(0);
+                                for (size_t j = 0; j < MAX_RECORDINGS - 1; j++) {
+                                    nor_flash_addr1[j] = nor_flash_addr1[j + 1];
+                                }
+                                remove_address_by_index(4);
+                            }
+                            for (size_t i = 0; i < MAX_RECORDINGS; i++)
+                            {
+                                if(nor_flash_addr1[i].nor_flash_RecordWrite == 0)
+                                {
+                                    nor_flash_addr1[i].nor_flash_read        =nor_flash_addr.nor_flash_read;
+                                    nor_flash_addr1[i].nor_flash_write       =nor_flash_addr.nor_flash_write;
+                                    nor_flash_addr1[i].nor_flash_end         =nor_flash_addr.nor_flash_end;
+                                    nor_flash_addr1[i].nor_flash_RecordWrite =nor_flash_addr.nor_flash_RecordWrite;
+                                    break;
+                                }
+
+                            };
+
+
                             memcpy(DeviceData.pkt_data_A, "ACK", 3);
                             vTaskDelay(50);
                             spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                             recoder_stop();
                             vTaskDelay(130);
-                            uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
-                            char header[header_size];
-                            snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
-                            
-                            nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_RecordWrite;
-                            vTaskDelay(50);
-                            spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
-                                    ,&header, sizeof(header));
+                            event_send_recoder_Stopped();
                         }
+                            
                         else
                         {
                             vTaskDelay(50);
@@ -493,13 +560,13 @@ int spp_communication_task(void) {
         vTaskDelay(1);
         switch(state) {
             case STATE_IDLE:
-                printf("STATE_IDLE\r\n");
+                // printf("STATE_IDLE\r\n");
                 // 填充缓冲区
                 memset(buffer_t, 0xFF, sizeof(buffer_t));
                 uint8_t ret = app_event_flash_read(buffer_t, sizeof(buffer_t), NULL, NULL);
                 for (int i = 0; i < MAX_PACKET_SIZE_t; i++) {
                     buffer.data[write_pos] = buffer_t[i];
-                    printf("%02x ",buffer.data[write_pos]);
+                    // printf("%02x ",buffer.data[write_pos]);
                     write_pos++;
                 }
                 
@@ -517,7 +584,7 @@ int spp_communication_task(void) {
                 
             case STATE_SENDING:
                 printf("STATE_SENDING\r\n");
-                //vTaskDelay(5);
+                vTaskDelay(50);
                 if(spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer)) == 2) {
                     state = STATE_WAITING_ACK;
                     retry_count = 0;
@@ -619,6 +686,21 @@ int spp_communication_task(void) {
 #endif
 #endif                  
 #endif
+                        if(app_audio_getrecoder_state() == 0)
+                        {
+                            // Delete the address starting from index 1 and move it forward
+                            remove_address_by_index(0);
+                            // Move the subsequent address forward
+                            if(nor_flash_addr1[1].nor_flash_RecordWrite != 0)
+                            {
+                                for (size_t j = 0; j < MAX_RECORDINGS - 1; j++) {
+                                    nor_flash_addr1[j] = nor_flash_addr1[j + 1];
+                                }
+                                remove_address_by_index(4);
+
+                                event_send_recoder_Stopped();
+                            }
+                        }
                         return 0;
                     }
                     recorder_flag = true;
@@ -647,6 +729,26 @@ int spp_communication_task(void) {
 #endif
 #endif                  
 #endif
+
+                    if(app_audio_getrecoder_state() == 0)
+                    {
+                        // Delete the address starting from index 1 and move it forward
+                        remove_address_by_index(0);
+                        // Move the subsequent address forward
+                        if(nor_flash_addr1[1].nor_flash_RecordWrite != 0)
+                        {
+                            for (size_t j = 0; j < MAX_RECORDINGS - 1; j++) {
+                                nor_flash_addr1[j] = nor_flash_addr1[j + 1];
+                            }
+                            remove_address_by_index(4);
+
+                            // for (size_t i = 0; i < MAX_RECORDINGS; i++)
+                            // {
+                            //     printf("RecordWrite2222222222:%12X\r\n",nor_flash_addr1[i].nor_flash_RecordWrite);
+                            // }
+                            event_send_recoder_Stopped();
+                        }
+                    }
                     return 0;
             }
 
@@ -717,7 +819,7 @@ static void app_event_standby_timer_handler( TimerHandle_t xTimer)
 void standby_start_countdown(void)
 {
 #if GHARGE_CONTROL
-    if(PMU_Battery_get_charge_state() || adc_get_current_battery() < 100 || app_ble_conn_state())
+    if(PMU_Battery_get_charge_state() && adc_get_current_battery() < 100 || app_ble_conn_state())
     {
         printf("charge state ,not enter standby countdown\r\n");
         return;
@@ -748,6 +850,7 @@ void bt_pairing(void)
 
 void app_event_init(void)
 {
+    init_addresses();
     sleed_state_timer = xTimerCreate("sleed_state_timer",  10000 , pdFALSE, NULL, app_event_sleed_timer_handler);
     standby_state_timer = xTimerCreate("standby_state_timer",  1000 , pdFALSE, NULL, app_event_standby_timer_handler);
 }

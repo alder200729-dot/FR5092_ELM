@@ -45,20 +45,20 @@ void LED_Effect_Update(LED_Effect_t* led) {
     {
         case LED_STATE_OFF:
         { 
-            pmu_set_pin_value(PMU_PIN_5, 0);    // 关闭红灯
-            pmu_set_pin_value(PMU_PIN_4, 0);    // 关闭蓝灯
+            pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+            pmu_set_pin_value(PMU_PIN_4, 0);    // 打开蓝灯
             vTaskDelay(100);
             pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
             pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
             vTaskDelay(100);
-            pmu_set_pin_value(PMU_PIN_5, 0);    // 关闭红灯
-            pmu_set_pin_value(PMU_PIN_4, 0);    // 关闭蓝灯
+            pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+            pmu_set_pin_value(PMU_PIN_4, 0);    // 打开蓝灯
             vTaskDelay(100);
             pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
             pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
             vTaskDelay(100);
-            pmu_set_pin_value(PMU_PIN_5, 0);    // 关闭红灯
-            pmu_set_pin_value(PMU_PIN_4, 0);    // 关闭蓝灯
+            pmu_set_pin_value(PMU_PIN_5, 0);    // 打开红灯
+            pmu_set_pin_value(PMU_PIN_4, 0);    // 打开蓝灯
             vTaskDelay(100);
             pmu_set_pin_value(PMU_PIN_5, 1);    // 关闭红灯
             pmu_set_pin_value(PMU_PIN_4, 1);    // 关闭蓝灯
