@@ -24,6 +24,10 @@ __attribute__((section("share_mem"))) uint8_t rpmsg_share_mem[SH_MEM_TOTAL_SIZE]
 #error "unsupported platform"
 #endif
 
+#undef assert
+#define assert(expr) RL_ASSERT(expr)
+
+
 static rpmsg_queue_handle queue_sync = NULL;
 static rpmsg_queue_handle queue_async = NULL;
 static struct rpmsg_lite_endpoint *ept_sync = NULL;

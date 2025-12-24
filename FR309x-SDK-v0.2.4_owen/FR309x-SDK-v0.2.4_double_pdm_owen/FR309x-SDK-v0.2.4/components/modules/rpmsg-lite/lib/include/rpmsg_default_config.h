@@ -38,6 +38,8 @@
 #if RL_USE_CUSTOM_CONFIG
 #include "rpmsg_config.h"
 #endif
+#include <stdio.h>
+#include "system_fr30xx.h" 
 
 /*!
  * @addtogroup config
@@ -144,6 +146,12 @@
 //! Default implementation of hang assert function
 static inline void RL_HANG(void)
 {
+
+    printf("\n\n*** ASSERT FAILED ***\n");
+    printf("System resetting now...\n\n");
+    
+    system_dig_reset();
+
     for (;;)
     {
     }
