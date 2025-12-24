@@ -379,9 +379,9 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     current_stat_pack = STATE_WAITING_ACK_READY;
                     memcpy(DeviceData.pkt_data_A, "ACK", 3);
                     memcpy(DeviceData.pkt_data_F, "FILESTART:bFR", 13);
-                    vTaskDelay(50);
+                    vTaskDelay(100);
                     spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
-                    vTaskDelay(50);
+                    vTaskDelay(100);
                     spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_F, 13);
                 }
             }
@@ -470,7 +470,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
 
 
                             memcpy(DeviceData.pkt_data_A, "ACK", 3);
-                            vTaskDelay(50);
+                            vTaskDelay(100);
                             spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                             recoder_stop();
                             vTaskDelay(130);
@@ -479,7 +479,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                             
                         else
                         {
-                            vTaskDelay(50);
+                            vTaskDelay(100);
                             memcpy(DeviceData.pkt_data_A, "NAK", 3);
                             spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                         }
@@ -490,7 +490,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
             if(app_audio_getrecoder_state())
             {
                 memcpy(DeviceData.pkt_data_A, "NAK", 3);
-                vTaskDelay(50);
+                vTaskDelay(100);
                 status = spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                 printf("spp status %d\r\n",status);
             }
@@ -501,7 +501,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                 }
 
                 memcpy(DeviceData.pkt_data_A, "ACK", 3);
-                vTaskDelay(50);
+                vTaskDelay(100);
                 status = spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
                 printf("spp status %d\r\n",status);
 
@@ -530,7 +530,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                 //     printf("%2x ",SN_DATA.QIF_data[i]);
                 // }
                 // printf("\r\n");
-                vTaskDelay(50);
+                vTaskDelay(100);
                 spp_send(SPP_DEV, (uint8_t *)&SN_DATA.QIF_data, sizeof(SN_DATA.QIF_data));
                 
             }
@@ -669,8 +669,6 @@ int spp_communication_task(void) {
                     {
                         recorder_flag = true;
                         spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
-#if DEVICE_SLEEP
-                        standby_start_countdown();
 #if LED_CONTROL
 #if GHARGE_CONTROL
                         if(PMU_Battery_get_charge_state())
@@ -685,7 +683,6 @@ int spp_communication_task(void) {
                             LED_Set_Parameters(LED_RECORDER_OFF);
 #endif
 #endif                  
-#endif
                         if(app_audio_getrecoder_state() == 0)
                         {
                             // Delete the address starting from index 1 and move it forward
@@ -700,6 +697,12 @@ int spp_communication_task(void) {
 
                                 event_send_recoder_Stopped();
                             }
+                            else
+                            {
+#if DEVICE_SLEEP
+                                standby_start_countdown();
+#endif
+                            }
                         }
                         return 0;
                     }
@@ -712,8 +715,6 @@ int spp_communication_task(void) {
                     spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
                     vTaskDelay(100);
                     spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
-#if DEVICE_SLEEP
-                    standby_start_countdown();
 #if LED_CONTROL
 #if GHARGE_CONTROL
                     if(PMU_Battery_get_charge_state())
@@ -728,7 +729,6 @@ int spp_communication_task(void) {
                     LED_Set_Parameters(LED_RECORDER_OFF);
 #endif
 #endif                  
-#endif
 
                     if(app_audio_getrecoder_state() == 0)
                     {
@@ -747,6 +747,12 @@ int spp_communication_task(void) {
                             //     printf("RecordWrite2222222222:%12X\r\n",nor_flash_addr1[i].nor_flash_RecordWrite);
                             // }
                             event_send_recoder_Stopped();
+                        }
+                        else
+                        {
+#if DEVICE_SLEEP
+                            standby_start_countdown();
+#endif
                         }
                     }
                     return 0;
@@ -779,6 +785,9 @@ void app_event_task_sppsend(void)
 // Sleep Timer Handler
 static void app_event_sleed_timer_handler( TimerHandle_t xTimer)
 {
+
+    return;
+
     printf("sleed_start\r\n");
     app_ble_stop_advertising(0);
     bt_exit_pairing();
