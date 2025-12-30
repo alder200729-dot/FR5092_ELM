@@ -7,7 +7,7 @@
  */
  
 /*
- * INCLUDES (°üº¬Í·ÎÄ¼ş)
+ * INCLUDES (åŒ…å«å¤´æ–‡ä»¶)
  */
 #include <stdio.h>
 #include <string.h>
@@ -18,24 +18,35 @@
 #include "simple_gatt_service.h"
 #include "co_log.h"
 
+#if BLE_COMM_PROTOCOL
+#include "app_event_ble.h"
+#endif
 /*
- * MACROS (ºê¶¨Òå)
+ * MACROS (å®å®šä¹‰)
  */
 
 /*
- * CONSTANTS (³£Á¿¶¨Òå)
+ * CONSTANTS (å¸¸é‡å®šä¹‰)
  */
  
 /*
 	user application
 */
+#if BLE_COMM_PROTOCOL
+const uint8_t wrx_service_uuid[16] = {0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a};
+
+#define WRX_NOTIFY_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a 
+#define LOG_NOTIFY_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a
+
+#define WRX_BLE_OTA_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a
+#else
 const uint8_t wrx_service_uuid[16] = {0xa1, 0x11, 0xb9, 0x58, 0x84, 0x17, 0x27, 0x94, 0x57, 0x46, 0xe6, 0xdf, 0xe0, 0x8a, 0x72, 0x75};
 
 #define WRX_NOTIFY_CHAR_UUID 			0xa1, 0x11, 0xb9, 0x58, 0x84, 0x17, 0x27, 0x94, 0x57, 0x46, 0xe6, 0xdf, 0xe1, 0x8a, 0x72, 0x75 
 #define LOG_NOTIFY_CHAR_UUID 			0xb7, 0xe4, 0x44, 0x2e, 0x8e, 0x6a, 0x7f, 0x97, 0xc3, 0x44, 0x4d, 0x8e, 0x10, 0x12, 0x0c, 0x3e
 
 #define WRX_BLE_OTA_CHAR_UUID 			0x35, 0x45, 0x28, 0x45, 0xb4, 0xf5, 0x38, 0x88, 0x2e, 0x48, 0xa9, 0xc8, 0xe3, 0xec, 0x31, 0x43
-
+#endif
 #define WRX_NOTIFY_CHAR_LEN  500
 #define WRX_CHAR3_VALUE_LEN  500
 
@@ -105,30 +116,30 @@ uint8_t sp_char5_value[SP_CHAR5_VALUE_LEN] = {0};
 const uint8_t sp_char5_desc[SP_CHAR5_DESC_LEN] = "Characteristic 5";
 
 /*
- * TYPEDEFS (ÀàĞÍ¶¨Òå)
+ * TYPEDEFS (ç±»å‹å®šä¹‰)
  */
 
 /*
- * GLOBAL VARIABLES (È«¾Ö±äÁ¿)
+ * GLOBAL VARIABLES (å…¨å±€å˜é‡)
  */
 uint8_t sp_svc_id = 0;
 uint8_t sp_conidx = 0;
 
 
 /*
- * LOCAL VARIABLES (±¾µØ±äÁ¿)
+ * LOCAL VARIABLES (æœ¬åœ°å˜é‡)
  */
 static gatt_service_t simple_profile_svc;
 
 /*********************************************************************
  * Profile Attributes - Table
- * Ã¿Ò»Ïî¶¼ÊÇÒ»¸öattributeµÄ¶¨Òå¡£
- * µÚÒ»¸öattributeÎªService µÄµÄ¶¨Òå¡£
- * Ã¿Ò»¸öÌØÕ÷Öµ(characteristic)µÄ¶¨Òå£¬¶¼ÖÁÉÙ°üº¬Èı¸öattributeµÄ¶¨Òå£»
- * 1. ÌØÕ÷ÖµÉùÃ÷(Characteristic Declaration)
- * 2. ÌØÕ÷ÖµµÄÖµ(Characteristic value)
- * 3. ÌØÕ÷ÖµÃèÊö·û(Characteristic description)
- * Èç¹ûÓĞnotification »òÕßindication µÄ¹¦ÄÜ£¬Ôò»á°üº¬ËÄ¸öattributeµÄ¶¨Òå£¬³ıÁËÇ°Ãæ¶¨ÒåµÄÈı¸ö£¬»¹»áÓĞÒ»¸öÌØÕ÷Öµ¿Í»§¶ËÅäÖÃ(client characteristic configuration)¡£
+ * æ¯ä¸€é¡¹éƒ½æ˜¯ä¸€ä¸ªattributeçš„å®šä¹‰ã€‚
+ * ç¬¬ä¸€ä¸ªattributeä¸ºService çš„çš„å®šä¹‰ã€‚
+ * æ¯ä¸€ä¸ªç‰¹å¾å€¼(characteristic)çš„å®šä¹‰ï¼Œéƒ½è‡³å°‘åŒ…å«ä¸‰ä¸ªattributeçš„å®šä¹‰ï¼›
+ * 1. ç‰¹å¾å€¼å£°æ˜(Characteristic Declaration)
+ * 2. ç‰¹å¾å€¼çš„å€¼(Characteristic value)
+ * 3. ç‰¹å¾å€¼æè¿°ç¬¦(Characteristic description)
+ * å¦‚æœæœ‰notification æˆ–è€…indication çš„åŠŸèƒ½ï¼Œåˆ™ä¼šåŒ…å«å››ä¸ªattributeçš„å®šä¹‰ï¼Œé™¤äº†å‰é¢å®šä¹‰çš„ä¸‰ä¸ªï¼Œè¿˜ä¼šæœ‰ä¸€ä¸ªç‰¹å¾å€¼å®¢æˆ·ç«¯é…ç½®(client characteristic configuration)ã€‚
  *
  */
 
@@ -233,14 +244,15 @@ void Send_Data2App_notificate(uint8_t att_idx,uint8_t *p_data, uint16_t len)
 	        enable = 1;
 	    }
 	}
-	//else if(att_idx == SP_IDX_CHAR4_VALUE)
-	//{
-	//    if(sp_char4_ccc[0])
-	//    {
-	//        enable = 1;
-	//    }
-	//}
-
+#if BLE_COMM_PROTOCOL
+	else if(att_idx == SP_IDX_CHAR4_VALUE)
+	{
+	   if(sp_char4_ccc[0])
+	   {
+	       enable = 1;
+	   }
+	}
+#endif
 	if(enable)
 	{
 		struct gatt_send_event ntf;
@@ -272,16 +284,16 @@ void Send_Data2App_notificate(uint8_t att_idx,uint8_t *p_data, uint16_t len)
  * @fn      sp_gatt_read_cb
  *
  * @brief   Simple Profile user application handles read request in this callback.
- *			Ó¦ÓÃ²ãÔÚÕâ¸ö»Øµ÷º¯ÊıÀïÃæ´¦Àí¶ÁµÄÇëÇó¡£
+ *			åº”ç”¨å±‚åœ¨è¿™ä¸ªå›è°ƒå‡½æ•°é‡Œé¢å¤„ç†è¯»çš„è¯·æ±‚ã€‚
  *
  * @param   p_read  - the pointer to read buffer. NOTE: It's just a pointer from lower layer, please create the buffer in application layer.
- *					  Ö¸Ïò¶Á»º³åÇøµÄÖ¸Õë¡£ Çë×¢ÒâÕâÖ»ÊÇÒ»¸öÖ¸Õë£¬ÇëÔÚÓ¦ÓÃ³ÌĞòÖĞ·ÖÅä»º³åÇø. ÎªÊä³öº¯Êı, Òò´ËÎªÖ¸ÕëµÄÖ¸Õë.
+ *					  æŒ‡å‘è¯»ç¼“å†²åŒºçš„æŒ‡é’ˆã€‚ è¯·æ³¨æ„è¿™åªæ˜¯ä¸€ä¸ªæŒ‡é’ˆï¼Œè¯·åœ¨åº”ç”¨ç¨‹åºä¸­åˆ†é…ç¼“å†²åŒº. ä¸ºè¾“å‡ºå‡½æ•°, å› æ­¤ä¸ºæŒ‡é’ˆçš„æŒ‡é’ˆ.
  *          len     - the pointer to the length of read buffer. Application to assign it.
- *                    ¶Á»º³åÇøµÄ³¤¶È£¬ÓÃ»§Ó¦ÓÃ³ÌĞòÈ¥¸øËü¸³Öµ.
+ *                    è¯»ç¼“å†²åŒºçš„é•¿åº¦ï¼Œç”¨æˆ·åº”ç”¨ç¨‹åºå»ç»™å®ƒèµ‹å€¼.
  *          att_idx - index of the attribute value in it's attribute table.
- *					  AttributeµÄÆ«ÒÆÁ¿.
+ *					  Attributeçš„åç§»é‡.
  *
- * @return  ¶ÁÇëÇóµÄ³¤¶È.
+ * @return  è¯»è¯·æ±‚çš„é•¿åº¦.
  */
 static void sp_gatt_read_cb(uint8_t *p_read, uint16_t *len, uint16_t att_idx)
 {
@@ -331,17 +343,17 @@ static void sp_gatt_read_cb(uint8_t *p_read, uint16_t *len, uint16_t att_idx)
  * @fn      sp_gatt_write_cb
  *
  * @brief   Simple Profile user application handles write request in this callback.
- *			Ó¦ÓÃ²ãÔÚÕâ¸ö»Øµ÷º¯ÊıÀïÃæ´¦ÀíĞ´µÄÇëÇó¡£
+ *			åº”ç”¨å±‚åœ¨è¿™ä¸ªå›è°ƒå‡½æ•°é‡Œé¢å¤„ç†å†™çš„è¯·æ±‚ã€‚
  *
  * @param   write_buf   - the buffer for write
- *			              Ğ´²Ù×÷µÄÊı¾İ.
+ *			              å†™æ“ä½œçš„æ•°æ®.
  *					  
  *          len         - the length of write buffer.
- *                        Ğ´»º³åÇøµÄ³¤¶È.
+ *                        å†™ç¼“å†²åŒºçš„é•¿åº¦.
  *          att_idx     - index of the attribute value in it's attribute table.
- *					      AttributeµÄÆ«ÒÆÁ¿.
+ *					      Attributeçš„åç§»é‡.
  *
- * @return  Ğ´ÇëÇóµÄ³¤¶È.
+ * @return  å†™è¯·æ±‚çš„é•¿åº¦.
  */
 static void sp_gatt_write_cb(uint8_t *write_buf, uint16_t len, uint16_t att_idx)
 {
@@ -362,6 +374,16 @@ static void sp_gatt_write_cb(uint8_t *write_buf, uint16_t len, uint16_t att_idx)
 		printf("char1 value recevice \r\n");
 	}	
 		
+#if BLE_COMM_PROTOCOL
+	if(att_idx == SP_IDX_CHAR4_VALUE)
+	{
+		sp_char4_ccc[0] = write_buf[0];
+		sp_char4_ccc[1] = write_buf[1];
+		printf("Char1 ccc: 0x%x 0x%x \r\n", sp_char1_ccc[0], sp_char1_ccc[1]);	
+	}
+	process_received_data(write_buf, len, att_idx); // process received data
+#endif
+
 	uint16_t uuid = BUILD_UINT16( simple_profile_att_table[att_idx].uuid.p_uuid[0], simple_profile_att_table[att_idx].uuid.p_uuid[1] );
 	printf("uuid %x \r\n",uuid);
 	if (uuid == GATT_CLIENT_CHAR_CFG_UUID)
@@ -414,7 +436,7 @@ static uint16_t sp_gatt_msg_handler(struct gatt_msg *p_msg)
  * @fn      sp_gatt_add_service
  *
  * @brief   Simple Profile add GATT service function.
- *			Ìí¼ÓGATT serviceµ½ATTµÄÊı¾İ¿âÀïÃæ¡£
+ *			æ·»åŠ GATT serviceåˆ°ATTçš„æ•°æ®åº“é‡Œé¢ã€‚
  *
  * @param   None. 
  *        

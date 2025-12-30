@@ -262,4 +262,5 @@
 #define GHARGE_CONTROL                    1
 #define ADC_BATTERY_CONVERSION            1
 #define OTA_CONTROL                       1
+#define BLE_COMM_PROTOCOL                 1
 #endif  // _APP_CONFIG_H

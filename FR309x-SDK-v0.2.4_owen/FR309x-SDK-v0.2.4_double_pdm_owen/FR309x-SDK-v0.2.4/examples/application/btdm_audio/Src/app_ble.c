@@ -35,44 +35,10 @@ extern const uint8_t ble_static_addr[];
 
 uint8_t slave_link_conidx;
 static uint8_t adv_data[] = {
-       
-	#if 0
-    /* gatt service information */
-    0x03,                                //length of this AD
-    GAP_ADVTYPE_16BIT_MORE,              //16bit service uuid AD type
-    //0xff, 0xf0,                        //value.service uuid:0xFFF0
-    LO_UINT16(0XFF72),
-    HI_UINT16(0XFF72),
-	#endif
-	
     /* local device name information */
     0x12,                                                                           //length of this AD
     GAP_ADVTYPE_LOCAL_NAME_COMPLETE,                                                //complete name AD type
     'E','L','E','A','i','R','e','c','_','0','0','0','0','_','b','l','e',    //value.local device name 
-
-
-
-
-    // 0x09,                                           // addr mac 
-    // GAP_ADVTYPE_MANUFACTURER_SPECIFIC,
-    // LO_UINT16(0x1671),
-    // HI_UINT16(0x1671),
-    // 0xc2,0x12,0x12,0x12,0x00,0x13,
-
-    // 0x03,   // length of this data
-    // GAP_ADVTYPE_APPEARANCE,
-    // LO_UINT16(0x03c0),
-    // HI_UINT16(0x03c0),	
-
-
-	#if 0
-    // appearance
-    0x03,   // length of this data
-    GAP_ADVTYPE_APPEARANCE,
-    LO_UINT16(GAP_APPEARE_HID_KEYBOARD),
-    HI_UINT16(GAP_APPEARE_HID_KEYBOARD),
-	#endif
-
          
 };
 
@@ -80,7 +46,23 @@ static uint8_t adv_data[] = {
  *  Advertising scan response data, max size is 31 bytes
 */
 static uint8_t adv_scan_rsp_data[] = {
-
+    
+#if BLE_COMM_PROTOCOL
+    /* gatt service information */
+    0x03,                                //length of this AD
+    GAP_ADVTYPE_16BIT_COMPLETE,              //16bit service uuid AD type                      //value.service uuid:0xFFF0
+    LO_UINT16(0X11E9),
+    HI_UINT16(0X11E9),
+    
+    // // 自定义数据
+    0x17, 
+    GAP_ADVTYPE_MANUFACTURER_SPECIFIC, 
+    0xE9, 0x11, 
+    // 设备代码 TKX0154B00A63
+    0x54, 0x4B, 0x58, 0x30, 0x31, 0x35, 0x34, 0x42, 0x30, 0x30, 0x41, 0x36, 0x33,
+    //头盔状态数据 (默认使用 00 00 00 00 00 00 00)
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+#else
 	#if 1
     0x03,   // length of this data
     GAP_ADVTYPE_16BIT_COMPLETE,
@@ -94,6 +76,7 @@ static uint8_t adv_scan_rsp_data[] = {
     GAP_ADVTYPE_POWER_LEVEL,
     0,                          // 0dBm
 	#endif
+#endif
 };
 
 static uint8_t client_id;
@@ -363,8 +346,8 @@ uint8_t hex_2_char[] = {'0', '1', '2','3', '4', '5','6', '7', '8','9', 'a', 'b',
             adv_param.phy_mode = GAPM_PHY_TYPE_LE_1M;
             adv_param.own_addr_type = GAP_ADDR_TYPE_STATIC;    // GAPM_GEN_RSLV_ADDR  GAPM_STATIC_ADDR
             
-            adv_param.adv_intv_min = 1600;
-            adv_param.adv_intv_max = 1600;            
+            adv_param.adv_intv_min = 1600 * 1;
+            adv_param.adv_intv_max = 1600 * 1;            
             adv[adv_chn] = gap_adv_create();
             gap_adv_set_param(adv[adv_chn], &adv_param);
 
