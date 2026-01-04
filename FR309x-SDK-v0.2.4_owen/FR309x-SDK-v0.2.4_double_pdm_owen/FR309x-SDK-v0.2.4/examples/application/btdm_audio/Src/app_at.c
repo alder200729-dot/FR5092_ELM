@@ -648,27 +648,9 @@ static void app_at_recv_cmd_C(uint8_t sub_cmd, uint8_t *data)
                             ,&PREPARE, sizeof(PREPARE));
                 }
 					break;
-                case 'M':{
-                        uint8_t pcm_audio_data2[80];
-                        uint16_t Wire_size = 80;
-                        printf("pcm_audio_data2\r\n");
-                        for (int i = 0; i < 80; i++)
-                        {
-                             pcm_audio_data2[i] =i;
-                            printf("%02x ",pcm_audio_data2[i]);
-                        }
-                        array_save(&pcm_audio_data2,&Wire_size);
-											}				
+                case 'M':
 					break;  
-                case 'V':{
-                        uint8_t pcm_audio_data2[64];
-                        array_load(&pcm_audio_data2,64,NULL,NULL);
-                        printf("pcm_audio_data3333\r\n");
-                        for (int i = 0; i < 64; i++)
-                        {
-                            printf("%02x ",pcm_audio_data2[i]);
-                        }
-                                            }				
+                case 'V':	
                     break;
 #endif
         default:
