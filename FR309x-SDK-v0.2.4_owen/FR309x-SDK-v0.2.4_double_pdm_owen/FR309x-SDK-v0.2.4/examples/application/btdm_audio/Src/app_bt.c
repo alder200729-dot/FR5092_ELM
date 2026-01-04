@@ -1853,6 +1853,6 @@ void app_bt_init(void)
     }
 #endif
     ME_SetAccessibleModeC(BAM_NOT_ACCESSIBLE, &access_mode_nc);
-    ME_SetAccessibleModeNC(BAM_GENERAL_ACCESSIBLE, &access_mode_nc);
+    //  ME_SetAccessibleModeNC(BAM_GENERAL_ACCESSIBLE, &access_mode_nc);
 }
 #endif

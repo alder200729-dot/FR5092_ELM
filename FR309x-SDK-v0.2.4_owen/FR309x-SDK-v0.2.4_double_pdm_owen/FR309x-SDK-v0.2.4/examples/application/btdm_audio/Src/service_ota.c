@@ -7,7 +7,7 @@
  */
  
 /******************************************************************************
- * INCLUDES (°üº¬Í·ÎÄ¼ş)
+ * INCLUDES (ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ä¼ï¿½)
  */
 #include <stdio.h>
 #include <string.h>
@@ -23,37 +23,37 @@
 #include "ota.h"
 
 /******************************************************************************
- * MACROS (ºê¶¨Òå)
+ * MACROS (ï¿½ê¶¨ï¿½ï¿½)
  */
  
 /*****************************************************************************
- * CONSTANTS (³£Á¿¶¨Òå)
+ * CONSTANTS (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)
  */
 
  
 /*****************************************************************************
- * TYPEDEFS (ÀàĞÍ¶¨Òå)
+ * TYPEDEFS (ï¿½ï¿½ï¿½Í¶ï¿½ï¿½ï¿½)
  */
 
 /******************************************************************************
- * LOCAL VARIABLES (¾Ö²¿±äÁ¿)
+ * LOCAL VARIABLES (ï¿½Ö²ï¿½ï¿½ï¿½ï¿½ï¿½)
  */
 static const uint8_t ota_svc_uuid[UUID_SIZE_16] = OTA_SVC_UUID;
 static bool ota_link_ntf_enable = false;
 /******************************************************************************
- * GLOBAL VARIABLES (È«¾Ö±äÁ¿)
+ * GLOBAL VARIABLES (È«ï¿½Ö±ï¿½ï¿½ï¿½)
  */
 uint8_t ota_svc_id = 0;
 
 /******************************************************************************
  * Profile Attributes - Table
- * Ã¿Ò»Ïî¶¼ÊÇÒ»¸öattributeµÄ¶¨Òå¡£
- * µÚÒ»¸öattributeÎªService µÄµÄ¶¨Òå¡£
- * Ã¿Ò»¸öÌØÕ÷Öµ(characteristic)µÄ¶¨Òå£¬¶¼ÖÁÉÙ°üº¬Èı¸öattributeµÄ¶¨Òå£»
- * 1. ÌØÕ÷ÖµÉùÃ÷(Characteristic Declaration)
- * 2. ÌØÕ÷ÖµµÄÖµ(Characteristic value)
- * 3. ÌØÕ÷ÖµÃèÊö·û(Characteristic description)
- * Èç¹ûÓĞnotification »òÕßindication µÄ¹¦ÄÜ£¬Ôò»á°üº¬ËÄ¸öattributeµÄ¶¨Òå£¬³ıÁËÇ°Ãæ¶¨ÒåµÄÈı¸ö£¬»¹»áÓĞÒ»¸öÌØÕ÷Öµ¿Í»§¶ËÅäÖÃ(client characteristic configuration)¡£
+ * Ã¿Ò»ï¿½î¶¼ï¿½ï¿½Ò»ï¿½ï¿½attributeï¿½Ä¶ï¿½ï¿½å¡£
+ * ï¿½ï¿½Ò»ï¿½ï¿½attributeÎªService ï¿½ÄµÄ¶ï¿½ï¿½å¡£
+ * Ã¿Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ(characteristic)ï¿½Ä¶ï¿½ï¿½å£¬ï¿½ï¿½ï¿½ï¿½ï¿½Ù°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½attributeï¿½Ä¶ï¿½ï¿½å£»
+ * 1. ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½(Characteristic Declaration)
+ * 2. ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½Öµ(Characteristic value)
+ * 3. ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½(Characteristic description)
+ * ï¿½ï¿½ï¿½ï¿½ï¿½notification ï¿½ï¿½ï¿½ï¿½indication ï¿½Ä¹ï¿½ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¸ï¿½attributeï¿½Ä¶ï¿½ï¿½å£¬ï¿½ï¿½ï¿½ï¿½Ç°ï¿½æ¶¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½Í»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½(client characteristic configuration)ï¿½ï¿½
  *
  */
 const gatt_attribute_t ota_svc_att_table[OTA_ATT_NB] =
@@ -193,13 +193,21 @@ void ota_gatt_report_notify(uint8_t conidx, uint8_t *p_data, uint16_t len)
         ntf.data_len = len;
         ntf.p_data = p_data;
         gatt_notification(&ntf);
+
+        // æ·»åŠ å”¤é†’ä¼‘çœ çš„ä»£ç 
+        // åœ¨OTAæœåŠ¡åˆå§‹åŒ–æ—¶ï¼Œå¦‚æœç³»ç»Ÿå¤„äºä¼‘çœ çŠ¶æ€ï¼Œåˆ™å”¤é†’ç³»ç»Ÿ
+        if(system_prevent_sleep_get() == 0)
+        {
+            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+            printf("OTA service initialized, system wake up from sleep mode\r\n");
+        }
     }
 }
 /*********************************************************************
  * @fn      ota_gatt_add_service
  *
  * @brief   Ota Profile add GATT service function.
- *          Ìí¼ÓGATT serviceµ½ATTµÄÊı¾İ¿âÀïÃæ¡£
+ *          ï¿½ï¿½ï¿½ï¿½GATT serviceï¿½ï¿½ATTï¿½ï¿½ï¿½ï¿½ï¿½İ¿ï¿½ï¿½ï¿½ï¿½æ¡£
  *
  * @param   None.
  *

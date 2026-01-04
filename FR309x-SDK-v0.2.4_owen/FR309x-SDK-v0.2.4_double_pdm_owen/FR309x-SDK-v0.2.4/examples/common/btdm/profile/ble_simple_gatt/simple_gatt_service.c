@@ -18,6 +18,7 @@
 #include "simple_gatt_service.h"
 #include "co_log.h"
 
+#include "app_config.h"
 #if BLE_COMM_PROTOCOL
 #include "app_event_ble.h"
 #endif

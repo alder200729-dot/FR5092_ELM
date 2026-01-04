@@ -17,6 +17,8 @@
 #include "fr30xx.h"
 #endif
 
+#include "user_bt.h"
+
 #define APP_BLE_ADV_CHN_MAX     2
 bool BLE_Conn_state = false;
 
@@ -151,9 +153,20 @@ static uint16_t gap_callback(struct gap_event *event)
             app_ble_start_advertising(0);
 #if OTA_CONTROL
             BLE_Conn_state = false;
-            standby_start_countdown();
-            sleed_start_countdown();
+            // standby_start_countdown();
+            // sleed_start_countdown();
 #endif
+            if(user_bt_get_state(0) == 3)
+            {
+                spp_disconnect(user_bt_env.dev[user_bt_env.last_active_index].spp_dev);
+            }
+
+            if(app_audio_getrecoder_state())
+            {
+                recoder_stop();
+            }
+
+            bt_exit_pairing();
         }
         break;
 	
@@ -165,33 +178,37 @@ static uint16_t gap_callback(struct gap_event *event)
     case GAP_EVT_SMP_ENCRYPT_SUCCESS:
         printf("gap_callback: conidx: %d, GAP_EVT_SMP_ENCRYPT_SUCCESS\r\n", event->param.mtu_ind.conidx);
         BLE_Conn_state = true;
-#if OTA_CONTROL
-        if(system_prevent_sleep_get() == 0)
-        {
-            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
-        }
-        else
-        {
-            standby_stop_countdown();
-            sleed_stop_countdown();
-        }
-#endif
+// #if OTA_CONTROL
+//         if(system_prevent_sleep_get() == 0)
+//         {
+//             system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+//         }
+//         else
+//         {
+//             bt_pairing();
+//             standby_stop_countdown();
+//             sleed_stop_countdown();
+//         }
+// #endif
+            bt_pairing();
         break;
     
     case GAP_EVT_SMP_BOND_SUCCESS:
         printf("gap_callback: conidx: %d, GAP_EVT_SMP_BOND_SUCCESS\r\n", event->param.mtu_ind.conidx);
-#if OTA_CONTROL
-        BLE_Conn_state = true;
-        if(system_prevent_sleep_get() == 0)
-        {
-            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
-        }
-        else
-        {
-            standby_stop_countdown();
-            sleed_stop_countdown();
-        }
-#endif
+// #if OTA_CONTROL
+//         BLE_Conn_state = true;
+//         if(system_prevent_sleep_get() == 0)
+//         {
+//             system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+//         }
+//         else
+//         {
+//             bt_pairing();
+//             standby_stop_countdown();
+//             sleed_stop_countdown();
+//         }
+// #endif
+           bt_pairing();
 
 #if BLE_PROFILE_ENABLE_ANCS
         gatt_discovery_all_peer_svc(ANCS_AMS_client_id,event->param.connect.conidx);

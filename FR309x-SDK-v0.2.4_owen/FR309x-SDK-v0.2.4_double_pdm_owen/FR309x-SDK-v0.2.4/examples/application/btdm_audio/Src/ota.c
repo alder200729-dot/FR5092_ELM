@@ -21,11 +21,11 @@
 #include "service_ota.h"
 
 /******************************************************************************
- * MACROS (ºê¶¨Òå)
+ * MACROS (å®å®šä¹‰)
  */
 
 /*****************************************************************************
- * CONSTANTS (³£Á¿¶¨Òå)
+ * CONSTANTS (å¸¸é‡å®šä¹‰)
  */
 typedef unsigned int uLong;
 typedef unsigned int uInt;
@@ -38,7 +38,7 @@ typedef Byte Bytef;
 
 #define local static
 /*****************************************************************************
-* TYPEDEFS (ÀàĞÍ¶¨Òå)
+* TYPEDEFS (ç±»å‹å®šä¹‰)
 */
 __PACKED_STRUCT firmware_version
 {
@@ -171,7 +171,7 @@ struct image_info_t
     uint32_t image_tlv_length;    // Hash,signa length
     uint32_t options;
     uint32_t info_crc;
-    uint32_t ota_magic;         // ĞèÒª¸üĞÂ±êÖ¾
+    uint32_t ota_magic;         // éœ€è¦æ›´æ–°æ ‡å¿—
 };
 
 __PACKED_STRUCT otas_send_rsp
@@ -188,26 +188,26 @@ __PACKED_STRUCT source_file_info_t{
 };
 
 /******************************************************************************
- * LOCAL VARIABLES (¾Ö²¿±äÁ¿)
+ * LOCAL VARIABLES (å±€éƒ¨å˜é‡)
  */
 static uint8_t first_loop;
 
 /******************************************************************************
- * GLOBAL VARIABLES (È«¾Ö±äÁ¿)
+ * GLOBAL VARIABLES (å…¨å±€å˜é‡)
  */
 struct app_otas_status_t app_otas_status;
 /******************************************************************************
- * EXTERN VARIABLES (Íâ²¿±äÁ¿)
+ * EXTERN VARIABLES (å¤–éƒ¨å˜é‡)
  */
 extern uint8_t ota_svc_id;
 /******************************************************************************
- * LOCAL FUNCTIONS (±¾µØº¯Êı)
+ * LOCAL FUNCTIONS (æœ¬åœ°å‡½æ•°)
  */
 static uint8_t app_otas_crc_cal(uint32_t firmware_length,uint32_t new_bin_addr,uint32_t crc_data_t);
 uLong ZEXPORT crc32(uLong crc, const Bytef *buf, uInt len);
 uint32_t get_boot_crc(uint32_t imagesize,uint32_t length);
 /******************************************************************************
- * EXTERN FUNCTIONS (Íâ²¿º¯Êı)
+ * EXTERN FUNCTIONS (å¤–éƒ¨å‡½æ•°)
  */
 /*********************************************************************
  * @fn      app_otas_get_storage_address
@@ -225,7 +225,7 @@ uint32_t app_otas_get_storage_address(void)
     uint32_t a_image_tail;
     uint32_t start_address = (512+8)*1024;
     a_image_tail = a_info->image_length + a_info->execute_offset;
-    //flash 4K¶ÔÆë
+    //flash 4Kå¯¹é½
     if((a_image_tail > start_address))
     {
         start_address = (a_image_tail + 0xfff) & 0x0ffff000;
@@ -357,7 +357,7 @@ void app_otas_recv_data(uint8_t conidx,uint8_t *p_data,uint16_t len)
             rsp_data_len += sizeof(struct read_data_rsp) + cmd_hdr->cmd.read_data.length;
             if(rsp_data_len > OTAS_NOTIFY_DATA_SIZE)
             {
-                // Êı¾İÌ«³¤£¬²»ÄÜÍ¨¹ınotify·µ»Ø£¬Í¨Öªclient²ÉÓÃread·½Ê½»ñÈ¡
+                // æ•°æ®å¤ªé•¿ï¼Œä¸èƒ½é€šè¿‡notifyè¿”å›ï¼Œé€šçŸ¥clienté‡‡ç”¨readæ–¹å¼è·å–
                 rsp_data_len = sizeof(struct read_data_rsp) + (OTA_HDR_OPCODE_LEN+OTA_HDR_LENGTH_LEN+OTA_HDR_RESULT_LEN);
             }
             break;
@@ -368,7 +368,7 @@ void app_otas_recv_data(uint8_t conidx,uint8_t *p_data,uint16_t len)
             rsp_data_len += sizeof(struct read_mem_rsp) + cmd_hdr->cmd.read_mem.length;
             if(rsp_data_len > OTAS_NOTIFY_DATA_SIZE)
             {
-                // Êı¾İÌ«³¤£¬²»ÄÜÍ¨¹ınotify·µ»Ø£¬Í¨Öªclient²ÉÓÃread·½Ê½»ñÈ¡
+                // æ•°æ®å¤ªé•¿ï¼Œä¸èƒ½é€šè¿‡notifyè¿”å›ï¼Œé€šçŸ¥clienté‡‡ç”¨readæ–¹å¼è·å–
                 rsp_data_len = sizeof(struct read_data_rsp) + (OTA_HDR_OPCODE_LEN+OTA_HDR_LENGTH_LEN+OTA_HDR_RESULT_LEN);
             }
             break;
@@ -392,20 +392,28 @@ void app_otas_recv_data(uint8_t conidx,uint8_t *p_data,uint16_t len)
         case OTA_CMD_NVDS_TYPE: 
             rsp_hdr->rsp.nvds_type = 0x01;
             break;
-        case OTA_CMD_GET_STR_BASE: //»ñÈ¡´æ´¢µØÖ·
+        case OTA_CMD_GET_STR_BASE: //è·å–å­˜å‚¨åœ°å€
              rsp_hdr->rsp.baseaddr.baseaddr = app_otas_get_storage_address();
             break;
-        case OTA_CMD_READ_FW_VER: //»ñÈ¡°æ±¾ºÅ
+        case OTA_CMD_READ_FW_VER: //è·å–ç‰ˆæœ¬å·
              rsp_hdr->rsp.version.firmware_version = ota_get_current_version();
             break;
-        case OTA_CMD_PAGE_ERASE: //²Á³ı
+        case OTA_CMD_PAGE_ERASE: //æ“¦é™¤
         {
             rsp_hdr->rsp.page_erase.base_address = cmd_hdr->cmd.page_erase.base_address;
             uint32_t new_bin_base = app_otas_get_storage_address();
             printf("erase:%x\r\n",rsp_hdr->rsp.page_erase.base_address);
+
+#if OTA_CONTROL
+            iwdt_Refresh();
+#endif
+
             if(rsp_hdr->rsp.page_erase.base_address < new_bin_base)
             {
                 printf("ota erase addresss fail\r\n");
+#if OTA_CONTROL
+                chip_reset();
+#endif
                 gap_disconnect(conidx);
             }
             else
@@ -414,14 +422,20 @@ void app_otas_recv_data(uint8_t conidx,uint8_t *p_data,uint16_t len)
         break;
         case OTA_CMD_CHIP_ERASE:
             break;
-        case OTA_CMD_WRITE_DATA:  //µ¼ÈëÊı¾İ
+        case OTA_CMD_WRITE_DATA:  //å¯¼å…¥æ•°æ®
         {
             rsp_hdr->rsp.write_data.base_address = cmd_hdr->cmd.write_data.base_address;
             rsp_hdr->rsp.write_data.length = cmd_hdr->cmd.write_data.length;
             printf("write address:%x,%x\r\n",rsp_hdr->rsp.write_data.base_address,rsp_hdr->rsp.write_data.length);
+#if OTA_CONTROL
+            iwdt_Refresh();
+#endif
             if(rsp_hdr->rsp.page_erase.base_address < app_otas_get_storage_address())
             {
                 printf("ota write addresss fail\r\n");
+#if OTA_CONTROL
+                chip_reset();
+#endif
             }
             else
                 app_otas_save_data(rsp_hdr->rsp.write_data.base_address,
@@ -458,7 +472,7 @@ void app_otas_recv_data(uint8_t conidx,uint8_t *p_data,uint16_t len)
                        rsp_hdr->rsp.read_data.length);
             }
             break;
-        case OTA_CMD_REBOOT:  //¸´Î»ÖØÆô
+        case OTA_CMD_REBOOT:  //å¤ä½é‡å¯
         {
             rsp_hdr->result = 0x01;
             printf("reboot:%x,%x,%x\r\n",app_otas_get_storage_address(),cmd_hdr->cmd.fir_crc_data.firmware_length,cmd_hdr->cmd.fir_crc_data.CRC32_data);

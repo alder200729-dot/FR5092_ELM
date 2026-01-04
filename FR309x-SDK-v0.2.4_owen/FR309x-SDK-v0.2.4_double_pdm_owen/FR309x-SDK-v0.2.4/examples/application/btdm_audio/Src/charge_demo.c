@@ -125,14 +125,16 @@ void PMU_Charge_Monitor_IRQHandler(void)
             printf("sleep Wakeup \r\n");
         }
 #if LED_CONTROL
-        if(!app_event_get_record_state())
-        {
-            LED_Set_Parameters(LED_RECORDER_ON);
-        }
-        else
-        {
-            LED_Set_Parameters(LED_CHARGE_ONN);
-        }
+        // if(!app_event_get_record_state())
+        // {
+        //     LED_Set_Parameters(LED_RECORDER_ON);
+        // }
+        // else
+        // {
+        //     LED_Set_Parameters(LED_CHARGE_ONN);
+        // }
+        LED_Set_Parameters(LED_CHARGE_ONN);
+        led_timer_start();
 #endif
         standby_stop_countdown();
         sleed_stop_countdown();
@@ -170,6 +172,7 @@ void PMU_Charge_Monitor_IRQHandler(void)
         {
             LED_Set_Parameters(LED_RECORDER_OFF);
         }
+        led_timer_stop();
 #endif
 #endif
     }

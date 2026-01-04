@@ -717,7 +717,7 @@ int main( void )
 
 #if LED_CONTROL
     app_event_led_init();
-    led_timer_start();
+    // led_timer_start();
 #endif
 
 #if GHARGE_CONTROL

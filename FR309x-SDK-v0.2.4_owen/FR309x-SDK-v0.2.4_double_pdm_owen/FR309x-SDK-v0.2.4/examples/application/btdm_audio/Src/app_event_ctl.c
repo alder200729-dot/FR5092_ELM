@@ -530,7 +530,7 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                 //     printf("%2x ",SN_DATA.QIF_data[i]);
                 // }
                 // printf("\r\n");
-                vTaskDelay(100);
+                vTaskDelay(120);
                 spp_send(SPP_DEV, (uint8_t *)&SN_DATA.QIF_data, sizeof(SN_DATA.QIF_data));
                 
             }
@@ -785,9 +785,6 @@ void app_event_task_sppsend(void)
 // Sleep Timer Handler
 static void app_event_sleed_timer_handler( TimerHandle_t xTimer)
 {
-
-    return;
-
     printf("sleed_start\r\n");
     app_ble_stop_advertising(0);
     bt_exit_pairing();
@@ -800,8 +797,9 @@ static void app_event_sleed_timer_handler( TimerHandle_t xTimer)
 
 void sleed_start_countdown(void)
 {
+        return;//disable sleep function
 #if GHARGE_CONTROL
-    if(PMU_Battery_get_charge_state() && adc_get_current_battery() < 100 || app_ble_conn_state())
+    if(PMU_Battery_get_charge_state() && adc_get_current_battery() < 100 /*|| app_ble_conn_state()*/)
     {
         printf("charge state ,not enter sleep countdown\r\n");
         return;
@@ -828,7 +826,7 @@ static void app_event_standby_timer_handler( TimerHandle_t xTimer)
 void standby_start_countdown(void)
 {
 #if GHARGE_CONTROL
-    if(PMU_Battery_get_charge_state() && adc_get_current_battery() < 100 || app_ble_conn_state())
+    if(PMU_Battery_get_charge_state() && adc_get_current_battery() < 100 /*|| app_ble_conn_state()*/)
     {
         printf("charge state ,not enter standby countdown\r\n");
         return;
