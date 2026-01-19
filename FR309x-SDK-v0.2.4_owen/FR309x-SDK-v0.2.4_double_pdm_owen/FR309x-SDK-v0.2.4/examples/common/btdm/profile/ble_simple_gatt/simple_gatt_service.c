@@ -34,12 +34,12 @@
 	user application
 */
 #if BLE_COMM_PROTOCOL
-const uint8_t wrx_service_uuid[16] = {0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a};
+const uint8_t wrx_service_uuid[16] = {0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x40, 0x2a, 0x82, 0x4a};
 
 #define WRX_NOTIFY_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a 
-#define LOG_NOTIFY_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a
+#define LOG_NOTIFY_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x42, 0x2a, 0x82, 0x4a
 
-#define WRX_BLE_OTA_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x41, 0x2a, 0x82, 0x4a
+#define WRX_BLE_OTA_CHAR_UUID 			0x2b, 0xc5, 0xd5, 0xa5, 0x02, 0x00, 0xb4, 0x9a, 0xe1, 0x11, 0x3a, 0xcf, 0x43, 0x2a, 0x82, 0x4a
 #else
 const uint8_t wrx_service_uuid[16] = {0xa1, 0x11, 0xb9, 0x58, 0x84, 0x17, 0x27, 0x94, 0x57, 0x46, 0xe6, 0xdf, 0xe0, 0x8a, 0x72, 0x75};
 
@@ -163,7 +163,7 @@ const gatt_attribute_t simple_profile_att_table[SP_IDX_NB] =
 	// Characteristic 1 Value                  
 	[SP_IDX_CHAR1_VALUE]                =   {
 												{ UUID_SIZE_16, WRX_NOTIFY_CHAR_UUID },                 /* UUID */
-												GATT_PROP_NOTI | GATT_PROP_WRITE_CMD,									/* Permissions */
+												GATT_PROP_NOTI | GATT_PROP_READ,									/* Permissions */
 												 WRX_NOTIFY_CHAR_LEN,                                         /* Max size of the value */
 												NULL,                                                       /* Value of the attribute */    /* Can assign a buffer here, or can be assigned in the application by user */
 											},	
@@ -185,7 +185,7 @@ const gatt_attribute_t simple_profile_att_table[SP_IDX_NB] =
 	// Characteristic 3 Value
 	[SP_IDX_CHAR3_VALUE]                =   {
 												{ UUID_SIZE_16, LOG_NOTIFY_CHAR_UUID },                 /* UUID */
-												GATT_PROP_NOTI,                                            /* Permissions */
+												GATT_PROP_WRITE_REQ| GATT_PROP_WRITE_CMD,                                            /* Permissions */
 												WRX_CHAR3_VALUE_LEN,                                         /* Max size of the value */
 												NULL,                                                       /* Value of the attribute */    /* Can assign a buffer here, or can be assigned in the application by user */
 											},
@@ -376,7 +376,7 @@ static void sp_gatt_write_cb(uint8_t *write_buf, uint16_t len, uint16_t att_idx)
 	}	
 		
 #if BLE_COMM_PROTOCOL
-	if(att_idx == SP_IDX_CHAR4_VALUE)
+	if(att_idx == SP_IDX_CHAR3_VALUE)
 	{
 		sp_char4_ccc[0] = write_buf[0];
 		sp_char4_ccc[1] = write_buf[1];

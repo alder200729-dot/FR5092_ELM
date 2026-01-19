@@ -39,6 +39,14 @@ typedef struct {
     uint16_t packet_count;  // 接收到的数据包计数
 } rx_state_machine_t;
 
-void process_received_data(uint8_t *write_buf, uint16_t len, uint16_t att_idx);
+// 在文件开头添加设备上报数据结构
+typedef struct {
+    uint32_t system_time;      // BYTE1-4: u32格式系统时间
+    uint32_t helmet_features;  // BYTE5-8: 头盔相关功能
+    uint8_t voice_event;       // BYTE9: 离线语音事件
+} device_report_data_t;
 
+
+void process_received_data(uint8_t *write_buf, uint16_t len, uint16_t att_idx);
+void print_system_time(void);
 #endif

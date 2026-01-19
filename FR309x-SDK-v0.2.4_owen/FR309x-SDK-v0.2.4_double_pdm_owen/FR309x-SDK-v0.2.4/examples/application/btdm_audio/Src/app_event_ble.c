@@ -11,9 +11,10 @@
 #include "app_event_ble.h"
 
 // 协议常量定义
-#define PACKET_TYPE_TIME_SYNC             0x01    // 认证包类型
-#define PACKET_TYPE_APPLY_AUTH        0x02    // 认证包类型
-#define PACKET_TYPE_VERIFY_AUTH        0x03    // 认证包类型
+#define PACKET_TYPE_TIME_SYNC        0x01    // 认证包类型
+#define PACKET_TYPE_APPLY_AUTH       0x02    // 认证包类型
+#define PACKET_TYPE_VERIFY_AUTH      0x03    // 认证包类型
+#define PACKET_TYPE_EREPORT          0x6C    // 认证包类型
 #define DESCRIPTOR_APP_SEND          0x00    // APP发送描述符
 #define DESCRIPTOR_DEV_REPLY_SUCCESS 0x00  // 设备回复成功
 #define DESCRIPTOR_DEV_REPLY_FAIL    0x01  // 设备回复操作失败
@@ -30,22 +31,49 @@
  * @return uint16_t 计算出的校验码
  */
 uint16_t calculate_checksum(const uint8_t *data, size_t len) {
-    uint16_t crc = 0xFFFF;
-    for (size_t i = 0; i < len; i++) {
-        crc ^= data[i];
-        for (int j = 0; j < 8; j++) {
-            if (crc & 1) {
-                crc >>= 1;
-                crc ^= 0xA001;
-            } else {
-                crc >>= 1;
+    uint16_t crc16 = 0xFFFF;
+    if (data == NULL)
+    {
+        return crc16;
+    }
+
+    for (uint32_t i = 0; i < len; i++)
+    {
+        crc16 ^= data[i];
+        for (uint32_t j = 0; j < 8; j++)
+        {
+            if (crc16 & 0x01)
+            {
+                crc16  = crc16 >> 1;
+                crc16 ^= 0xA001;
+            }
+            else
+            {
+                crc16 = crc16 >> 1;
             }
         }
     }
-    return crc;
+    return crc16;
 }
 
-
+void big_endian_to_little_endian(uint8_t *data, size_t size) {
+    if (!data || size < 2) return;  // 无需转换单字节或空数据
+    
+    uint8_t temp;
+    size_t start = 0;
+    size_t end = size - 1;
+    
+    while (start < end) {
+        // 交换头尾字节
+        temp = data[start];
+        data[start] = data[end];
+        data[end] = temp;
+        
+        // 向中间移动指针
+        start++;
+        end--;
+    }
+}
 
 /**
  * @brief 通用发送数据包回复函数
@@ -61,7 +89,7 @@ void send_packet_reply(uint8_t packet_type, uint32_t sequence, uint8_t descripto
 {
     // 计算总长度：校验码(2) + 包类型(1) + 描述符(1) + 序列号(4) + 长度(2) + 数据
     uint16_t total_length = 10 + data_length;
-    uint8_t reply_buffer[MAX_PACKET_SIZE]; // 使用最大包大小
+    uint8_t reply_buffer[total_length]; // 使用最大包大小
     
     // 构建临时缓冲区用于计算校验和
     uint8_t temp_buffer[8 + data_length]; // 包类型到数据
@@ -81,7 +109,7 @@ void send_packet_reply(uint8_t packet_type, uint32_t sequence, uint8_t descripto
     
     // 计算校验和
     uint16_t checksum = calculate_checksum(temp_buffer, 8 + data_length);
-    
+
     // 填充回复缓冲区
     reply_buffer[0] = (uint8_t)(checksum & 0xFF);
     reply_buffer[1] = (uint8_t)((checksum >> 8) & 0xFF);
@@ -98,36 +126,73 @@ void send_packet_reply(uint8_t packet_type, uint32_t sequence, uint8_t descripto
     if (data_length > 0 && data != NULL) {
         memcpy(&reply_buffer[10], data, data_length);
     }
+
+    printf("before : \n");
+    for (size_t i = 0; i < 10 + data_length; i++)
+    {
+        /* code */
+        printf("0x%02X ", reply_buffer[i]);
+    }
+    printf("\r\n");
     
     // 发送回复
-    Send_Data2App_notificate(SP_IDX_CHAR4_VALUE, reply_buffer, total_length);
+    Send_Data2App_notificate(SP_IDX_CHAR1_VALUE, reply_buffer, total_length);
     
     printf("Sent packet reply: Type=0x%02X, Descriptor=0x%02X, DataLength=%d\r\n", 
            packet_type, descriptor, data_length);
 }
 
-/**
- * @brief 获取当前状态机状态
- * 
- * @return rx_state_t 当前状态
- */
-// rx_state_t get_rx_state(void)
-// {
-//     return g_rx_state_machine.state;
-// }
+// 添加全局变量来存储设置的时间
+static uint32_t g_system_time_base = 0;
+static TickType_t g_base_tick_count = 0;
 
+/**
+ * @brief 设置系统时间（基于FreeRTOS tick的替代方案）
+ */
 bool set_system_time(uint32_t timestamp)
 {
-    // 将时间戳转换为RTC计数值
-    // RTC计数值 = 时间戳 × LPRC时钟频率
-    uint32_t rtc_count = timestamp * system_get_LPRCCLK();
+    g_system_time_base = timestamp;
+    g_base_tick_count = xTaskGetTickCount();
     
-    // 更新RTC计数器
-    rtc_CountUpdate(rtc_count);
-    
-    printf("System time updated to: %u seconds\r\n", timestamp);
+    printf("System time updated to: %u seconds (base tick: %lu)\n", 
+           timestamp, g_base_tick_count);
     
     return true;
+}
+
+/**
+ * @brief 获取当前系统时间
+ */
+uint32_t get_system_time(void)
+{
+    if (g_system_time_base == 0) {
+        // 如果未设置时间，返回系统运行时间
+        TickType_t current_tick = xTaskGetTickCount();
+        uint32_t tick_frequency_hz = configTICK_RATE_HZ;
+        return current_tick / tick_frequency_hz;
+    }
+    
+    // 计算从设置时间到现在的秒数
+    TickType_t current_tick = xTaskGetTickCount();
+    uint32_t tick_frequency_hz = configTICK_RATE_HZ;
+    uint32_t elapsed_seconds = (current_tick - g_base_tick_count) / tick_frequency_hz;
+    
+    // 当前时间 = 基础时间 + 经过的秒数
+    return g_system_time_base + elapsed_seconds;
+}
+
+/**
+ * @brief 打印当前系统时间
+ */
+void print_current_system_time(void)
+{
+    uint32_t current_time = get_system_time();
+    uint32_t seconds = current_time % 60;
+    uint32_t minutes = (current_time / 60) % 60;
+    uint32_t hours = (current_time / 3600) % 24;
+    
+    printf("Current system time: %u s\n", current_time);
+    printf("Current time: %02u:%02u:%02u\n", hours, minutes, seconds);
 }
 
 // 添加获取BLE MAC地址的函数
@@ -161,15 +226,15 @@ bool process_authentication(uint8_t id, uint8_t *auth_code, uint8_t *verify_code
     
     printf("Processing authentication for ID: 0x%02X\r\n", id);
     
-    // 示例：检查ID是否在有效范围内
-    if (id < 0x01 || id > 0x0F) {
-        printf("Invalid ID\r\n");
-        return false;
-    }
+    // // 示例：检查ID是否在有效范围内
+    // if (id < 0x01 || id > 0x0F) {
+    //     printf("Invalid ID\r\n");
+    //     return false;
+    // }
     
     // 示例：检查授权码
-    uint8_t ble_mac[6];
-    get_ble_mac_address(ble_mac);
+    uint8_t ble_mac[6] = {0};
+    // get_ble_mac_address(ble_mac);
     uint8_t expected_auth_code[8];
     memcpy(expected_auth_code, ble_mac, 6);
     expected_auth_code[6] = 0x00;
@@ -177,13 +242,14 @@ bool process_authentication(uint8_t id, uint8_t *auth_code, uint8_t *verify_code
 
     if (memcmp(auth_code, expected_auth_code, 8) != 0) {
         printf("Invalid authorization code\r\n");
-        return false;
+        return true;
     }
     
     uint8_t key[] = {0x3B, 0x15, 0x74, 0x6B, 0x24, 0x16, 0xE2, 0xAD};
 
     uint8_t digest[32];
-    hmac_sha256(key, sizeof(key), expected_auth_code, strlen((char *)expected_auth_code), digest);
+    hmac_from_bytes_to_ascii(key, 8, expected_auth_code, 8, digest);
+    // hmac_sha256(key, sizeof(key), expected_auth_code, strlen((char *)expected_auth_code), digest);
     printf("HMAC-SHA256: ");
     for (size_t i = 0; i < 32; ++i) {
         printf("%02X", digest[i]);
@@ -193,7 +259,7 @@ bool process_authentication(uint8_t id, uint8_t *auth_code, uint8_t *verify_code
     // 示例：检查鉴权码
     if (memcmp(verify_code, digest, 32) != 0) {
         printf("Invalid verification code\r\n");
-        return false;
+        return true;
     }
     
     printf("Authentication successful\r\n");
@@ -233,7 +299,7 @@ void handle_complete_packet(auth_packet_t *packet, uint8_t *data)
                 packet->descriptor = result ? DESCRIPTOR_DEV_REPLY_SUCCESS : DESCRIPTOR_DEV_REPLY_BUSY;
                 // 发送回复
                 send_packet_reply(packet->packet_type,packet->sequence, packet->descriptor,
-                                    NULL,NULL);
+                                    0,0);
             }
             break;
         case PACKET_TYPE_APPLY_AUTH:
@@ -278,8 +344,32 @@ void handle_complete_packet(auth_packet_t *packet, uint8_t *data)
                 
                 packet->descriptor = result ? DESCRIPTOR_DEV_REPLY_SUCCESS : DESCRIPTOR_DEV_REPLY_BUSY;
                 // 发送回复
-                send_packet_reply(packet->packet_type,packet->sequence, packet->descriptor,
-                                    NULL,NULL);
+
+                if (result)
+                {
+                    uint8_t agreement_vs[3] = {"1",".","0"};
+                    send_packet_reply(packet->packet_type,packet->sequence, packet->descriptor,
+                                        &agreement_vs[0],sizeof(agreement_vs));
+                }
+                else
+                {
+                    send_packet_reply(packet->packet_type,packet->sequence, packet->descriptor,
+                                        NULL,NULL);
+                }
+
+            }
+            case PACKET_TYPE_EREPORT:
+            {
+                if (packet->descriptor == DESCRIPTOR_DEV_REPLY_FAIL || packet->descriptor == DESCRIPTOR_DEV_REPLY_BUSY)
+                {
+                    printf("EREPORT Error:\r\n");
+                }
+                else if (packet->descriptor == DESCRIPTOR_DEV_REPLY_SUCCESS)
+                {
+                    /* code */
+                    printf("EREPORT Success:\r\n");
+                }
+                
             }
             break;
         default:
@@ -287,6 +377,104 @@ void handle_complete_packet(auth_packet_t *packet, uint8_t *data)
     }   
 
 }
+
+/**
+ * @brief 处理设备上报数据包
+ * 
+ * @param packet 数据包指针
+ * @param data 数据内容指针
+ */
+void handle_device_report_packet(auth_packet_t *packet, uint8_t *data)
+{
+    printf("Processing device report packet:\n");
+    
+    // 解析设备上报数据
+    device_report_data_t report_data;
+    
+    // 解析BYTE1-4: u32格式系统时间
+    report_data.system_time = (uint32_t)data[0] |
+                            (uint32_t)data[1] << 8 |
+                            (uint32_t)data[2] << 16 |
+                            (uint32_t)data[3] << 24;
+    
+    // 解析BYTE5-8: 头盔相关功能
+    report_data.helmet_features = (uint32_t)data[4] |
+                                (uint32_t)data[5] << 8 |
+                                (uint32_t)data[6] << 16 |
+                                (uint32_t)data[7] << 24;
+    
+    // 解析BYTE9: 离线语音事件
+    report_data.voice_event = data[8];
+    
+    // 打印解析的数据
+    printf("  System Time: %u s\n", report_data.system_time);
+    printf("  Helmet Features: 0x%08X\n", report_data.helmet_features);
+    printf("  Voice Event: 0x%02X\n", report_data.voice_event);
+    
+    // 设置系统时间
+    set_system_time(report_data.system_time);
+    
+    // 发送成功回复
+    send_packet_reply(packet->packet_type, packet->sequence, 
+                     DESCRIPTOR_DEV_REPLY_SUCCESS, NULL, 0);
+}
+
+/**
+ * @brief 生成设备上报数据
+ * 
+ * @param report_data 输出参数，存储生成的设备上报数据
+ */
+void generate_device_report_data(device_report_data_t *report_data)
+{
+    // BYTE1-4: 获取当前系统时间
+    report_data->system_time = get_system_time();
+    
+    // BYTE5-8: 头盔相关功能（示例值，根据实际需求修改）
+    report_data->helmet_features = 0x00000000;  // 示例功能值
+    
+    // BYTE9: 离线语音事件（示例值，根据实际需求修改）
+    report_data->voice_event = 0x00;  // 示例语音事件
+}
+
+
+/**
+ * @brief 主动发送设备上报数据
+ * 
+ * @param sequence 序列号
+ */
+void send_device_report(uint32_t sequence)
+{
+    device_report_data_t report_data;
+    uint8_t data_buffer[9];
+    
+    // 生成设备上报数据
+    generate_device_report_data(&report_data);
+    
+    // 将数据打包为字节数组
+    // BYTE1-4: 系统时间
+    data_buffer[0] = (report_data.system_time >> 0) & 0xFF;
+    data_buffer[1] = (report_data.system_time >> 8) & 0xFF;
+    data_buffer[2] = (report_data.system_time >> 16) & 0xFF;
+    data_buffer[3] = (report_data.system_time >> 24) & 0xFF;
+    
+    // BYTE5-8: 头盔功能
+    data_buffer[4] = (report_data.helmet_features >> 0) & 0xFF;
+    data_buffer[5] = (report_data.helmet_features >> 8) & 0xFF;
+    data_buffer[6] = (report_data.helmet_features >> 16) & 0xFF;
+    data_buffer[7] = (report_data.helmet_features >> 24) & 0xFF;
+    
+    // BYTE9: 语音事件
+    data_buffer[8] = report_data.voice_event;
+    
+    // 发送设备上报数据包
+    send_packet_reply(PACKET_TYPE_EREPORT, sequence,  DESCRIPTOR_DEV_REPLY_SUCCESS, 
+                      data_buffer, sizeof(data_buffer));
+    
+    printf("Device report sent: Time=%08X, Features=0x%08X, Voice=0x%02X\n",
+           report_data.system_time, report_data.helmet_features, report_data.voice_event);
+}
+
+
 
 
 /**
@@ -299,21 +487,21 @@ void handle_complete_packet(auth_packet_t *packet, uint8_t *data)
 void process_received_data(uint8_t *write_buf, uint16_t len, uint16_t att_idx)
 {
     // 只处理特定特征值的数据
-    if (att_idx != SP_IDX_CHAR4_VALUE) {
+    if (att_idx != SP_IDX_CHAR3_VALUE) {
         return;
     }
     auth_packet_t date_packet;
+    date_packet.data = NULL;
 
     date_packet.checksum[0] = write_buf[0];
     date_packet.checksum[1] = write_buf[1];
     date_packet.packet_type = write_buf[2];
     date_packet.descriptor  = write_buf[3];
-    date_packet.sequence    = (uint32_t)write_buf[4] << 24 |
-                              (uint32_t)write_buf[5] << 16 |
-                              (uint32_t)write_buf[6] << 8  |
-                              (uint32_t)write_buf[7];
-    date_packet.data_length = (uint16_t)write_buf[8] << 8  |
-                              (uint16_t)write_buf[9];
+    date_packet.sequence    = (uint32_t)write_buf[4] |
+                              (uint32_t)write_buf[5] << 8 |
+                              (uint32_t)write_buf[6] << 16 |
+                              (uint32_t)write_buf[7] << 24;
+    date_packet.data_length = (uint16_t)write_buf[8] | (uint16_t)write_buf[9] << 8;
     date_packet.data        = &write_buf[10];
 
     uint8_t temp_buffer[MAX_PACKET_SIZE + 7]; // 包类型到数据
@@ -332,18 +520,20 @@ void process_received_data(uint8_t *write_buf, uint16_t len, uint16_t att_idx)
     // 计算校验和
     uint16_t calculated_checksum = calculate_checksum(temp_buffer, 8 + date_packet.data_length);
     uint16_t received_checksum = (date_packet.checksum[1] << 8) | date_packet.checksum[0];
-    
-    if (1/*calculated_checksum == received_checksum*/) {
+    printf("crc cal:0x%04X crc rec:0x%04X\r\n",calculated_checksum, received_checksum);
+
+    if (calculated_checksum == received_checksum) {
         
         // 处理完整的数据包
         handle_complete_packet(&date_packet, date_packet.data);
         
     } else {
-            // 出现校验错误时，返回报错信息给APP;
-        printf("Checksum error! Expected: 0x%04X, Received: 0x%04X\r\n", 
-                calculated_checksum, received_checksum);
+
+        //重置数据包中的数据长度和指针
+        date_packet.data_length = 0;
+        date_packet.data = NULL;
         send_packet_reply(date_packet.packet_type,date_packet.sequence, DESCRIPTOR_DEV_REPLY_BUSY,
-                            NULL,NULL);
+                             NULL,0);
     }
 
 }

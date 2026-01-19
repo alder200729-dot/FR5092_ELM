@@ -525,6 +525,10 @@ void button_event_handler(void * param)
                 printf("BUTTON RELEASED\r\n");
                 break;
             case BUTTON_SHORT_PRESSED:
+                {
+                    uint32_t sequence = 0x00000001;
+                    send_device_report(sequence);
+                }
 //                 if(xTimerFlag)// Check the shutdown status of the equipment
 //                 {
 //                     recorder_flag = true;// recorder flag reset
