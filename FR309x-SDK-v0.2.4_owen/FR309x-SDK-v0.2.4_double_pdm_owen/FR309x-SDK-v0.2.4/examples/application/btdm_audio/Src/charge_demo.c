@@ -164,15 +164,17 @@ void PMU_Charge_Monitor_IRQHandler(void)
         }
 
 #if LED_CONTROL
-        if(!app_event_get_record_state())
-        {
-            LED_Set_Parameters(LED_RECORDER_ON);
-        }
-        else
-        {
-            LED_Set_Parameters(LED_RECORDER_OFF);
-        }
+        // if(!app_event_get_record_state())
+        // {
+        //     LED_Set_Parameters(LED_RECORDER_ON);
+        // }
+        // else
+        // {
+        //     LED_Set_Parameters(LED_RECORDER_OFF);
+        // }
         led_timer_stop();
+        LED_Set_Parameters(LED_STATE_OFF);
+        app_event_task_led();
 #endif
 #endif
     }
