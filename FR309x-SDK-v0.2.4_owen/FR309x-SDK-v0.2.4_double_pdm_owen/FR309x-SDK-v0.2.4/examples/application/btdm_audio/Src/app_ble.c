@@ -63,7 +63,7 @@ static uint8_t adv_scan_rsp_data[] = {
     // 设备代码 TKX0154B00A63
     0x54, 0x4B, 0x58, 0x30, 0x31, 0x35, 0x34, 0x42, 0x30, 0x30, 0x41, 0x36, 0x33,
     //头盔状态数据 (默认使用 00 00 00 00 00 00 00)
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02,
 #else
 	#if 1
     0x03,   // length of this data
@@ -386,6 +386,8 @@ uint8_t hex_2_char[] = {'0', '1', '2','3', '4', '5','6', '7', '8','9', 'a', 'b',
             adv_data[13] = rand_num[2];
             adv_data[14] = rand_num[3];
 
+            adv_scan_rsp_data[21] = adc_get_current_battery();
+
             gap_adv_set_adv_data(adv[adv_chn], adv_data, sizeof(adv_data));
             gap_adv_set_scan_rsp(adv[adv_chn], adv_scan_rsp_data, sizeof(adv_scan_rsp_data));
         }
@@ -393,6 +395,12 @@ uint8_t hex_2_char[] = {'0', '1', '2','3', '4', '5','6', '7', '8','9', 'a', 'b',
     }
 }
 
+void app_ble_update_battery(void)
+{
+    //update battery
+    adv_scan_rsp_data[21] = adc_get_current_battery();
+    gap_adv_set_scan_rsp(adv[0], adv_scan_rsp_data, sizeof(adv_scan_rsp_data));
+}
 void app_ble_stop_advertising(uint8_t adv_chn)
 {
     if ((adv_chn < APP_BLE_ADV_CHN_MAX)

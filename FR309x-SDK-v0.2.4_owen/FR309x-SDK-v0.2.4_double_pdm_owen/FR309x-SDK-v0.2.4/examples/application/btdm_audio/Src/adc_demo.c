@@ -18,6 +18,7 @@
 #include "app_task.h"
 #include "driver_adc.h"
 #include "timers.h"
+#include "app_ble.h"
 
 
 uint16_t CH_Data[10];
@@ -268,6 +269,8 @@ void adc_state_update_handler( TimerHandle_t xTimer )
 {
     // adc_demo(ADC_HARDWARE_TRIGGER_1_4_VBAT_LOOP_MODE);
     app_event_task_battery();
+    
+    app_ble_update_battery();
 }
 
 
