@@ -19,4 +19,5 @@ void app_ble_scan_stop(void);
 void app_ble_conn_start(struct gap_ble_addr *addr);
 void app_ble_conn_stop(void);
 
+void app_ble_update_battery(void);
 #endif  // _APP_BLE_H
