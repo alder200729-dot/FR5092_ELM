@@ -19,8 +19,38 @@
 
 #include "user_bt.h"
 
+void app_ble_set_mac_address(uint8_t mac_index);
+void app_ble_stop_advertising(uint8_t adv_chn);
+void link_param_update(void);
+
 #define APP_BLE_ADV_CHN_MAX     2
 bool BLE_Conn_state = false;
+
+// 当前使用的设备索引
+ uint8_t current_device_index = 0;
+ uint8_t current_mac_index = 0;
+
+// 设备代码映射表
+static const uint8_t device_codes[][13] = {
+    //SHE1804W004W8
+    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x57, 0x30, 0x30, 0x34, 0x57, 0x38},
+    //SHE1804F005FM
+    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x46, 0x30, 0x30, 0x35, 0x46, 0x4D},
+    //SHE1804C004QQ
+    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x43, 0x30, 0x30, 0x34, 0x51, 0x51},
+    //SHE1804L006H0
+    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x4C, 0x30, 0x30, 0x36, 0x48, 0x30},
+    //SHE1804W005ZM
+    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x57, 0x30, 0x30, 0x35, 0x5A, 0x4D}
+};
+
+static const uint8_t mac_addresses[][6] = {
+    {0x1A, 0x16, 0x00, 0xF0, 0xC0, 0x50},  // MAC地址1
+    {0xE1, 0x1A, 0x00, 0xF0, 0xC0, 0x50},  // MAC地址2
+    {0xC9, 0x13, 0x00, 0xF0, 0xC0, 0x50},  // MAC地址3
+    {0x13, 0x19, 0x00, 0xF0, 0xC0, 0x50},  // MAC地址4
+    {0x64, 0x1E, 0x00, 0xF0, 0xC0, 0x50}   // MAC地址5
+};
 
 static TimerHandle_t ble_sec_req_timer = NULL;
 #if DEVICE_SLEEP 
@@ -190,7 +220,10 @@ static uint16_t gap_callback(struct gap_event *event)
 //             sleed_stop_countdown();
 //         }
 // #endif
+#if BLE_AGREEMENT
             bt_pairing();
+            link_param_update();
+#endif
         break;
     
     case GAP_EVT_SMP_BOND_SUCCESS:
@@ -208,8 +241,10 @@ static uint16_t gap_callback(struct gap_event *event)
 //             sleed_stop_countdown();
 //         }
 // #endif
-           bt_pairing();
-
+#if BLE_AGREEMENT
+            //bt_pairing();
+            //link_param_update();
+#endif
 #if BLE_PROFILE_ENABLE_ANCS
         gatt_discovery_all_peer_svc(ANCS_AMS_client_id,event->param.connect.conidx);
 #endif
@@ -363,19 +398,19 @@ uint8_t hex_2_char[] = {'0', '1', '2','3', '4', '5','6', '7', '8','9', 'a', 'b',
             adv_param.phy_mode = GAPM_PHY_TYPE_LE_1M;
             adv_param.own_addr_type = GAP_ADDR_TYPE_STATIC;    // GAPM_GEN_RSLV_ADDR  GAPM_STATIC_ADDR
             
-            adv_param.adv_intv_min = 1600 * 1;
-            adv_param.adv_intv_max = 1600 * 1;            
+            adv_param.adv_intv_min = 1600;
+            adv_param.adv_intv_max = 1600;            
             adv[adv_chn] = gap_adv_create();
             gap_adv_set_param(adv[adv_chn], &adv_param);
 
-//            adv_data[17] = ble_static_addr[5];
-//            adv_data[18] = ble_static_addr[4];
-//            adv_data[19] = ble_static_addr[3];
-//            adv_data[20] = ble_static_addr[2];
-//            adv_data[21] = ble_static_addr[1];
-//            adv_data[22] = ble_static_addr[0];
+        //    adv_data[17] = ble_static_addr[5];
+        //    adv_data[18] = ble_static_addr[4];
+        //    adv_data[19] = ble_static_addr[3];
+        //    adv_data[20] = ble_static_addr[2];
+        //    adv_data[21] = ble_static_addr[1];
+        //    adv_data[22] = ble_static_addr[0];
 
-            system_get_unique_ID(bt_addr, &id_length);
+            get_ble_mac_address(bt_addr);
             rand_num[0] = hex_2_char[(bt_addr[1]&0xf0) >> 4];
             rand_num[1] = hex_2_char[(bt_addr[1]&0x0f)];
             rand_num[2] = hex_2_char[(bt_addr[0]&0xf0) >> 4];
@@ -463,3 +498,81 @@ int app_ble_conn_state(void)
     return gap_get_connect_num();
 }
 #endif
+
+void link_param_update(void)
+{
+    gap_link_param_update_req_t req;
+    req.conidx     = 0;        //设备连接handl conidx
+    req.intv_min = 6;       //最小值
+    req.intv_max = 400;      //最大值
+    req.latency  = 0;       //延迟时间
+    req.time_out = 600;     //超时时间
+    gap_param_update_req(&req);
+}
+
+void app_ble_set_mac_address(uint8_t mac_index)
+{   
+    // 停止所有蓝牙活动
+    gap_disconnect(0);
+    // app_ble_conn_stop();
+    // app_ble_scan_stop();
+    app_ble_stop_advertising(0);
+    
+    // 完全重置广播句柄数组
+    for (int i = 0; i < APP_BLE_ADV_CHN_MAX; i++) {
+        // if (adv[i] != NULL) {
+            gap_adv_stop(adv[i]);
+            vTaskDelay(50);
+            adv[i] = NULL;
+        // }
+    }
+
+    vTaskDelay(200);
+    if (mac_index < sizeof(mac_addresses) / sizeof(mac_addresses[0])) {
+        current_mac_index = mac_index;
+        
+        // 设置新的MAC地址
+        struct gap_ble_addr new_addr;
+        new_addr.addr_type = GAP_ADDR_TYPE_STATIC;  // 使用静态地址类型
+        memcpy(new_addr.addr.addr, mac_addresses[current_mac_index], 6);
+        
+        // 使用gap_reset_local_address函数重置本地地址
+        // 这个函数只重置GAP层的地址，不会重启整个协议栈
+        gap_reset_local_address(&new_addr);
+        // app_ble_init();
+    }
+
+    // 重新启动广播
+    app_ble_start_advertising(0);
+    
+    // 打印设置的MAC地址和实际获取的MAC地址
+    uint8_t current_mac[6];
+    get_ble_mac_address(current_mac);
+    printf("MAC address set to index %d: %02X:%02X:%02X:%02X:%02X:%02X\r\n", 
+           current_mac_index,
+           mac_addresses[current_mac_index][5],
+           mac_addresses[current_mac_index][4],
+           mac_addresses[current_mac_index][3],
+           mac_addresses[current_mac_index][2],
+           mac_addresses[current_mac_index][1],
+           mac_addresses[current_mac_index][0]);
+    printf("Actual MAC:  %02X:%02X:%02X:%02X:%02X:%02X\r\n", 
+           current_mac[5], current_mac[4], current_mac[3], 
+           current_mac[2], current_mac[1], current_mac[0]);
+}
+
+void app_ble_set_device(uint8_t device_index)
+{
+    if (device_index < sizeof(device_codes) / sizeof(device_codes[0])) {
+        current_device_index = device_index;
+        
+        // 更新adv_scan_rsp_data数组中的设备代码 - 正确的起始位置是索引8
+        memcpy(&adv_scan_rsp_data[8], device_codes[current_device_index], 13);
+        
+        // 如果广播已启动，更新广播数据
+        if (adv[0] != NULL) {
+            gap_adv_set_scan_rsp(adv[0], adv_scan_rsp_data, sizeof(adv_scan_rsp_data));
+        }
+        printf("Device code set to index %d device_index %d\r\n", current_device_index,device_index);
+    }
+}
