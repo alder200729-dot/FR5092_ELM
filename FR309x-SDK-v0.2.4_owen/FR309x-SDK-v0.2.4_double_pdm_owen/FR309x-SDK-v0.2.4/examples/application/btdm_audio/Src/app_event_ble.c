@@ -234,7 +234,7 @@ bool process_authentication(uint8_t id, uint8_t *auth_code, uint8_t *verify_code
     
     // 示例：检查授权码
     uint8_t ble_mac[6] = {0};
-    // get_ble_mac_address(ble_mac);
+    get_ble_mac_address(ble_mac);
     uint8_t expected_auth_code[8];
     memcpy(expected_auth_code, ble_mac, 6);
     expected_auth_code[6] = 0x00;
@@ -242,6 +242,12 @@ bool process_authentication(uint8_t id, uint8_t *auth_code, uint8_t *verify_code
 
     if (memcmp(auth_code, expected_auth_code, 8) != 0) {
         printf("Invalid authorization code\r\n");
+        for (size_t i = 0; i < 8; i++)
+        {
+            /* code */
+            printf("%02X ", expected_auth_code[i]);
+        }
+        printf("\r\n");
         return true;
     }
     
@@ -340,7 +346,7 @@ void handle_complete_packet(auth_packet_t *packet, uint8_t *data)
                 printf("\r\n");
                 
                 // 处理鉴权
-                bool result = process_authentication(id, auth_code, verify_code);
+                bool result = process_authentication(id, &auth_code, &verify_code);
                 
                 packet->descriptor = result ? DESCRIPTOR_DEV_REPLY_SUCCESS : DESCRIPTOR_DEV_REPLY_BUSY;
                 // 发送回复
@@ -521,7 +527,13 @@ void process_received_data(uint8_t *write_buf, uint16_t len, uint16_t att_idx)
     uint16_t calculated_checksum = calculate_checksum(temp_buffer, 8 + date_packet.data_length);
     uint16_t received_checksum = (date_packet.checksum[1] << 8) | date_packet.checksum[0];
     printf("crc cal:0x%04X crc rec:0x%04X\r\n",calculated_checksum, received_checksum);
-
+    printf("Received data: \n");
+    for (size_t i = 0; i < date_packet.data_length; i++)
+    {
+        /* code */
+        printf("0x%02X ", date_packet.data[i]);
+    }
+    printf("\r\n");
     if (calculated_checksum == received_checksum) {
         
         // 处理完整的数据包
