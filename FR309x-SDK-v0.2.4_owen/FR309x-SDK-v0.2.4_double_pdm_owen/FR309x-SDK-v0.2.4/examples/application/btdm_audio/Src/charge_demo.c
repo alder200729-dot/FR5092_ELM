@@ -19,8 +19,9 @@
 #endif
 #include "app_task.h"
 extern xTimerFlag;
+#if BLE_AGREEMENT
 extern recorder_flag;
-
+#endif
 #define read_analog_status()    ool_read(PMU_REG_ANA_STATUS)
 
 /************************************************************************************
@@ -77,6 +78,7 @@ void charge_demo(void)
     // while(1);
 }
 
+#if BLE_AGREEMENT
 void app_event_task_bt(void)
 {
     struct app_task_event *event;
@@ -87,6 +89,7 @@ void app_event_task_bt(void)
         app_task_event_post( event, false );
     }
 }
+#endif
 
 void PMU_Charge_Monitor_IRQHandler(void)
 {
@@ -102,9 +105,13 @@ void PMU_Charge_Monitor_IRQHandler(void)
 
         if(xTimerFlag)// Check the shutdown status of the equipment
         {
+#if BLE_AGREEMENT
             recorder_flag = true;// recorder flag reset
             app_event_task_bt();
+#endif
+#if BLE_COMM_PROTOCOL
             app_ble_start_advertising(0);
+#endif
 #if LED_CONTROL
             led_timer_start();
 #endif
@@ -136,8 +143,10 @@ void PMU_Charge_Monitor_IRQHandler(void)
         LED_Set_Parameters(LED_CHARGE_ONN);
         led_timer_start();
 #endif
+#if DEVICE_SLEEP
         standby_stop_countdown();
         sleed_stop_countdown();
+#endif
         //led_timer_start();
 #endif
 
