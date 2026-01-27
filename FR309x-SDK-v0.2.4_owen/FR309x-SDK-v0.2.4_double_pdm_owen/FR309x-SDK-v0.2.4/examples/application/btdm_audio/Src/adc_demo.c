@@ -237,6 +237,7 @@ int adc_get_current_battery(void)
     return (int)current_battery;
 }
 
+#if ADC_BATTERY_CONVERSION
 void app_event_task_battery(void)
 {
     struct app_task_event *event;
@@ -252,7 +253,7 @@ void app_event_task_battery_callback(void)
 {
     adc_demo(ADC_HARDWARE_TRIGGER_1_4_VBAT_LOOP_MODE);
 }
-
+#endif
 
 void adc_irq(void)
 {
@@ -268,8 +269,9 @@ void adc_irq(void)
 void adc_state_update_handler( TimerHandle_t xTimer )
 {
     // adc_demo(ADC_HARDWARE_TRIGGER_1_4_VBAT_LOOP_MODE);
+#if ADC_BATTERY_CONVERSION
     app_event_task_battery();
-    
+#endif
     app_ble_update_battery();
 }
 
@@ -277,7 +279,7 @@ void adc_state_update_handler( TimerHandle_t xTimer )
 void adc_timer_start(void)
 {
     // adc_convert_stop();
-    xTimerChangePeriod(adc_state_timer, 120000,0);
+    xTimerChangePeriod(adc_state_timer, 180000,0);
     xTimerStart(adc_state_timer,0);
 }
 
@@ -289,5 +291,5 @@ void adc_timer_stop(void)
 
 void adc_event_init(void)
 {
-     adc_state_timer = xTimerCreate("adc_state_timer", 120000, pdTRUE, NULL, adc_state_update_handler);
+     adc_state_timer = xTimerCreate("adc_state_timer", 180000, pdTRUE, NULL, adc_state_update_handler);
 }
