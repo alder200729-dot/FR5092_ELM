@@ -91,11 +91,13 @@ static void app_task_event_handler(void)
                 }
                 break;  
 #endif
+#if BLE_AGREEMENT
             case APP_TASK_BT_PAIRING:
                 {
                     bt_pairing();
                 }
                 break;
+#endif
             default:
                 break;
         }

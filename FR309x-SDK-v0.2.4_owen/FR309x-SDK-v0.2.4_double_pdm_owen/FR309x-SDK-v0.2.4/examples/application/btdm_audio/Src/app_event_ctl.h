@@ -109,8 +109,8 @@ void sleed_start_countdown(void);
 void sleed_stop_countdown(void);
 void standby_start_countdown(void);
 void standby_stop_countdown(void);
-void bt_pairing(void);
 #endif
+void bt_pairing(void);
 //void app_ble_DmicTimer(void);
 #endif
 int app_event_get_record_state(void);
