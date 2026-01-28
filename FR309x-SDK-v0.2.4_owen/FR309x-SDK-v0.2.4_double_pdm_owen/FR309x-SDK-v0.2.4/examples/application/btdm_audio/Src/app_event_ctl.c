@@ -33,6 +33,7 @@ SppState current_stat_pack = STATE_WAITING_IDLE;
 
 void app_event_task_sppsend(void);
 void app_event_loop_send_date(void);
+bool wait_for_ack(uint32_t timeout_ms);
 
 Individual_struct shared_flags; 
 bool recorder_flag = true;
@@ -142,7 +143,7 @@ BtStatus event_spp_send(SppDev *dev, uint8_t *data, uint16_t datalen)
         // 打印保存的前七个字节（可选）
         printf("Saved data prefix: ");
         for (int i = 0; i < 7; i++) {
-            printf("%02X ", saved_data_prefix[i]);
+            printf("%0c ", saved_data_prefix[i]);
         }
         printf("\n");
     }
@@ -570,10 +571,12 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     printf("%d ",AppData[i]);
                 }
 
-                if (AppData[8] > 9)
+                if (AppData[8] > 10 && AppData[8] < 21)
                 {
-                    app_ble_set_device(AppData[8] - 10);
-                    app_ble_set_mac_address(AppData[8] - 10);
+                    uint8_t mac_address;
+                    app_ble_set_device(AppData[8] - 11);
+                    mac_address = AppData[8] - 11;
+                    flashdb_set(FDB_KEY_MAC_CURRENT,&mac_address,1);
                 }
                 
                 printf("\r\n");
@@ -749,6 +752,13 @@ int spp_communication_task(void) {
                     printf("state %d \r\n",state);
                     if(state == STATE_SENDING)
                     {
+                        event_spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
+                        // 等待ACK确认（200ms超时）
+                        if (wait_for_ack(200)) {
+                            printf("ACK received, sending data_end\r\n");
+                        } else {
+                            printf("Timeout waiting for ACK, sending data_end anyway\r\n");
+                        }  
                         event_spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
 #if LED_CONTROL
 #if GHARGE_CONTROL
@@ -792,7 +802,12 @@ int spp_communication_task(void) {
                     buffer.crc = calc_crc16(buffer.data,MAX_PACKET_SIZE);
                     printf("data tail  crc check %04x \r\n ",buffer.crc);
                     event_spp_send(SPP_DEV, (uint8_t *)&buffer, sizeof(buffer));
-                    vTaskDelay(50);
+                    // 等待ACK确认（500ms超时）
+                    if (wait_for_ack(200)) {
+                        printf("ACK received, sending data_end\r\n");
+                    } else {
+                        printf("Timeout waiting for ACK, sending data_end anyway\r\n");
+                    }                    
                     event_spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
 #if LED_CONTROL
 #if GHARGE_CONTROL
@@ -838,6 +853,25 @@ int spp_communication_task(void) {
             }
 
     }
+}
+
+// 等待ACK的函数
+bool wait_for_ack(uint32_t timeout_ms) 
+{
+    uint32_t timeout_count = 0;
+    const uint32_t max_timeout = timeout_ms / 10; // 转换为50ms的次数
+    
+    while (timeout_count < max_timeout) {
+        vTaskDelay(10);
+        
+        if (strncmp(ExternAppData, "ACK", 3) == 0) {
+            return true;
+        }
+        
+        timeout_count++;
+    }
+    
+    return false;
 }
 
 void app_event_loop_send_date(void)
