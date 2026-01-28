@@ -18,10 +18,13 @@
 #endif
 
 #include "user_bt.h"
+#include "fdb_app.h"
 
 void app_ble_set_mac_address(uint8_t mac_index);
 void app_ble_stop_advertising(uint8_t adv_chn);
 void link_param_update(void);
+void ota_link_param_update(void);
+void app_ble_set_device(uint8_t device_index);
 
 #define APP_BLE_ADV_CHN_MAX     2
 bool BLE_Conn_state = false;
@@ -32,16 +35,26 @@ bool BLE_Conn_state = false;
 
 // 设备代码映射表
 static const uint8_t device_codes[][13] = {
-    //SHE1804W004W8
-    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x57, 0x30, 0x30, 0x34, 0x57, 0x38},
-    //SHE1804F005FM
-    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x46, 0x30, 0x30, 0x35, 0x46, 0x4D},
-    //SHE1804C004QQ
-    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x43, 0x30, 0x30, 0x34, 0x51, 0x51},
-    //SHE1804L006H0
-    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x4C, 0x30, 0x30, 0x36, 0x48, 0x30},
-    //SHE1804W005ZM
-    {0x53, 0x48, 0x45, 0x31, 0x38, 0x30, 0x34, 0x57, 0x30, 0x30, 0x35, 0x5A, 0x4D}
+    //AR12901G00001
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x47, 0x30, 0x30, 0x30, 0x30, 0x31},
+    //AR12901D00002
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x44, 0x30, 0x30, 0x30, 0x30, 0x32},
+    //AR12901F00003
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x46, 0x30, 0x30, 0x30, 0x30, 0x33},
+    //AR12901M00004
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x4D, 0x30, 0x30, 0x30, 0x30, 0x34},
+    //AR12901L00005
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x4C, 0x30, 0x30, 0x30, 0x30, 0x35},
+    //AR12901T00006
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x54, 0x30, 0x30, 0x30, 0x30, 0x36},
+    //AR12901X00007
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x58, 0x30, 0x30, 0x30, 0x30, 0x37},
+    //AR12901P00008
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x50, 0x30, 0x30, 0x30, 0x30, 0x38},
+    //AR12901N00009
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x4E, 0x30, 0x30, 0x30, 0x30, 0x39},
+    //AR12901S0000A
+    {0x41, 0x52, 0x31, 0x32, 0x39, 0x30, 0x31, 0x53, 0x30, 0x30, 0x30, 0x30, 0x41}
 };
 
 static const uint8_t mac_addresses[][6] = {
@@ -77,7 +90,7 @@ static uint8_t adv_data[] = {
 /*
  *  Advertising scan response data, max size is 31 bytes
 */
-static uint8_t adv_scan_rsp_data[] = {
+uint8_t adv_scan_rsp_data[] = {
     
 #if BLE_COMM_PROTOCOL
     /* gatt service information */
@@ -222,7 +235,7 @@ static uint16_t gap_callback(struct gap_event *event)
 // #endif
 #if BLE_AGREEMENT
             bt_pairing();
-            link_param_update();
+            ota_link_param_update();
 #endif
         break;
     
@@ -386,10 +399,13 @@ uint8_t bt_addr[] = {0x32, 0x32, 0x32, 0x32, 0x32, 0x32};
 uint8_t id_length = 5;
 uint8_t rand_num[4];
 uint8_t hex_2_char[] = {'0', '1', '2','3', '4', '5','6', '7', '8','9', 'a', 'b','c', 'd', 'e', 'f'};
-
+uint8_t current_device_index;
     if (adv_chn < APP_BLE_ADV_CHN_MAX) {
         if (adv[adv_chn] == NULL) {
             struct gap_adv_param adv_param;
+
+            flashdb_get(FDB_KEY_MAC_CURRENT,&current_device_index,1);
+            app_ble_set_device(current_device_index);
 
             adv_param.adv_mode = GAP_ADV_MODE_UNDIRECT;
             adv_param.disc_mode = GAP_ADV_DISC_MODE_GEN_DISC;
@@ -510,6 +526,17 @@ void link_param_update(void)
     gap_param_update_req(&req);
 }
 
+void ota_link_param_update(void)
+{
+    gap_link_param_update_req_t req;
+    req.conidx     = 0;        //设备连接handl conidx
+    req.intv_min = 6;       //最小值
+    req.intv_max = 10;      //最大值
+    req.latency  = 0;       //延迟时间
+    req.time_out = 600;     //超时时间
+    gap_param_update_req(&req);
+}
+
 void app_ble_set_mac_address(uint8_t mac_index)
 {   
     // 停止所有蓝牙活动
@@ -572,7 +599,11 @@ void app_ble_set_device(uint8_t device_index)
         // 如果广播已启动，更新广播数据
         if (adv[0] != NULL) {
             gap_adv_set_scan_rsp(adv[0], adv_scan_rsp_data, sizeof(adv_scan_rsp_data));
+            printf("adv[0] != NULL\r\n");
         }
+
+        flash_demo();//更新设备代码到flash
+
         printf("Device code set to index %d device_index %d\r\n", current_device_index,device_index);
     }
 }

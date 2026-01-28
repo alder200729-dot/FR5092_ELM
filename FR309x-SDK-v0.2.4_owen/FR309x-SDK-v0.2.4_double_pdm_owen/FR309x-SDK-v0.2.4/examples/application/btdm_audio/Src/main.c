@@ -729,7 +729,6 @@ int main( void )
     adc_timer_start();
     app_event_task_battery_callback();
 #endif
-    flash_demo();
 
     iwdt_demo_int();
 

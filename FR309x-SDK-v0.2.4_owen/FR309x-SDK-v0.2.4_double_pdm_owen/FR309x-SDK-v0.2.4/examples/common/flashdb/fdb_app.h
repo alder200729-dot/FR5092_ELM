@@ -12,7 +12,7 @@
 #define FDB_KEY_BTDM_LIB_BASE       0x00020000      //!< base index used to store host data
 #define FDB_KEY_USER_BASE           0x00030000
 #define FDB_KEY_LIBMO_BASE          0x00035000
-
+#define FDB_KEY_MAC_CURRENT         0x00036000
 int flashdb_init(void);
 
 fdb_err_t flashdb_set(uint32_t key, uint8_t *value, uint32_t length);

@@ -1383,6 +1383,9 @@ void bt_update_conn_status(uint8_t event, void *chan, const void *param)
 #if DEVICE_SLEEP
             sleed_stop_countdown();
 #endif
+#if BLE_COMM_PROTOCOL
+            link_param_update();
+#endif
         }    
         break;
         

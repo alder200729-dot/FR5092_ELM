@@ -16,9 +16,13 @@
 
 uint8_t WBuffer[16] = {0};
 uint8_t RBuffer[16];
-uint8_t patch = '9';
+uint8_t patch[2] = {'1','1'};
 uint8_t minor = '1';
 uint8_t major = '2';
+uint8_t device_codes[7] = " ";
+
+extern uint8_t adv_scan_rsp_data[];
+
  /************************************************************************************
  * @fn      flash_demo
  *
@@ -31,8 +35,24 @@ void flash_demo(void)
     WBuffer[1] = '.';
     memcpy(&WBuffer[2],&minor, 1);
     WBuffer[3] = '.';
-    memcpy(&WBuffer[4],&patch, 1);
+    memcpy(&WBuffer[4],&patch, 2);
 
+    memcpy(&device_codes[1],&adv_scan_rsp_data[15], 6);
+    memcpy(&WBuffer[6],&device_codes, 7);
+    
+    printf("WBuffer:\r\n");
+    for(int i = 0; i < 16; i++)
+    {
+        printf("%c",WBuffer[i]);
+    }
+    printf("\r\n");
+
+    printf("RBuffer:\r\n");
+    for(int i = 0; i < 16; i++)
+    {
+        printf("%c",RBuffer[i]);
+    }
+    printf("\r\n");
     /* init QSPI0 CLOCK */ 
     flash_set_baudrate(QSPI0, QSPI_BAUDRATE_DIV_16);
     __SYSTEM_QSPI0_CLK_SELECT_SPLL();
