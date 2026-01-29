@@ -404,7 +404,7 @@ uint8_t current_device_index;
         if (adv[adv_chn] == NULL) {
             struct gap_adv_param adv_param;
 
-            flashdb_get(FDB_KEY_MAC_CURRENT,&current_device_index,1);
+            flash_read(QSPI0, 0x190000, 1,  &current_device_index);
             app_ble_set_device(current_device_index);
 
             adv_param.adv_mode = GAP_ADV_MODE_UNDIRECT;

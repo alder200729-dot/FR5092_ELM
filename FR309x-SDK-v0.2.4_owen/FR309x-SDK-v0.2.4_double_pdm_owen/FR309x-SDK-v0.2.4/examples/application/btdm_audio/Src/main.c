@@ -731,7 +731,7 @@ int main( void )
 #endif
 
     iwdt_demo_int();
-
+    flash_demo();
     /* Start the scheduler itself. */
 	vTaskStartScheduler();
 	return 0;

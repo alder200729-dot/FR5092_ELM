@@ -576,7 +576,8 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     uint8_t mac_address;
                     app_ble_set_device(AppData[8] - 11);
                     mac_address = AppData[8] - 11;
-                    flashdb_set(FDB_KEY_MAC_CURRENT,&mac_address,1);
+                    flash_erase(QSPI0, 0x190000, 1);
+                    flash_write(QSPI0, 0x190000, 1, &mac_address);
                 }
                 
                 printf("\r\n");
