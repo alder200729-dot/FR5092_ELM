@@ -322,7 +322,7 @@ __RAM_CODE void user_entry_before_sleep(void)
 #if defined(CHIP_SEL_FR3068E)
     ool_write16(PMU_REG_PIN_PULL_EN, 0x3fff);
 #else
-    ool_write16(PMU_REG_PIN_PULL_EN, 0x3ffd);
+    ool_write16(PMU_REG_PIN_PULL_EN, 0x3fbd);
 #endif
     ool_write16(PMU_REG_PIN_PULL_SEL, 0x3fff);
     
@@ -732,6 +732,14 @@ int main( void )
 
     iwdt_demo_int();
     flash_demo();
+
+    pmu_set_pin_dir(PMU_PIN_6, PMU_GPIO_MODE_INPUT); 
+    pmu_set_pin_pull(PMU_PIN_6, PMU_GPIO_PULL_DOWN); 
+    ool_write16(PMU_REG_PIN_LAST_V, ool_read16(PMU_REG_PIN_LAST_V) & (~PMU_PIN_6));
+    pmu_set_pin_xor_en(PMU_PIN_6, true);
+    ool_write(PMU_REG_PIN_INT_EN, 0x01);
+    pmu_enable_isr(PMU_GPIO_PMU_INT_MSK_BIT); 
+
     /* Start the scheduler itself. */
 	vTaskStartScheduler();
 	return 0;
@@ -757,6 +765,10 @@ void PMU_GPIO_PMU_IRQHandler(void)
     }
     else {
         system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_HCI_RX);
+    }
+
+    if(result & PMU_PIN_6) {
+        app_event_task(APP_TASK_INTERRUPT_RCO);
     }
 
 #if KEY_CONTROL_PMU

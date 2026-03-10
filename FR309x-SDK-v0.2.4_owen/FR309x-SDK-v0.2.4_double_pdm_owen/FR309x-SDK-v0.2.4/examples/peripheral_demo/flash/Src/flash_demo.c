@@ -16,7 +16,7 @@
 
 uint8_t WBuffer[16] = {0};
 uint8_t RBuffer[16];
-uint8_t patch[2] = {'1','1'};
+uint8_t patch[2] = {'1','4'};
 uint8_t minor = '1';
 uint8_t major = '2';
 uint8_t device_codes[7] = " ";

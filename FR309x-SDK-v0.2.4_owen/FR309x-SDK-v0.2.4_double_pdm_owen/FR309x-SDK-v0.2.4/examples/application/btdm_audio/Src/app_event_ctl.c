@@ -30,6 +30,7 @@ extern xTimerFlag;
 
 #define SPP_DEV user_bt_env.dev[user_bt_env.last_active_index].spp_dev
 SppState current_stat_pack = STATE_WAITING_IDLE;
+RecordState current_record_state = STATE_RECORD_IDLE;
 
 void app_event_task_sppsend(void);
 void app_event_loop_send_date(void);
@@ -448,17 +449,17 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                     
                     if(app_audio_getrecoder_state())
                     {
-                        recoder_stop();
+                        //recoder_stop();
                         memcpy(DeviceData.pkt_data_A, "NAK", 3);
                         // vTaskDelay(100);
                         event_spp_send(SPP_DEV, (uint8_t *)&DeviceData.pkt_data_A, 3);
 #if DEVICE_SLEEP
-                        if(system_prevent_sleep_get() == 0)
-                        {
-                            system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+                        //if(system_prevent_sleep_get() == 0)
+                        //{
+                            //system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
                             // vTaskDelay(100);
-                            printf("NAK sleep Wakeup \r\n");
-                        }
+                           // printf("NAK sleep Wakeup \r\n");
+                        //}
 #endif
                     }
                     else
@@ -498,6 +499,8 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                         recoder_start(0, NULL, NULL);
                         nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
                         nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
+
+                        current_record_state = STATE_SPP_RECORDING;
                     }
                 }
                 else
@@ -536,6 +539,8 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                             recoder_stop();
                             // vTaskDelay(150);
                             event_send_recoder_Stopped();
+
+                            current_record_state = STATE_RECORD_IDLE;
                         }  
                         else
                         {
@@ -569,6 +574,12 @@ int spp_communication_pack(uint8_t *date ,uint8_t p_msg_conn_idx,uint16_t len)
                 for (size_t i = 4; i < len; i++)
                 {
                     printf("%d ",AppData[i]);
+                }
+
+
+                if (AppData[8] >= 0 && AppData[8] <= 8)
+                {
+                    event_flash_libm_write((uint8_t[]){0, 0, 0, 0, AppData[8]}, 5);
                 }
 
                 if (AppData[8] > 10 && AppData[8] < 21)
@@ -775,26 +786,6 @@ int spp_communication_task(void) {
                             LED_Set_Parameters(LED_RECORDER_OFF);
 #endif
 #endif                  
-//                         if(app_audio_getrecoder_state() == 0)
-//                         {
-//                             // Delete the address starting from index 1 and move it forward
-//                             remove_address_by_index(0);
-//                             // Move the subsequent address forward
-//                             if(nor_flash_addr1[1].nor_flash_RecordWrite != 0)
-//                             {
-//                                 for (size_t j = 0; j < MAX_RECORDINGS - 1; j++) {
-//                                     nor_flash_addr1[j] = nor_flash_addr1[j + 1];
-//                                 }
-//                                 remove_address_by_index(4);
-//                                 event_send_recoder_Stopped();
-//                             }
-//                             else
-//                             {
-// #if DEVICE_SLEEP
-//                                 standby_start_countdown();
-// #endif
-//                             }
-//                         }
                         return 0;
                     }
                     memcpy(buffer.header, "FDATA:", SPP_HEADER_SIZE);
@@ -824,32 +815,6 @@ int spp_communication_task(void) {
                     LED_Set_Parameters(LED_RECORDER_OFF);
 #endif
 #endif                  
-
-//                     if(app_audio_getrecoder_state() == 0)
-//                     {
-//                         // Delete the address starting from index 1 and move it forward
-//                         remove_address_by_index(0);
-//                         // Move the subsequent address forward
-//                         if(nor_flash_addr1[1].nor_flash_RecordWrite != 0)
-//                         {
-//                             for (size_t j = 0; j < MAX_RECORDINGS - 1; j++) {
-//                                 nor_flash_addr1[j] = nor_flash_addr1[j + 1];
-//                             }
-//                             remove_address_by_index(4);
-
-//                             for (size_t i = 0; i < MAX_RECORDINGS; i++)
-//                             {
-//                                 printf("RecordWrite2222222222:%12X\r\n",nor_flash_addr1[i].nor_flash_RecordWrite);
-//                             }
-//                             event_send_recoder_Stopped();
-//                         }
-//                         else
-//                         {
-// #if DEVICE_SLEEP
-//                             standby_start_countdown();
-// #endif
-//                         }
-//                     }
                     return 0;
             }
 
@@ -999,6 +964,113 @@ void bt_pairing(void)
     bt_enter_pairing(BAM_GENERAL_ACCESSIBLE, &access_mode_nc);
 }
 
+/**
+ * @brief 上位机中断触发录音控制函数
+ * 
+ * 该函数根据PP6引脚状态控制录音的开始和停止。
+ * PP6引脚高电平：开始录音；PP6引脚低电平：停止录音。
+ * 
+ * @param 无
+ * @return 无
+ */
+void app_event_interrupt_recorder(void)
+{
+    printf("app_event_interrupt_recorder11:%d\r\n",pmu_get_pin_value(PMU_PIN_6));
+    if(pmu_get_pin_value(PMU_PIN_6)) 
+    {
+        if(app_audio_getrecoder_state())
+        {
+            printf("Recording is underway.\r\n");
+        }
+        else
+        {
+            spp_task_running = true;
+            current_record_state = STATE_GPIO_RECORDING;
+
+            if(system_prevent_sleep_get() == 0)
+            {
+                system_prevent_sleep_set(SYSTEM_PREVENT_SLEEP_TYPE_DISABLE);
+                // vTaskDelay(150);
+                spim_demo();//spi init
+                spp_send_init(SPP_DEV);
+                // vTaskDelay(150);
+                printf("ACK sleep Wakeup \r\n");
+            }
+            standby_stop_countdown();
+            recorder_flag = false;
+            recoder_start(0, NULL, NULL);
+            nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
+            nor_flash_addr.nor_flash_RecordWrite = nor_flash_addr.nor_flash_write;
+
+        }
+
+
+    }
+    else 
+    {
+        if (current_record_state == STATE_GPIO_RECORDING)
+        {
+            spp_task_running = false;
+            if(app_audio_getrecoder_state())
+            {
+
+                if(nor_flash_addr1[4].nor_flash_RecordWrite != 0)
+                {
+                    remove_address_by_index(0);
+                    for (size_t j = 0; j < MAX_RECORDINGS - 1; j++) {
+                        nor_flash_addr1[j] = nor_flash_addr1[j + 1];
+                    }
+                    remove_address_by_index(4);
+                }
+                for (size_t i = 0; i < MAX_RECORDINGS; i++)
+                {
+                    if(nor_flash_addr1[i].nor_flash_RecordWrite == 0)
+                    {
+                        nor_flash_addr1[i].nor_flash_read        =nor_flash_addr.nor_flash_read;
+                        nor_flash_addr1[i].nor_flash_write       =nor_flash_addr.nor_flash_write;
+                        nor_flash_addr1[i].nor_flash_end         =nor_flash_addr.nor_flash_end;
+                        nor_flash_addr1[i].nor_flash_RecordWrite =nor_flash_addr.nor_flash_RecordWrite;
+                        break;
+                    }
+
+                };
+
+                recoder_stop();
+                current_record_state = STATE_RECORD_IDLE;
+
+                if(user_bt_get_state(0) == 3)
+                {
+                    uint32_t header_size = get_digit_length(app_event_dataRound(app_event_flashaddr_difference()));
+                    char header[header_size];
+                    snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
+
+                    spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
+                            ,&header, sizeof(header));
+                }
+                else
+                {
+                    standby_start_countdown();
+                }
+            }  
+        }
+    }
+}
+
+
+
+
+void app_event_task(uint8_t event_type)
+{
+    struct app_task_event *event;
+
+    event = app_task_event_alloc(event_type, 0, false);
+    if ( event )
+    {
+        app_task_event_post( event, false );
+    }
+}
+
+
 
 void app_event_init(void)
 {
@@ -1006,7 +1078,7 @@ void app_event_init(void)
     sleed_state_timer = xTimerCreate("sleed_state_timer",  10000 , pdFALSE, NULL, app_event_sleed_timer_handler);
     standby_state_timer = xTimerCreate("standby_state_timer",  1000 , pdFALSE, NULL, app_event_standby_timer_handler);
 
-    event_flash_libm_write((uint8_t[]){5, 5, 5, 5, 5}, 5);
+    //event_flash_libm_write((uint8_t[]){5, 5, 5, 5, 5}, 5);
     spp_send_init(SPP_DEV);
     
 }

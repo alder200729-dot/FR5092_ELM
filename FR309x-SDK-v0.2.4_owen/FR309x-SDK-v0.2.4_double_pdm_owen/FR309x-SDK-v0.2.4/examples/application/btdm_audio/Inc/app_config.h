@@ -257,7 +257,7 @@
 #define BLE_AGREEMENT                     1
 #define BOARD                             1
 #define DEVICE_SLEEP                      1
-#define KEY_CONTROL_PMU                   1
+#define KEY_CONTROL_PMU                   0
 #define LED_CONTROL                       1
 #define GHARGE_CONTROL                    1
 #define ADC_BATTERY_CONVERSION            1

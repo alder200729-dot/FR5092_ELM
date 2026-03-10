@@ -29,6 +29,7 @@
 #if BLE_AGREEMENT
 #define APP_TASK_BT_PAIRING             0x0B
 #endif
+#define APP_TASK_INTERRUPT_RCO          0x0C
 struct app_task_event {
     struct co_list_hdr hdr;
     

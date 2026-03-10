@@ -86,6 +86,12 @@ typedef enum {
     STATE_WAITING_ACK_READY
 } SppState;
 
+typedef enum {
+    STATE_RECORD_IDLE,
+    STATE_SPP_RECORDING,
+    STATE_GPIO_RECORDING
+} RecordState;
+
 typedef struct {
     uint32_t nor_flash_read;
     uint32_t nor_flash_write;

@@ -98,6 +98,11 @@ static void app_task_event_handler(void)
                 }
                 break;
 #endif
+            case APP_TASK_INTERRUPT_RCO:
+                {
+                    app_event_interrupt_recorder();
+                }
+                break;
             default:
                 break;
         }
