@@ -98,10 +98,6 @@ static void app_task_event_handler(void)
                 }
                 break;
 #endif
-            case APP_TASK_INTERRUPT_RCO:
-                {
-                    app_event_interrupt_recorder();
-                }
                 break;
             default:
                 break;
@@ -186,6 +182,10 @@ static void app_task_event_handler_battery(void)
             case APP_TASK_EVENT_BATTERY:
                 {
                     app_event_task_battery_callback();
+                }
+            case APP_TASK_INTERRUPT_RCO:
+                {
+                    app_event_interrupt_recorder();
                 }
             default:
                 break;

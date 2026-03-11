@@ -997,6 +997,13 @@ void app_event_interrupt_recorder(void)
                 printf("ACK sleep Wakeup \r\n");
             }
             standby_stop_countdown();
+
+            if (recorder_flag == false)
+            {
+                printf("app_event_interrupt_recorder22:%d\r\n",recorder_flag);
+                uint8_t data_end[7] = "FILEEND";
+                event_spp_send(SPP_DEV, (uint8_t *)&data_end, sizeof(data_end));
+            }
             recorder_flag = false;
             recoder_start(0, NULL, NULL);
             nor_flash_addr.nor_flash_read = nor_flash_addr.nor_flash_write;
@@ -1044,6 +1051,7 @@ void app_event_interrupt_recorder(void)
                     char header[header_size];
                     snprintf(header, sizeof(header), "PREPARE:bFR:%d", app_event_dataRound(app_event_flashaddr_difference()));
 
+                    memcpy(saved_data_prefix, header, 7);
                     spp_send(user_bt_env.dev[user_bt_env.last_active_index].spp_dev
                             ,&header, sizeof(header));
                 }
@@ -1066,7 +1074,7 @@ void app_event_task(uint8_t event_type)
     event = app_task_event_alloc(event_type, 0, false);
     if ( event )
     {
-        app_task_event_post( event, false );
+        app_task_event_post_battery( event, false );
     }
 }
 

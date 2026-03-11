@@ -34,11 +34,11 @@ void spp_send_task(void *pvParameters)
             uint8_t status = spp_send(SPP_DEV, item.data, item.length);
             printf("SPP Send Error: %u\r\n", status);
             
-            // 释放内存
-            free(item.data);
-            
             // 固定等待30ms
             vTaskDelay(SPP_SEND_INTERVAL_MS);
+
+            // 释放内存
+            vPortFree(item.data);
         }
     }
 }
@@ -50,7 +50,7 @@ BtStatus app_spp_send(SppDev *dev, uint8_t *data, uint16_t datalen)
     
     printf("app_spp_send: entry, len=%u\r\n", datalen);
     // 复制数据（必须复制，因为原数据可能被释放）
-    uint8_t *data_copy = malloc(datalen);
+    uint8_t *data_copy = pvPortMalloc(datalen);
     if (!data_copy) return 1;
     memcpy(data_copy, data, datalen);
     item.data = data_copy;
@@ -58,7 +58,7 @@ BtStatus app_spp_send(SppDev *dev, uint8_t *data, uint16_t datalen)
     
     // 放入队列（最多等待100ms）
     if (xQueueSend(spp_queue, &item, 0) != pdPASS) {
-        free(data_copy);
+        vPortFree(data_copy);
         return 0;
     }
     
@@ -80,7 +80,7 @@ void spp_send_deinit(void)
 void spp_send_init(SppDev *dev)
 {
     // spp_dev = dev;
-    spp_queue = xQueueCreate(20, sizeof(SppSendItem));
+    spp_queue = xQueueCreate(30, sizeof(SppSendItem));
     xTaskCreate(spp_send_task, "SPP_Send", MONITOR_TASK_STACK_SIZE, NULL, APP_TASK_PRIORITY, &spp_task);
     printf("The SPP initialization is completed, and the sending interval is set =%dms\r\n", SPP_SEND_INTERVAL_MS);
 }
